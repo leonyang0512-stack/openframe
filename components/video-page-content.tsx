@@ -38,6 +38,7 @@ import type {
 import { useApprovals } from '@/components/video-page/hooks/use-approvals';
 import { useVideoAssets } from '@/components/video-page/hooks/use-video-assets';
 import { resolvePublicBunnyCdnHostname } from '@/lib/bunny-cdn';
+import { getGoogleDriveMediaUrl } from '@/lib/video-providers/google-drive';
 
 function formatTime(seconds: number): string {
   const totalSeconds = Math.floor(seconds);
@@ -276,6 +277,9 @@ export function VideoPageContent({
     if (activeVersion.providerId === 'bunny') {
       if (!bunnyCdnHostname) return '';
       return `https://${bunnyCdnHostname}/${activeVersion.videoId}/playlist.m3u8`;
+    }
+    if (activeVersion.providerId === 'google-drive') {
+      return getGoogleDriveMediaUrl(activeVersion.videoId, activeVersion.originalUrl);
     }
     try {
       const url = new URL(activeVersion.originalUrl);
@@ -530,8 +534,9 @@ export function VideoPageContent({
     ? `/projects/${propProjectId}`
     : (video?.projectId ? `/projects/${video.projectId}` : '/');
   const isBunnyVersion = activeVersion?.providerId === 'bunny';
+  const isGoogleDriveVersion = activeVersion?.providerId === 'google-drive';
   const showBunnyProcessingOverlay = isBunnyVersion && bunnyPlaybackState === 'processing' && !isReady;
-  const showBunnyErrorOverlay = isBunnyVersion && bunnyPlaybackState === 'error';
+  const showBunnyErrorOverlay = (isBunnyVersion || isGoogleDriveVersion) && bunnyPlaybackState === 'error';
 
   const confirmGuestName = useCallback(() => {
     if (!guestName.trim()) return;
