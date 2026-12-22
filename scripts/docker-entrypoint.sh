@@ -3,7 +3,7 @@ set -eu
 
 DB_HOST="${DOCKER_DB_HOST:-postgres}"
 DB_PORT="${DOCKER_DB_PORT:-5432}"
-MINIO_HEALTHCHECK_URL="${MINIO_HEALTHCHECK_URL:-http://minio:9000/minio/health/live}"
+MINIO_HEALTHCHECK_URL="${MINIO_HEALTHCHECK_URL:-}"
 MAX_ATTEMPTS="${STARTUP_MAX_ATTEMPTS:-60}"
 SLEEP_SECONDS="${STARTUP_SLEEP_SECONDS:-2}"
 
@@ -49,7 +49,11 @@ wait_for_http() {
 }
 
 wait_for_tcp "$DB_HOST" "$DB_PORT" "Postgres"
-wait_for_http "$MINIO_HEALTHCHECK_URL" "MinIO"
+if [ -n "$MINIO_HEALTHCHECK_URL" ]; then
+  wait_for_http "$MINIO_HEALTHCHECK_URL" "MinIO"
+else
+  echo "No MinIO health check configured; using external S3-compatible storage if configured"
+fi
 
 echo "Bootstrapping database"
 bun run scripts/docker-db-bootstrap.ts

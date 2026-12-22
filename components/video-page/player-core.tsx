@@ -156,7 +156,7 @@ export const PlayerCore = memo(function PlayerCore({
         onMouseLeave={handleVideoMouseLeave}
       >
         <div className={cn('relative w-full h-full', isFullscreenMode && 'absolute inset-0')}>
-          {activeProviderId === 'bunny' ? (
+          {activeProviderId === 'bunny' || activeProviderId === 'google-drive' ? (
             <div ref={bunnyViewportRef} className="absolute inset-0 flex items-center justify-center bg-black">
               <div
                 className={cn(
@@ -232,10 +232,10 @@ export const PlayerCore = memo(function PlayerCore({
               <div className="max-w-sm rounded-md border bg-background/95 px-4 py-3 text-center shadow-lg">
                 <div className="mb-2 flex items-center justify-center gap-2 text-sm font-medium">
                   <AlertCircle className="h-4 w-4 text-destructive" />
-                  Unable To Load Video
+                  無法載入影片
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  The Bunny stream is unavailable right now. Please refresh this page in a moment.
+                  影片來源目前無法播放，請確認 Google Drive 分享權限後再試一次。
                 </p>
               </div>
             </div>
@@ -249,7 +249,7 @@ export const PlayerCore = memo(function PlayerCore({
                     <Clock className="h-5 w-5 text-primary" />
                   </div>
                   <div>
-                    <p className="font-medium text-sm">Continue watching?</p>
+                    <p className="font-medium text-sm">繼續觀看？</p>
                     <p className="text-xs text-muted-foreground">
                       Resume from {formatTime(savedProgress)}
                     </p>
@@ -333,7 +333,7 @@ export const PlayerCore = memo(function PlayerCore({
             size="icon"
             className="h-8 w-8"
             onClick={() => handleSkip(-10)}
-            title="Back 10s"
+            title="倒退 10 秒"
           >
             <SkipBack className="h-4 w-4" />
           </Button>
@@ -343,7 +343,7 @@ export const PlayerCore = memo(function PlayerCore({
             size="icon"
             className="h-8 w-8"
             onClick={() => handleSkip(10)}
-            title="Forward 10s"
+            title="前進 10 秒"
           >
             <SkipForward className="h-4 w-4" />
           </Button>
@@ -442,7 +442,7 @@ export const PlayerCore = memo(function PlayerCore({
                 size="icon"
                 className="h-8 w-8 lg:hidden"
                 onClick={() => setIsMobileCommentsOpen(true)}
-                title="Show comments"
+                title="顯示留言"
               >
                 <MessageSquare className="h-4 w-4" />
               </Button>

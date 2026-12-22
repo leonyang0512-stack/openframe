@@ -184,7 +184,7 @@ export default function NewVideoPageClient({
     } else {
       setVideoSource(null);
       if (url.length > 10) {
-        setUrlError('Could not recognize this video URL. Currently supported: YouTube, Vimeo');
+        setUrlError('無法辨識影片連結。目前支援 YouTube、Google Drive 公開分享連結及直接影片網址。');
       }
     }
   };
@@ -473,7 +473,7 @@ export default function NewVideoPageClient({
                   <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="url"
-                    placeholder="https://youtube.com/watch?v=..."
+                    placeholder="YouTube 或 Google Drive 影片連結"
                     value={videoUrl}
                     onChange={(e) => handleUrlChange(e.target.value)}
                     className="pl-10"
@@ -481,6 +481,9 @@ export default function NewVideoPageClient({
                     disabled={isLoading}
                   />
                 </div>
+                <p className="text-xs text-muted-foreground">
+                  Google Drive 影片需允許連結持有人檢視；檢視者權限即可，編輯者權限也能播放。留言不會修改 Drive 原檔。
+                </p>
 
                 {urlError && (
                   <p className="text-sm text-destructive flex items-center gap-1">
@@ -492,7 +495,7 @@ export default function NewVideoPageClient({
                 {videoSource && (
                   <p className="text-sm text-green-600 flex items-center gap-1">
                     <CheckCircle2 className="h-4 w-4" />
-                    {videoSource.providerId.charAt(0).toUpperCase() + videoSource.providerId.slice(1)} video detected
+                    {videoSource.providerId === 'google-drive' ? 'Google Drive' : videoSource.providerId} 影片連結已辨識
                     {isFetchingMeta && ' — fetching metadata...'}
                   </p>
                 )}

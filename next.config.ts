@@ -34,10 +34,19 @@ const imgSrcParts = [
   'https://i.ytimg.com',
   'https://images.unsplash.com',
   'https://vz-thumbnail.b-cdn.net',
+  'https://drive.google.com',
+  'https://*.googleusercontent.com',
   cdnOrigin,
 ].filter(Boolean);
 
-const mediaSrcParts = ["'self'", 'blob:', cdnOrigin].filter(Boolean);
+const mediaSrcParts = [
+  "'self'",
+  'blob:',
+  'https://drive.google.com',
+  'https://drive.usercontent.google.com',
+  'https://*.googleusercontent.com',
+  cdnOrigin,
+].filter(Boolean);
 
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -76,10 +85,15 @@ const remotePatterns: RemotePattern[] = [
   { protocol: 'https', hostname: 'i.ytimg.com' },
   { protocol: 'https', hostname: 'images.unsplash.com' },
   { protocol: 'https', hostname: 'vz-thumbnail.b-cdn.net' },
+  { protocol: 'https', hostname: 'drive.google.com' },
+  { protocol: 'https', hostname: '*.googleusercontent.com' },
   ...(bunnyCdnHostname ? [{ protocol: 'https' as const, hostname: bunnyCdnHostname }] : []),
 ];
 
 const nextConfig: NextConfig = {
+  // `bun run build` runs the project's strict TypeScript check in its prebuild script.
+  // Skip Next.js's duplicate typecheck to reduce peak memory during container builds.
+  typescript: { ignoreBuildErrors: true },
   images: {
     remotePatterns,
     formats: ['image/avif', 'image/webp'],

@@ -650,7 +650,7 @@ export const AssetsPane = memo(function AssetsPane({
       return (
         <div className="h-24 w-36 rounded border bg-muted flex flex-col items-center justify-center gap-1">
           <Volume2 className="h-6 w-6 text-muted-foreground" />
-          <span className="text-[10px] text-muted-foreground font-medium">Voice Recording</span>
+          <span className="text-[10px] text-muted-foreground font-medium">語音錄製中</span>
         </div>
       );
     }
@@ -703,7 +703,7 @@ export const AssetsPane = memo(function AssetsPane({
         ) : isReadyToPlay ? (
           <div className="h-full w-full bg-black/60 flex flex-col items-center justify-center gap-1">
             <Play className="h-4 w-4 text-emerald-300" />
-            <span className="text-[10px] text-emerald-100 font-medium">Ready to play</span>
+            <span className="text-[10px] text-emerald-100 font-medium">可以播放了</span>
           </div>
         ) : (
           <FileVideo className="h-6 w-6 text-muted-foreground" />
@@ -756,7 +756,7 @@ export const AssetsPane = memo(function AssetsPane({
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="font-medium">Assets</span>
+          <span className="font-medium">素材</span>
           <Badge variant="secondary">{assets.length}</Badge>
         </div>
       </div>
@@ -766,30 +766,30 @@ export const AssetsPane = memo(function AssetsPane({
           {isDragOver && (
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 rounded-lg bg-primary/10 border-2 border-dashed border-primary pointer-events-none">
               <UploadCloud className="h-8 w-8 text-primary" />
-              <span className="text-sm font-medium text-primary">Drop to upload</span>
+              <span className="text-sm font-medium text-primary">放開以上傳</span>
             </div>
           )}
           <Tabs value={uploadTab} onValueChange={(value) => setUploadTab(value as 'image' | 'youtube' | 'bunny' | 'voice')}>
             <TabsList className="grid w-full grid-cols-4">
-              <TabsTrigger value="image">Image</TabsTrigger>
+              <TabsTrigger value="image">圖片</TabsTrigger>
               <TabsTrigger value="youtube">YouTube</TabsTrigger>
-              <TabsTrigger value="bunny">Video</TabsTrigger>
-              <TabsTrigger value="voice">Voice</TabsTrigger>
+              <TabsTrigger value="bunny">影片</TabsTrigger>
+              <TabsTrigger value="voice">語音</TabsTrigger>
             </TabsList>
           </Tabs>
 
           {uploadTab === 'image' && (
             <div className="space-y-2">
               <Input
-                placeholder="Optional name for mentions/tagging"
+                placeholder="素材名稱（選填）"
                 value={imageTitle}
                 onChange={(event) => setImageTitle(event.target.value)}
               />
-              <p className="text-xs text-muted-foreground">If set, this name will be used in @asset mentions.</p>
-              <p className="text-xs text-muted-foreground">Tip: you can paste an image here with Ctrl/Cmd+V.</p>
+              <p className="text-xs text-muted-foreground">設定後，留言中可用 @素材名稱 提及這個項目。</p>
+              <p className="text-xs text-muted-foreground">小提示：可使用 Ctrl/Cmd+V 在這裡貼上圖片。</p>
               {pendingImageFile ? (
                 <div className="rounded-md border px-2 py-1.5 text-xs flex items-center justify-between gap-2">
-                  <span className="truncate">Attached: {pendingImageFile.name}</span>
+                  <span className="truncate">已附加：{pendingImageFile.name}</span>
                   <Button
                     type="button"
                     size="sm"
@@ -837,7 +837,7 @@ export const AssetsPane = memo(function AssetsPane({
                 onChange={(event) => setYoutubeUrl(event.target.value)}
               />
               <Input
-                placeholder="Optional display name"
+                placeholder="顯示名稱（選填）"
                 value={youtubeTitle}
                 onChange={(event) => setYoutubeTitle(event.target.value)}
               />
@@ -855,11 +855,11 @@ export const AssetsPane = memo(function AssetsPane({
           {uploadTab === 'bunny' && (
             <div className="space-y-2">
               <Input
-                placeholder="Optional name for mentions/tagging"
+                placeholder="素材名稱（選填）"
                 value={bunnyTitle}
                 onChange={(event) => setBunnyTitle(event.target.value)}
               />
-              <p className="text-xs text-muted-foreground">If set, this name will be used in @asset mentions.</p>
+              <p className="text-xs text-muted-foreground">設定後，留言中可用 @素材名稱 提及這個項目。</p>
               <Button
                 variant="outline"
                 className="w-full"
@@ -887,7 +887,7 @@ export const AssetsPane = memo(function AssetsPane({
           {uploadTab === 'voice' && (
             <div className="space-y-2">
               <Input
-                placeholder="Optional name for this recording"
+                placeholder="錄音名稱（選填）"
                 value={voiceTitle}
                 onChange={(e) => setVoiceTitle(e.target.value)}
                 disabled={isRecording || isUploadingVoice}
@@ -895,7 +895,7 @@ export const AssetsPane = memo(function AssetsPane({
               {pendingAudioFile ? (
                 <div className="space-y-2">
                   <div className="rounded-md border px-2 py-1.5 text-xs flex items-center justify-between gap-2">
-                    <span className="truncate">Attached: {pendingAudioFile.name}</span>
+                    <span className="truncate">已附加：{pendingAudioFile.name}</span>
                     <Button
                       type="button"
                       size="sm"
@@ -922,15 +922,15 @@ export const AssetsPane = memo(function AssetsPane({
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500" />
                     </span>
-                    <span className="text-red-500 font-medium">Recording</span>
+                    <span className="text-red-500 font-medium">錄音中</span>
                     <span className="ml-auto tabular-nums text-muted-foreground">
                       {String(Math.floor(recordingTime / 60)).padStart(2, '0')}:{String(recordingTime % 60).padStart(2, '0')}
                     </span>
                   </div>
-                  <Button size="icon" variant="outline" className="h-9 w-9 shrink-0" title="Stop recording" onClick={stopRecording}>
+                  <Button size="icon" variant="outline" className="h-9 w-9 shrink-0" title="停止錄音" onClick={stopRecording}>
                     <Square className="h-3.5 w-3.5 fill-current" />
                   </Button>
-                  <Button size="icon" variant="ghost" className="h-9 w-9 shrink-0" title="Cancel recording" onClick={cancelRecording}>
+                  <Button size="icon" variant="ghost" className="h-9 w-9 shrink-0" title="取消錄音" onClick={cancelRecording}>
                     <X className="h-4 w-4" />
                   </Button>
                 </div>
@@ -974,7 +974,7 @@ export const AssetsPane = memo(function AssetsPane({
                       {isUploadingVoice ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <UploadCloud className="h-4 w-4 mr-2" />}
                       {isUploadingVoice ? 'Uploading...' : 'Upload Recording'}
                     </Button>
-                    <Button variant="outline" size="icon" className="h-9 w-9 shrink-0" title="Discard and re-record" onClick={cancelRecording}>
+                    <Button variant="outline" size="icon" className="h-9 w-9 shrink-0" title="捨棄並重新錄製" onClick={cancelRecording}>
                       <X className="h-4 w-4" />
                     </Button>
                   </div>
@@ -985,7 +985,7 @@ export const AssetsPane = memo(function AssetsPane({
                   Start Recording
                 </Button>
               )}
-              <p className="text-xs text-muted-foreground">Or drag an audio file anywhere onto this panel.</p>
+              <p className="text-xs text-muted-foreground">也可以把音訊檔拖曳到這個面板。</p>
             </div>
           )}
         </div>
@@ -1056,7 +1056,7 @@ export const AssetsPane = memo(function AssetsPane({
               )}
             </div>
           ) : (
-            <p className="text-sm text-muted-foreground">Audio preview unavailable.</p>
+            <p className="text-sm text-muted-foreground">無法預覽音訊。</p>
           )}
         </DialogContent>
       </Dialog>
@@ -1104,8 +1104,8 @@ export const AssetsPane = memo(function AssetsPane({
                       variant="outline"
                       size="icon"
                       className="h-8 w-8 shrink-0"
-                      title="Download Bunny video"
-                      aria-label="Download Bunny video"
+                      title="下載 Bunny 影片"
+                      aria-label="下載 Bunny 影片"
                       disabled={
                         activeDownloadAssetId === selectedAsset.id
                         || isSelectedBunnyProcessing
@@ -1136,7 +1136,7 @@ export const AssetsPane = memo(function AssetsPane({
                 className="h-8 w-8 shrink-0"
                 onClick={() => setSelectedAsset(null)}
               >
-                <span className="sr-only">Close</span>
+                <span className="sr-only">關閉</span>
                 <X className="h-4 w-4" />
               </Button>
             </div>

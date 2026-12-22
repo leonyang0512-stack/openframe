@@ -146,9 +146,10 @@ export function useVideoPlayer({
     if (!activeProviderId) return;
     const isYoutube = activeProviderId === 'youtube';
     const isBunny = activeProviderId === 'bunny';
+    const isGoogleDrive = activeProviderId === 'google-drive';
 
     if (isYoutube && !isApiLoaded) return;
-    if (!isYoutube && !isBunny) return;
+    if (!isYoutube && !isBunny && !isGoogleDrive) return;
 
     const currentVersionKey = `${activeProviderId ?? 'none'}:${activeVersionId ?? 'none'}`;
     const versionChanged = previousVersionKeyRef.current !== currentVersionKey;
@@ -209,6 +210,89 @@ export function useVideoPlayer({
             },
           },
         });
+      } else if (isGoogleDrive) {
+        const videoEl = videoRef.current;
+        if (!videoEl) return;
+
+        let destroyed = false;
+        const syncDuration = () => {
+          if (Number.isFinite(videoEl.duration) && videoEl.duration > 0) {
+            setVideoDuration(videoEl.duration);
+          }
+        };
+        const saveProgress = () => {
+          scheduleWatchProgressSaveRef.current({
+            progress: videoEl.currentTime || 0,
+            duration: Number.isFinite(videoEl.duration) && videoEl.duration > 0 ? videoEl.duration : undefined,
+            immediate: true,
+            force: true,
+          });
+        };
+        const onLoadedMetadata = () => {
+          if (destroyed) return;
+          setIsReady(true);
+          syncDuration();
+        };
+        const onPlay = () => {
+          setIsPlaying(true);
+          setIsMuted(videoEl.muted);
+          syncDuration();
+        };
+        const onPause = () => {
+          setIsPlaying(false);
+          saveProgress();
+        };
+        const onEnded = () => {
+          setIsPlaying(false);
+          saveProgress();
+        };
+        const onTimeUpdate = () => {
+          if (!isDraggingRef.current) setCurrentTime(videoEl.currentTime || 0);
+          syncDuration();
+        };
+        const onVideoError = () => {
+          if (destroyed) return;
+          setIsReady(false);
+          setBunnyPlaybackState('error');
+        };
+
+        videoEl.addEventListener('loadedmetadata', onLoadedMetadata);
+        videoEl.addEventListener('play', onPlay);
+        videoEl.addEventListener('pause', onPause);
+        videoEl.addEventListener('ended', onEnded);
+        videoEl.addEventListener('timeupdate', onTimeUpdate);
+        videoEl.addEventListener('error', onVideoError);
+        videoEl.src = embedUrl;
+        videoEl.load();
+
+        playerRef.current = {
+          playVideo: () => {
+            void videoEl.play().catch((error) => console.error('Error playing Google Drive video:', error));
+          },
+          pauseVideo: () => videoEl.pause(),
+          seekTo: (time: number) => { videoEl.currentTime = time; },
+          mute: () => { videoEl.muted = true; setIsMuted(true); },
+          unMute: () => { videoEl.muted = false; setIsMuted(false); },
+          isMuted: () => videoEl.muted,
+          getCurrentTime: () => videoEl.currentTime || 0,
+          getDuration: () => Number.isFinite(videoEl.duration) ? videoEl.duration : 0,
+          getPlayerState: () => videoEl.paused
+            ? (window.YT?.PlayerState?.PAUSED ?? 2)
+            : (window.YT?.PlayerState?.PLAYING ?? 1),
+          setPlaybackRate: (rate: number) => { videoEl.playbackRate = rate; },
+          destroy: () => {
+            destroyed = true;
+            videoEl.removeEventListener('loadedmetadata', onLoadedMetadata);
+            videoEl.removeEventListener('play', onPlay);
+            videoEl.removeEventListener('pause', onPause);
+            videoEl.removeEventListener('ended', onEnded);
+            videoEl.removeEventListener('timeupdate', onTimeUpdate);
+            videoEl.removeEventListener('error', onVideoError);
+            videoEl.pause();
+            videoEl.removeAttribute('src');
+            videoEl.load();
+          },
+        };
       } else if (isBunny) {
         const videoEl = videoRef.current;
         if (!videoEl) return;
@@ -530,7 +614,7 @@ export function useVideoPlayer({
         } else {
           window.onYouTubeIframeAPIReady = initPlayer;
         }
-      } else if (isBunny) {
+      } else if (isBunny || isGoogleDrive) {
         initPlayer();
       }
     }, 100);
