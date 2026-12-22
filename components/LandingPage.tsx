@@ -210,7 +210,7 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
             </h1>
 
             <p data-hero-copy className="mx-auto max-w-2xl text-base text-muted-foreground md:text-xl">
-              冒牌生審片工具 puts comments, voice notes, and annotations on a single timeline so clients say &quot;yes&quot; faster and your team stops guessing.
+              留言、語音備註與畫面標註都集中在同一條時間軸，讓客戶更快確認，團隊不用再猜來猜去。
             </p>
 
             <div data-hero-copy className="mx-auto flex max-w-md flex-col items-center justify-center gap-2">
@@ -282,7 +282,7 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
               </ul>
               <div className="mt-10 border-l-2 border-primary/50 pl-4">
                 <p className="text-base text-foreground md:text-lg">
-                  冒牌生審片工具 replaces all of that with one link, one timeline, one source of truth.
+                  冒牌生審片工具用一個連結、一條時間軸，整理所有回饋。
                 </p>
               </div>
             </div>
@@ -476,7 +476,7 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
           <div className="mx-auto flex w-full max-w-[1200px] flex-col lg:flex-row gap-12 lg:items-center">
             <div data-reveal className="lg:w-1/2 space-y-6">
               <h2 className="text-4xl font-semibold tracking-[-0.02em] md:text-5xl">客戶不用註冊帳號，也能直接審片。</h2>
-              <p className="text-lg text-muted-foreground">If clients can&apos;t adopt the tool, approvals don&apos;t happen. 冒牌生審片工具 keeps it frictionless.</p>
+              <p className="text-lg text-muted-foreground">工具不好上手，確認流程就會卡住。打開連結就能開始審片。</p>
             </div>
             <div data-reveal className="lg:w-1/2 space-y-4">
               <div className="flex items-start gap-4 border border-border bg-background p-6 transition-transform hover:-translate-y-1">
@@ -518,7 +518,7 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
                 </div>
 
                 <div className="mb-8 flex items-baseline gap-2">
-                  <span className="text-3xl font-semibold text-[#06b6d4]">Free</span>
+                  <span className="text-3xl font-semibold text-[#06b6d4]">免費</span>
                 </div>
                 <p className="mb-8 text-sm text-muted-foreground">適合想掌握所有設定、能自行管理主機的團隊。</p>
 
@@ -611,7 +611,7 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
                   },
                   {
                     q: '儲存空間用完了怎麼辦？',
-                    a: '每月 5 美元可加購 100 GB。若需求更多，請寄信至 info@open-frame.net，我們會協助你評估。',
+                    a: 'You can add 100 GB for $5/mo. If you need much more, contact us at info@open-frame.net and we\'ll help you choose the best setup.',
                   },
                   {
                     q: 'YouTube 匯入不限量是什麼意思？',
@@ -619,7 +619,7 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
                   },
                   {
                     q: '可以自行架設嗎？',
-                    a: 'Yes. The core is open-source and self-hostable. 雲端代管 is for teams who want zero setup.',
+                    a: '可以，核心程式開源並支援自行架設。雲端代管適合不想自行設定主機的團隊。',
                   },
                   {
                     q: '和直接傳 Google Drive 連結有什麼不同？',
