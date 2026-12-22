@@ -39,46 +39,46 @@ const controlButtonClass =
 
 const coreWorkflow功能介紹 = [
   {
-    title: 'Version Compare',
-    description: 'Compare any two versions side-by-side on a single timeline.',
+    title: '版本比較',
+    description: '在同一條時間軸上並排比較任兩個版本。',
     icon: History,
   },
   {
-    title: 'Asset Management',
-    description: 'Keep images and supplementary videos grouped perfectly per cut.',
+    title: '素材管理',
+    description: '依照每個剪輯版本整理圖片與補充影片。',
     icon: FolderOpen,
   },
   {
-    title: 'Version History',
-    description: 'Infinite versioning. Toggle between V1 and V10 without losing where you are.',
+    title: '版本紀錄',
+    description: '保留完整版本紀錄，隨時切換 V1、V10，不會弄丟進度。',
     icon: History,
   },
   {
-    title: 'Approval Workflow',
-    description: 'Assign specific team members or clients to review and sign off on a cut. Get an exact \"Approved\" status.',
+    title: '確認流程',
+    description: '指定團隊成員或客戶審片，並清楚標示「已確認」狀態。',
     icon: CheckCircle,
   },
 ];
 
 const workflowAccelerator功能介紹 = [
   {
-    title: 'Keyboard Shortcuts',
-    description: 'J, K, L, Space, and M controls for professional editing workflows.',
+    title: '快捷鍵',
+    description: '支援 J、K、L、空白鍵與 M，配合專業剪輯流程操作。',
     icon: Keyboard,
   },
   {
-    title: 'PDF/CSV Exports',
-    description: 'Turn video comments into a professional feedback report in one click.',
+    title: '匯出 PDF／CSV',
+    description: '一鍵將影片留言整理成正式回饋報告。',
     icon: FileDown,
   },
   {
-    title: 'Real-time Webhooks',
-    description: 'Get instant Telegram alerts the second a comment is dropped. More integrations coming soon.',
+    title: '即時 Webhook 通知',
+    description: '收到新留言時立即透過 Telegram 通知，更多整合功能陸續推出。',
     icon: BellRing,
   },
   {
-    title: 'Mobile-Optimized Review',
-    description: 'Touch-optimized player for clients reviewing cuts on the move.',
+    title: '行動裝置審片',
+    description: '播放器支援觸控，客戶外出時也能審片。',
     icon: Smartphone,
   },
 ];
