@@ -80,7 +80,7 @@ export const VersionActionsDialog = memo(function VersionActionsDialog({
               <div className="relative">
                 <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
-                  placeholder="https://youtube.com/watch?v=..."
+                  placeholder="YouTube 或 Google Drive 影片連結"
                   value={newVersionUrl}
                   onChange={(e) => onNewVersionUrlChange(e.target.value)}
                   className="pl-10"
@@ -96,9 +96,9 @@ export const VersionActionsDialog = memo(function VersionActionsDialog({
               {newVersionSource && (
                 <p className="text-sm text-green-600 flex items-center gap-1">
                   <CheckCircle2 className="h-4 w-4" />
-                  {newVersionSource.providerId.charAt(0).toUpperCase() +
-                    newVersionSource.providerId.slice(1)}{' '}
-                  video detected
+                  {newVersionSource.providerId === 'google-drive'
+                    ? 'Google Drive 影片連結已辨識'
+                    : `${newVersionSource.providerId} 影片連結已辨識`}
                 </p>
               )}
             </div>
