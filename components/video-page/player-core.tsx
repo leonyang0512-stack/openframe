@@ -156,7 +156,7 @@ export const PlayerCore = memo(function PlayerCore({
         onMouseLeave={handleVideoMouseLeave}
       >
         <div className={cn('relative w-full h-full', isFullscreenMode && 'absolute inset-0')}>
-          {activeProviderId === 'bunny' ? (
+          {activeProviderId === 'bunny' || activeProviderId === 'google-drive' ? (
             <div ref={bunnyViewportRef} className="absolute inset-0 flex items-center justify-center bg-black">
               <div
                 className={cn(
@@ -232,10 +232,10 @@ export const PlayerCore = memo(function PlayerCore({
               <div className="max-w-sm rounded-md border bg-background/95 px-4 py-3 text-center shadow-lg">
                 <div className="mb-2 flex items-center justify-center gap-2 text-sm font-medium">
                   <AlertCircle className="h-4 w-4 text-destructive" />
-                  Unable To Load Video
+                  無法載入影片
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  The Bunny stream is unavailable right now. Please refresh this page in a moment.
+                  影片來源目前無法播放，請確認 Google Drive 分享權限後再試一次。
                 </p>
               </div>
             </div>
