@@ -3,6 +3,7 @@
 import { youtubeProvider } from './youtube';
 import { directProvider } from './direct';
 import { bunnyProvider } from './bunny';
+import { googleDriveProvider } from './google-drive';
 import type { VideoProvider, VideoSource, VideoMetadata, VideoProviderType } from './types';
 import { logError } from '@/lib/logger';
 
@@ -14,6 +15,7 @@ const providers: VideoProvider[] = [
   youtubeProvider,
   directProvider,
   bunnyProvider,
+  googleDriveProvider,
 ];
 
 // Provider lookup map for quick access

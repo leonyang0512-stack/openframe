@@ -73,7 +73,7 @@ export function ApprovalRequestDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Request Approval</DialogTitle>
+          <DialogTitle>提出審核申請</DialogTitle>
           <DialogDescription>
             Select one or more approvers for this version.
           </DialogDescription>
@@ -93,14 +93,14 @@ export function ApprovalRequestDialog({
 
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <p className="text-xs text-muted-foreground">Approvers ({selectedApproverIds.length} selected)</p>
+            <p className="text-xs text-muted-foreground">審核人（已選 {selectedApproverIds.length} 位）</p>
             <Button size="sm" variant="ghost" onClick={onRefreshCandidates} disabled={isLoadingCandidates}>
               {isLoadingCandidates ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Refresh'}
             </Button>
           </div>
           <div className="max-h-56 overflow-y-auto rounded-md border p-2 space-y-1">
             {selectableCandidates.length === 0 ? (
-              <p className="text-sm text-muted-foreground px-2 py-3">No eligible approvers found.</p>
+              <p className="text-sm text-muted-foreground px-2 py-3">找不到可選的審核人。</p>
             ) : (
               selectableCandidates.map((candidate) => {
                 const selected = selectedApproverIds.includes(candidate.id);
@@ -138,11 +138,11 @@ export function ApprovalRequestDialog({
         </div>
 
         <div className="space-y-2">
-          <p className="text-xs text-muted-foreground">Message (optional)</p>
+          <p className="text-xs text-muted-foreground">留言（選填）</p>
           <Textarea
             value={message}
             onChange={(event) => setMessage(event.target.value)}
-            placeholder="Include context for the approvers..."
+            placeholder="提供審核人需要的背景資訊…"
             rows={3}
             maxLength={2000}
             disabled={isBlockedByPendingRequest}

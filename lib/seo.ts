@@ -26,16 +26,16 @@ export function getSiteUrl(): string {
 
 export const seoConfig = {
   name: 'OpenFrame',
-  title: 'Open Source Video Review Platform',
+  title: '共同審片與影片回饋平台',
   description:
-    'OpenFrame is an open source video review platform for collecting timestamped feedback with text and voice comments.',
+    'OpenFrame 是團隊共同審片平台，可在影片時間點留下文字與語音回饋。',
   keywords: [
-    'open source video review platform',
-    'video review tool',
-    'timestamped video feedback',
-    'video collaboration',
-    'video annotation',
-    'creative review workflow',
+    '共同審片平台',
+    '影片審片工具',
+    '影片時間碼回饋',
+    '影片協作',
+    '影片畫面註記',
+    '創作審片流程',
   ],
   url: getSiteUrl(),
   ogImage: '/meta.webp',

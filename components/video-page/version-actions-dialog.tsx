@@ -61,7 +61,7 @@ export const VersionActionsDialog = memo(function VersionActionsDialog({
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Add New Version</DialogTitle>
+          <DialogTitle>新增影片版本</DialogTitle>
           <DialogDescription>
             Upload a new version of this video. The new version will become active.
           </DialogDescription>
@@ -69,18 +69,18 @@ export const VersionActionsDialog = memo(function VersionActionsDialog({
         <div className="space-y-4 mt-2">
           <Tabs value={newVersionMode} onValueChange={(v) => onNewVersionModeChange(v as 'url' | 'file')} className="mb-2">
             <TabsList className={`grid w-full ${bunnyUploadsEnabled ? 'grid-cols-2' : 'grid-cols-1'}`}>
-              <TabsTrigger value="url">Link URL</TabsTrigger>
-              {bunnyUploadsEnabled ? <TabsTrigger value="file">Upload File</TabsTrigger> : null}
+              <TabsTrigger value="url">影片連結</TabsTrigger>
+              {bunnyUploadsEnabled ? <TabsTrigger value="file">上傳檔案</TabsTrigger> : null}
             </TabsList>
           </Tabs>
 
           {newVersionMode === 'url' ? (
             <div className="space-y-2">
-              <Label>Video URL</Label>
+              <Label>影片網址</Label>
               <div className="relative">
                 <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
-                  placeholder="https://youtube.com/watch?v=..."
+                  placeholder="YouTube 或 Google Drive 影片連結"
                   value={newVersionUrl}
                   onChange={(e) => onNewVersionUrlChange(e.target.value)}
                   className="pl-10"
@@ -96,15 +96,15 @@ export const VersionActionsDialog = memo(function VersionActionsDialog({
               {newVersionSource && (
                 <p className="text-sm text-green-600 flex items-center gap-1">
                   <CheckCircle2 className="h-4 w-4" />
-                  {newVersionSource.providerId.charAt(0).toUpperCase() +
-                    newVersionSource.providerId.slice(1)}{' '}
-                  video detected
+                  {newVersionSource.providerId === 'google-drive'
+                    ? 'Google Drive 影片連結已辨識'
+                    : `${newVersionSource.providerId} 影片連結已辨識`}
                 </p>
               )}
             </div>
           ) : (
             <div className="space-y-2">
-              <Label htmlFor="versionFile">Video File</Label>
+              <Label htmlFor="versionFile">影片檔案</Label>
               <div className="flex items-center justify-center w-full">
                 <label htmlFor="versionFile" className={`flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-lg cursor-pointer bg-muted/30 hover:bg-muted/50 transition-colors ${newVersionFile ? 'border-primary' : 'border-border'}`}>
                   <div className="flex flex-col items-center justify-center pt-5 pb-6">
@@ -120,7 +120,7 @@ export const VersionActionsDialog = memo(function VersionActionsDialog({
                       <>
                         <UploadCloud className="w-8 h-8 mb-2 text-muted-foreground" />
                         <p className="mb-1 text-sm text-muted-foreground">
-                          <span className="font-semibold">Click to upload</span> or drag and drop
+                          <span className="font-semibold">點擊上傳</span> 或拖曳檔案到這裡
                         </p>
                         <p className="text-xs text-muted-foreground">MP4, WebM, or OGG</p>
                       </>
@@ -140,9 +140,9 @@ export const VersionActionsDialog = memo(function VersionActionsDialog({
           )}
 
           <div className="space-y-2">
-            <Label>Version Label (optional)</Label>
+            <Label>版本名稱（選填）</Label>
             <Input
-              placeholder="e.g. Final Cut, Review Round 2"
+              placeholder="例如：最終版、第 2 輪審片"
               value={newVersionLabel}
               onChange={(e) => onNewVersionLabelChange(e.target.value)}
               disabled={isCreatingVersion}

@@ -537,7 +537,7 @@ export const BunnyPreviewPlayer = forwardRef<BunnyPreviewPlayerHandle, BunnyPrev
 
         {showErrorOverlay && (
           <div className="absolute inset-0 bg-black/65 flex items-center justify-center">
-            <p className="text-xs text-white/85">Unable to load Bunny preview. Please try again in a moment.</p>
+            <p className="text-xs text-white/85">無法載入 Bunny 預覽，請稍後再試。</p>
           </div>
         )}
       </div>
