@@ -86,7 +86,7 @@ const workflowAccelerator功能介紹 = [
 export function LandingPage({ isLoggedIn }: LandingPageProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const navbarRef = useRef<HTMLElement | null>(null);
-  const hostedCtaHref = isLoggedIn ? '/dashboard' : '/register';
+  const hostedCtaHref = isLoggedIn ? '/dashboard' : '/login';
 
   useEffect(() => {
     const cleanupHandlers: Array<() => void> = [];
@@ -151,42 +151,7 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
             <span className="relative z-10 text-xs font-semibold tracking-[0.12em]">冒牌生審片工具</span>
           </Link>
 
-          <nav className="hidden items-center gap-6 text-[11px] font-medium uppercase tracking-[0.14em] md:flex">
-            <Link className="text-muted-foreground transition-colors hover:text-foreground" href="#features">
-              功能介紹
-            </Link>
-            <Link className="text-muted-foreground transition-colors hover:text-foreground" href="#pricing">
-              方案
-            </Link>
-            <a className="text-muted-foreground transition-colors hover:text-foreground" href="https://github.com/yusufipk/OpenFrame" target="_blank" rel="noreferrer">
-              GitHub
-            </a>
-            <a className="text-muted-foreground transition-colors hover:text-foreground" href="mailto:info@open-frame.net">
-              聯絡我們
-            </a>
-          </nav>
 
-          <div className="flex items-center gap-2">
-            {isLoggedIn ? (
-              <Link href="/dashboard" className={controlButtonClass}>
-                <span className="pointer-events-none absolute inset-0 -translate-x-[101%] bg-primary/10 transition-transform duration-300 group-hover:translate-x-0" />
-                <span className="relative z-10 inline-flex items-center gap-2">
-                  Dashboard
-                  <MoveRight className="h-3.5 w-3.5" />
-                </span>
-              </Link>
-            ) : (
-              <>
-                <Link href="/login" className="text-xs font-medium text-muted-foreground hover:text-foreground hidden sm:block mr-4">
-                  登入
-                </Link>
-                <Link href="/register" className={controlButtonClass}>
-                  <span className="pointer-events-none absolute inset-0 -translate-x-[101%] bg-primary/10 transition-transform duration-300 group-hover:translate-x-0" />
-                  <span className="relative z-10">免費開始</span>
-                </Link>
-              </>
-            )}
-          </div>
         </div>
       </header>
 
@@ -201,31 +166,19 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75"></span>
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-primary"></span>
               </span>
-              <span className="font-mono tracking-wide uppercase">開源影片審片工具</span>
+              <span className="font-mono tracking-wide uppercase">冒牌生團隊內部協作</span>
             </div>
 
             <h1 data-hero-copy className="text-4xl font-semibold leading-[0.95] tracking-[-0.03em] sm:text-5xl md:text-6xl lg:text-7xl">
-              影片審核時間，縮短一半。 <br className="hidden md:block" />
-              <span className="text-muted-foreground">別再追著時間碼跑。</span>
+              影片、註解與修改進度，<br className="hidden md:block" />
+              <span className="text-muted-foreground">團隊一起看得清楚。</span>
             </h1>
 
             <p data-hero-copy className="mx-auto max-w-2xl text-base text-muted-foreground md:text-xl">
-              留言、語音備註與畫面標註都集中在同一條時間軸，讓客戶更快確認，團隊不用再猜來猜去。
+              團隊可以在同一個地方觀看影片、留下時間點註解與畫面標記，並追蹤每次修改。留下註解前輸入名字，大家就能清楚知道是誰提出的意見。
             </p>
 
-            <div data-hero-copy className="mx-auto flex max-w-md flex-col items-center justify-center gap-2">
-              <Link
-                href={hostedCtaHref}
-                className="group relative isolate inline-flex h-12 min-w-max items-center justify-center overflow-hidden border border-primary bg-primary px-10 text-sm font-medium whitespace-nowrap text-primary-foreground transition-transform duration-300 hover:scale-[1.02]"
-              >
-                免費開始
-                <MoveRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
 
-              <a href="#pricing" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-                想自行架設？ <ArrowRight className="ml-1 inline h-3.5 w-3.5" />
-              </a>
-            </div>
           </div>
 
           <div data-hero-copy className="relative mx-auto mt-20 w-full max-w-[1200px]">
@@ -257,6 +210,7 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
           </div>
         </section>
 
+        <div className="hidden">
         {/* 2) PROBLEM BLOCK */}
         <section className="border-y border-border bg-card/10 px-4 py-16 sm:px-6 lg:px-8">
           <div className="mx-auto w-full max-w-[1200px]">
@@ -667,6 +621,7 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
             </Link>
           </div>
         </section>
+        </div>
       </main>
 
       <footer className="border-t border-border bg-background px-4 py-8 sm:px-6 lg:px-8">
