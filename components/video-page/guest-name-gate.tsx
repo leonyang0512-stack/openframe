@@ -1,7 +1,6 @@
 'use client';
 
 import { memo } from 'react';
-import Link from 'next/link';
 import { User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -24,14 +23,14 @@ export const GuestNameGate = memo(function GuestNameGate({
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 mb-4">
             <User className="h-6 w-6 text-primary" />
           </div>
-          <h1 className="text-xl font-semibold mb-1">Welcome to OpenFrame</h1>
+          <h1 className="text-xl font-semibold mb-1">歡迎使用 OpenFrame</h1>
           <p className="text-sm text-muted-foreground">
-            Enter your name to view and comment on this video
+            輸入你的名字，讓團隊知道這則註解是誰留下的
           </p>
         </div>
         <div className="space-y-3">
           <Input
-            placeholder="Your name"
+            placeholder="你的稱呼"
             value={guestName}
             onChange={(e) => setGuestName(e.target.value)}
             onKeyDown={(e) => {
@@ -46,16 +45,9 @@ export const GuestNameGate = memo(function GuestNameGate({
             disabled={!guestName.trim()}
             onClick={onConfirm}
           >
-            Continue
+            開始註解
           </Button>
         </div>
-        <p className="text-xs text-muted-foreground text-center mt-4">
-          Or{' '}
-          <Link href="/login" className="text-primary hover:underline">
-            sign in
-          </Link>{' '}
-          for a full account
-        </p>
       </div>
     </div>
   );
