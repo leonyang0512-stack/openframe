@@ -37,7 +37,7 @@ interface LandingPageProps {
 const controlButtonClass =
   'group relative isolate inline-flex h-8 items-center justify-center overflow-hidden border border-border bg-background px-2.5 text-[11px] font-medium text-foreground transition-colors duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring sm:h-9 sm:px-4 sm:text-xs';
 
-const coreWorkflowFeatures = [
+const coreWorkflow功能介紹 = [
   {
     title: 'Version Compare',
     description: 'Compare any two versions side-by-side on a single timeline.',
@@ -60,7 +60,7 @@ const coreWorkflowFeatures = [
   },
 ];
 
-const workflowAcceleratorFeatures = [
+const workflowAccelerator功能介紹 = [
   {
     title: 'Keyboard Shortcuts',
     description: 'J, K, L, Space, and M controls for professional editing workflows.',
@@ -148,21 +148,21 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
           <Link href="/" className="group relative isolate inline-flex items-center gap-2 overflow-hidden border border-border bg-background px-3 py-2">
             <span className="pointer-events-none absolute inset-0 -translate-x-[101%] bg-primary/10 transition-transform duration-300 group-hover:translate-x-0" />
             <Video className="relative z-10 h-4 w-4 text-primary" />
-            <span className="relative z-10 text-xs font-semibold tracking-[0.12em]">OPENFRAME</span>
+            <span className="relative z-10 text-xs font-semibold tracking-[0.12em]">冒牌生審片工具</span>
           </Link>
 
           <nav className="hidden items-center gap-6 text-[11px] font-medium uppercase tracking-[0.14em] md:flex">
             <Link className="text-muted-foreground transition-colors hover:text-foreground" href="#features">
-              Features
+              功能介紹
             </Link>
             <Link className="text-muted-foreground transition-colors hover:text-foreground" href="#pricing">
-              Pricing
+              方案
             </Link>
-            <a className="text-muted-foreground transition-colors hover:text-foreground" href="https://github.com/yusufipk/OpenFrame" target="_blank" rel="noreferrer">
+            <a className="text-muted-foreground transition-colors hover:text-foreground" href="https://github.com/yusufipk/冒牌生審片工具" target="_blank" rel="noreferrer">
               GitHub
             </a>
             <a className="text-muted-foreground transition-colors hover:text-foreground" href="mailto:info@open-frame.net">
-              Contact
+              聯絡我們
             </a>
           </nav>
 
@@ -178,11 +178,11 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
             ) : (
               <>
                 <Link href="/login" className="text-xs font-medium text-muted-foreground hover:text-foreground hidden sm:block mr-4">
-                  Log in
+                  登入
                 </Link>
                 <Link href="/register" className={controlButtonClass}>
                   <span className="pointer-events-none absolute inset-0 -translate-x-[101%] bg-primary/10 transition-transform duration-300 group-hover:translate-x-0" />
-                  <span className="relative z-10">Get Started Free</span>
+                  <span className="relative z-10">免費開始</span>
                 </Link>
               </>
             )}
@@ -201,16 +201,16 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75"></span>
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-primary"></span>
               </span>
-              <span className="font-mono tracking-wide uppercase">Open Source Video Review</span>
+              <span className="font-mono tracking-wide uppercase">開源影片審片工具</span>
             </div>
 
             <h1 data-hero-copy className="text-4xl font-semibold leading-[0.95] tracking-[-0.03em] sm:text-5xl md:text-6xl lg:text-7xl">
-              Cut Video Approval Time in Half. <br className="hidden md:block" />
-              <span className="text-muted-foreground">Stop Chasing Timecodes.</span>
+              影片審核時間，縮短一半。 <br className="hidden md:block" />
+              <span className="text-muted-foreground">別再追著時間碼跑。</span>
             </h1>
 
             <p data-hero-copy className="mx-auto max-w-2xl text-base text-muted-foreground md:text-xl">
-              OpenFrame puts comments, voice notes, and annotations on a single timeline so clients say &quot;yes&quot; faster and your team stops guessing.
+              冒牌生審片工具 puts comments, voice notes, and annotations on a single timeline so clients say &quot;yes&quot; faster and your team stops guessing.
             </p>
 
             <div data-hero-copy className="mx-auto flex max-w-md flex-col items-center justify-center gap-2">
@@ -218,12 +218,12 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
                 href={hostedCtaHref}
                 className="group relative isolate inline-flex h-12 min-w-max items-center justify-center overflow-hidden border border-primary bg-primary px-10 text-sm font-medium whitespace-nowrap text-primary-foreground transition-transform duration-300 hover:scale-[1.02]"
               >
-                Start free
+                免費開始
                 <MoveRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
 
               <a href="#pricing" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-                Prefer self-hosting? <ArrowRight className="ml-1 inline h-3.5 w-3.5" />
+                想自行架設？ <ArrowRight className="ml-1 inline h-3.5 w-3.5" />
               </a>
             </div>
           </div>
@@ -232,7 +232,7 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
             <div className="relative aspect-[16/9] w-full overflow-hidden border border-border bg-card shadow-2xl rounded-lg">
               <Image
                 src="/landing/deep-dive-dashboard-2.webp"
-                alt="Product Interface Preview"
+                alt="產品介面預覽"
                 fill
                 className="object-cover"
                 priority
@@ -261,28 +261,28 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
         <section className="border-y border-border bg-card/10 px-4 py-16 sm:px-6 lg:px-8">
           <div className="mx-auto w-full max-w-[1200px]">
             <div className="mx-auto max-w-4xl">
-              <h2 className="text-3xl font-semibold tracking-[-0.02em] md:text-5xl">Feedback chaos looks like this:</h2>
+              <h2 className="text-3xl font-semibold tracking-[-0.02em] md:text-5xl">回饋混亂，通常長這樣：</h2>
               <ul className="mt-8 space-y-4 text-base text-muted-foreground md:text-lg">
                 <li className="flex items-start gap-3">
                   <XCircle className="mt-1 h-5 w-5 shrink-0 text-red-500/80" />
-                  <span>Comments spread across WhatsApp, email, and random screenshots.</span>
+                  <span>意見散落在 WhatsApp、電子郵件和各種截圖裡。</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <XCircle className="mt-1 h-5 w-5 shrink-0 text-red-500/80" />
-                  <span>&quot;Around 1:12&quot; turns into 10 minutes of guessing.</span>
+                  <span>「大約 1:12 那裡」變成大家猜十分鐘。</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <XCircle className="mt-1 h-5 w-5 shrink-0 text-red-500/80" />
-                  <span>Nobody knows which version is actually the latest.</span>
+                  <span>沒人確定哪個版本才是最新的。</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <XCircle className="mt-1 h-5 w-5 shrink-0 text-red-500/80" />
-                  <span>One unclear note becomes a full extra revision round.</span>
+                  <span>一句不清楚的意見，又多改一輪。</span>
                 </li>
               </ul>
               <div className="mt-10 border-l-2 border-primary/50 pl-4">
                 <p className="text-base text-foreground md:text-lg">
-                  OpenFrame replaces all of that with one link, one timeline, one source of truth.
+                  冒牌生審片工具 replaces all of that with one link, one timeline, one source of truth.
                 </p>
               </div>
             </div>
@@ -293,15 +293,15 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
         <section className="border-b border-border bg-background px-4 py-20 sm:px-6 lg:px-8">
           <div className="mx-auto w-full max-w-[1200px]">
             <div className="mb-16 text-center">
-              <h2 className="text-3xl font-semibold tracking-[-0.02em] md:text-5xl">From upload to approval — in one flow.</h2>
+              <h2 className="text-3xl font-semibold tracking-[-0.02em] md:text-5xl">從上傳到確認，一個流程完成。</h2>
             </div>
 
             <div className="grid gap-4 md:grid-cols-4 relative">
               {[
-                { label: 'Upload a cut', icon: Upload },
-                { label: 'Share a review link', icon: Share2 },
-                { label: 'Get timestamped feedback', icon: MessageSquare },
-                { label: 'Mark approved and move on', icon: Check }
+                { label: '上傳影片', icon: Upload },
+                { label: '分享審片連結', icon: Share2 },
+                { label: '收到時間標記回饋', icon: MessageSquare },
+                { label: '確認通過，繼續下一步', icon: Check }
               ].map((step, idx, arr) => (
                 <div key={step.label} className="group relative flex flex-col items-center">
                   <div className="flex flex-col items-center justify-center w-full min-h-[100px] md:aspect-[4/3] border border-border bg-card/20 px-4 py-6 md:p-6 text-center relative z-10 transition-all duration-300 group-hover:border-primary/40 group-hover:bg-card/40">
@@ -340,16 +340,16 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
             <div className="mx-auto flex w-full max-w-[1200px] flex-col-reverse items-center justify-between gap-12 px-4 py-20 sm:px-6 lg:flex-row lg:px-8 lg:py-32">
               <div data-reveal className="w-full lg:w-1/2 relative">
                 <div className="relative aspect-[16/10] w-full border border-border/50 bg-background overflow-hidden">
-                  <Image src="/landing/compare-v2.webp" alt="Comparison Mode" fill className="object-cover object-left-top" sizes="(min-width: 1024px) 50vw, 100vw" />
+                  <Image src="/landing/compare-v2.webp" alt="版本比較模式" fill className="object-cover object-left-top" sizes="(min-width: 1024px) 50vw, 100vw" />
                   <div className="absolute inset-0 bg-background/5" />
                 </div>
               </div>
               <div data-reveal className="w-full lg:w-1/2 space-y-6">
-                <h2 className="text-3xl font-semibold tracking-[-0.02em] md:text-5xl">Compare versions side-by-side. End &quot;which cut is this?&quot;</h2>
+                <h2 className="text-3xl font-semibold tracking-[-0.02em] md:text-5xl">並排比較版本，不再問「這是哪一版？」</h2>
                 <p className="text-base text-muted-foreground md:text-lg">
-                  See what actually changed between versions then approve with confidence.
+                  清楚看見版本差異，確認內容更有把握。
                 </p>
-                <p className="text-xs uppercase tracking-[0.14em] text-primary">Cuts revision cycles.</p>
+                <p className="text-xs uppercase tracking-[0.14em] text-primary">減少來回修改。</p>
               </div>
             </div>
           </div>
@@ -358,11 +358,11 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
           <div className="border-b border-border bg-background">
             <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center justify-between gap-12 px-4 py-20 sm:px-6 lg:flex-row lg:px-8 lg:py-32">
               <div data-reveal className="w-full lg:w-1/2 space-y-6">
-                <h2 className="text-3xl font-semibold tracking-[-0.02em] md:text-5xl">Explain it better with Voice.</h2>
+                <h2 className="text-3xl font-semibold tracking-[-0.02em] md:text-5xl">用語音把意見說清楚。</h2>
                 <p className="text-base text-muted-foreground md:text-lg">
-                  No more &quot;What did you mean by this?&quot; emails. Every note lands at the exact moment in the video.
+                  不用再寄信追問「你這句是什麼意思？」每則備註都會對應影片中的時間點。
                 </p>
-                <p className="text-xs uppercase tracking-[0.14em] text-primary">Faster feedback. Fewer misunderstandings.</p>
+                <p className="text-xs uppercase tracking-[0.14em] text-primary">回饋更快，誤會更少。</p>
               </div>
               <div data-reveal className="w-full lg:w-1/2">
                 <div className="border border-border bg-card p-6">
@@ -396,7 +396,7 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
             <div className="mx-auto flex w-full max-w-[1200px] flex-col-reverse items-center justify-between gap-12 px-4 py-20 sm:px-6 lg:flex-row lg:px-8 lg:py-32">
               <div data-reveal className="w-full lg:w-1/2 relative aspect-video bg-card border border-border p-4">
                 <div className="relative h-full w-full border border-border/50 overflow-hidden bg-background">
-                  <Image src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&w=800&q=80" alt="Annotate" fill className="object-cover opacity-70" />
+                  <Image src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&w=800&q=80" alt="畫面標註" fill className="object-cover opacity-70" />
                   <svg className="absolute inset-0 h-full w-full pointer-events-none" viewBox="0 0 800 450" fill="none">
                     <circle cx="500" cy="225" r="80" stroke="#06b6d4" strokeWidth="4" className="opacity-90 drop-shadow-[0_0_8px_rgba(6,182,212,0.8)]" />
                     <path d="M500 145 Q550 80 620 120" stroke="#06b6d4" strokeWidth="4" className="opacity-90" strokeLinecap="round" />
@@ -423,11 +423,11 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
                 </div>
               </div>
               <div data-reveal className="w-full lg:w-1/2 space-y-6">
-                <h2 className="text-3xl font-semibold tracking-[-0.02em] md:text-5xl">Point. Draw. Done.</h2>
+                <h2 className="text-3xl font-semibold tracking-[-0.02em] md:text-5xl">指給你看，畫出來，就完成。</h2>
                 <p className="text-base text-muted-foreground md:text-lg">
-                  Precise feedback that leaves zero room for error. Circle, sketch, and point directly on the video frame.
+                  直接在影片畫面圈選、繪製與指示，讓回饋更精準。
                 </p>
-                <p className="text-xs uppercase tracking-[0.14em] text-primary">Stops &quot;I thought you meant...&quot;</p>
+                <p className="text-xs uppercase tracking-[0.14em] text-primary">不再出現「我以為你是說……」</p>
               </div>
             </div>
           </div>
@@ -437,15 +437,15 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
         <section className="border-b border-border px-4 py-20 sm:px-6 lg:px-8 lg:py-32 bg-background">
           <div className="mx-auto w-full max-w-[1200px]">
             <div data-reveal className="mb-12 flex flex-col items-center text-center">
-              <h2 className="text-3xl font-semibold tracking-[-0.02em] md:text-5xl">Everything a real production workflow needs.</h2>
-              <p className="mt-4 max-w-2xl text-base text-muted-foreground">The core tools teams expect without the complexity that slows clients down.</p>
+              <h2 className="text-3xl font-semibold tracking-[-0.02em] md:text-5xl">製作流程需要的工具，都在這裡。</h2>
+              <p className="mt-4 max-w-2xl text-base text-muted-foreground">團隊需要的功能一次備齊，客戶也能輕鬆上手。</p>
             </div>
 
             <div className="space-y-10">
               <div>
-                <p data-reveal className="mb-4 text-xs uppercase tracking-[0.14em] text-muted-foreground">Core workflow</p>
+                <p data-reveal className="mb-4 text-xs uppercase tracking-[0.14em] text-muted-foreground">核心流程</p>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {coreWorkflowFeatures.map((feat) => (
+                  {coreWorkflow功能介紹.map((feat) => (
                     <div key={feat.title} data-reveal className="group border border-border bg-card p-6 transition-colors hover:border-primary/50 hover:bg-card/80">
                       <feat.icon className="mb-4 h-6 w-6 text-primary" />
                       <h3 className="mb-2 text-lg font-medium">{feat.title}</h3>
@@ -456,9 +456,9 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
               </div>
 
               <div>
-                <p data-reveal className="mb-4 text-xs uppercase tracking-[0.14em] text-muted-foreground">Workflow Accelerators</p>
+                <p data-reveal className="mb-4 text-xs uppercase tracking-[0.14em] text-muted-foreground">效率工具</p>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  {workflowAcceleratorFeatures.map((feat) => (
+                  {workflowAccelerator功能介紹.map((feat) => (
                     <div key={feat.title} data-reveal className="group border border-border bg-card p-6 transition-colors hover:border-primary/50 hover:bg-card/80">
                       <feat.icon className="mb-4 h-6 w-6 text-primary" />
                       <h3 className="mb-2 text-lg font-medium">{feat.title}</h3>
@@ -475,26 +475,26 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
         <section className="border-b border-border bg-card/20 px-4 py-20 sm:px-6 lg:px-8 lg:py-32">
           <div className="mx-auto flex w-full max-w-[1200px] flex-col lg:flex-row gap-12 lg:items-center">
             <div data-reveal className="lg:w-1/2 space-y-6">
-              <h2 className="text-4xl font-semibold tracking-[-0.02em] md:text-5xl">Clients don&apos;t need an account. They just review.</h2>
-              <p className="text-lg text-muted-foreground">If clients can&apos;t adopt the tool, approvals don&apos;t happen. OpenFrame keeps it frictionless.</p>
+              <h2 className="text-4xl font-semibold tracking-[-0.02em] md:text-5xl">客戶不用註冊帳號，也能直接審片。</h2>
+              <p className="text-lg text-muted-foreground">If clients can&apos;t adopt the tool, approvals don&apos;t happen. 冒牌生審片工具 keeps it frictionless.</p>
             </div>
             <div data-reveal className="lg:w-1/2 space-y-4">
               <div className="flex items-start gap-4 border border-border bg-background p-6 transition-transform hover:-translate-y-1">
                 <LinkIcon className="mt-1 h-6 w-6 shrink-0 text-primary" />
                 <div>
-                  <h3 className="text-lg font-semibold">One link. Review in the browser.</h3>
+                  <h3 className="text-lg font-semibold">一個連結，直接在瀏覽器審片。</h3>
                 </div>
               </div>
               <div className="flex items-start gap-4 border border-border bg-background p-6 transition-transform hover:-translate-y-1">
                 <Smartphone className="mt-1 h-6 w-6 shrink-0 text-primary" />
                 <div>
-                  <h3 className="text-lg font-semibold">Works great on mobile.</h3>
+                  <h3 className="text-lg font-semibold">手機也好操作。</h3>
                 </div>
               </div>
               <div className="flex items-start gap-4 border border-border bg-background p-6 transition-transform hover:-translate-y-1">
                 <MessageSquare className="mt-1 h-6 w-6 shrink-0 text-primary" />
                 <div>
-                  <h3 className="text-lg font-semibold">Timestamped notes that are impossible to miss.</h3>
+                  <h3 className="text-lg font-semibold">附時間標記的意見，一眼就能找到。</h3>
                 </div>
               </div>
             </div>
@@ -506,7 +506,7 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
           <div className="mx-auto w-full max-w-[1200px]">
             <div data-reveal className="mb-16">
               <h2 className="text-3xl font-semibold md:text-5xl text-foreground" style={{ fontFamily: 'monospace', letterSpacing: '-0.02em' }}>
-                Deploy it yourself - or let us run it for you.
+                自行架設，或交給我們代管。
               </h2>
             </div>
 
@@ -514,68 +514,68 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
               {/* Card 1: Open Source */}
               <div data-reveal className="relative flex flex-col border border-border/40 bg-[#141414] p-8">
                 <div className="mb-6">
-                  <h3 className="text-xl font-semibold text-foreground">Open Source (Self-hosted)</h3>
+                  <h3 className="text-xl font-semibold text-foreground">開源版（自行架設）</h3>
                 </div>
 
                 <div className="mb-8 flex items-baseline gap-2">
                   <span className="text-3xl font-semibold text-[#06b6d4]">Free</span>
                 </div>
-                <p className="mb-8 text-sm text-muted-foreground">For teams who want full control and can run their own infrastructure.</p>
+                <p className="mb-8 text-sm text-muted-foreground">適合想掌握所有設定、能自行管理主機的團隊。</p>
 
                 <ul className="mb-8 flex-1 space-y-4 text-sm text-foreground/80">
-                  <li className="flex items-center gap-3"><CheckSquare className="h-4 w-4 text-[#06b6d4]" />Full codebase access</li>
-                  <li className="flex items-center gap-3"><CheckSquare className="h-4 w-4 text-[#06b6d4]" />Self-hosted infrastructure control</li>
-                  <li className="flex items-center gap-3"><CheckSquare className="h-4 w-4 text-[#06b6d4]" />Manual update cadence</li>
+                  <li className="flex items-center gap-3"><CheckSquare className="h-4 w-4 text-[#06b6d4]" />完整程式碼</li>
+                  <li className="flex items-center gap-3"><CheckSquare className="h-4 w-4 text-[#06b6d4]" />自行掌控主機與資料</li>
+                  <li className="flex items-center gap-3"><CheckSquare className="h-4 w-4 text-[#06b6d4]" />自行安排更新</li>
                 </ul>
 
-                <a href="https://github.com/yusufipk/OpenFrame" target="_blank" rel="noreferrer" className="mt-auto group relative isolate inline-flex h-12 w-full items-center justify-center overflow-hidden border border-border/50 bg-[#0a0a0a] font-medium text-foreground transition-colors hover:bg-white/5 text-sm">
-                  <Github className="mr-2 h-4 w-4" /> View on GitHub
+                <a href="https://github.com/yusufipk/冒牌生審片工具" target="_blank" rel="noreferrer" className="mt-auto group relative isolate inline-flex h-12 w-full items-center justify-center overflow-hidden border border-border/50 bg-[#0a0a0a] font-medium text-foreground transition-colors hover:bg-white/5 text-sm">
+                  <Github className="mr-2 h-4 w-4" /> 前往 GitHub 查看
                 </a>
               </div>
 
-              {/* Card 2: Hosted Cloud */}
+              {/* Card 2: 雲端代管 */}
               <div data-reveal className="relative flex flex-col border border-[#06b6d4]/40 bg-[#141414] p-8">
                 <div className="mb-6">
-                  <p className="font-mono text-[10px] uppercase font-semibold text-muted-foreground tracking-widest mb-4">Best for teams who want zero setup.</p>
-                  <h3 className="text-xl font-semibold text-foreground">Hosted Cloud</h3>
+                  <p className="font-mono text-[10px] uppercase font-semibold text-muted-foreground tracking-widest mb-4">適合不想處理架設的團隊。</p>
+                  <h3 className="text-xl font-semibold text-foreground">雲端代管</h3>
                 </div>
 
                 <div className="mb-6 flex items-baseline gap-2">
                   <span className="text-3xl font-semibold text-[#06b6d4]">$10</span>
-                  <span className="text-[#06b6d4]">/ month</span>
+                  <span className="text-[#06b6d4]">／月</span>
                 </div>
 
                 <ul className="mb-8 flex-1 space-y-4 text-sm text-foreground/80">
-                  <li className="flex items-start gap-3"><CheckSquare className="mt-0.5 shrink-0 h-4 w-4 text-[#06b6d4]" /><span>Unlimited collaborators</span></li>
-                  <li className="flex items-start gap-3"><CheckSquare className="mt-0.5 shrink-0 h-4 w-4 text-[#06b6d4]" /><span>Timestamped comments + voice notes</span></li>
-                  <li className="flex items-start gap-3"><CheckSquare className="mt-0.5 shrink-0 h-4 w-4 text-[#06b6d4]" /><span>Annotations + version compare</span></li>
-                  <li className="flex items-start gap-3"><CheckSquare className="mt-0.5 shrink-0 h-4 w-4 text-[#06b6d4]" /><span>Share links with permissions</span></li>
-                  <li className="flex items-start gap-3"><CheckSquare className="mt-0.5 shrink-0 h-4 w-4 text-[#06b6d4]" /><span>Exports (PDF/CSV)</span></li>
-                  <li className="flex items-start gap-3"><CheckSquare className="mt-0.5 shrink-0 h-4 w-4 text-[#06b6d4]" /><span>Unlimited YouTube Video Imports</span></li>
-                  <li className="flex items-start gap-3"><CheckSquare className="mt-0.5 shrink-0 h-4 w-4 text-[#06b6d4]" /><span>Includes: 200 GB Storage</span></li>
+                  <li className="flex items-start gap-3"><CheckSquare className="mt-0.5 shrink-0 h-4 w-4 text-[#06b6d4]" /><span>協作者人數不限</span></li>
+                  <li className="flex items-start gap-3"><CheckSquare className="mt-0.5 shrink-0 h-4 w-4 text-[#06b6d4]" /><span>時間標記留言與語音備註</span></li>
+                  <li className="flex items-start gap-3"><CheckSquare className="mt-0.5 shrink-0 h-4 w-4 text-[#06b6d4]" /><span>畫面標註與版本比較</span></li>
+                  <li className="flex items-start gap-3"><CheckSquare className="mt-0.5 shrink-0 h-4 w-4 text-[#06b6d4]" /><span>可設定權限的分享連結</span></li>
+                  <li className="flex items-start gap-3"><CheckSquare className="mt-0.5 shrink-0 h-4 w-4 text-[#06b6d4]" /><span>匯出 PDF／CSV</span></li>
+                  <li className="flex items-start gap-3"><CheckSquare className="mt-0.5 shrink-0 h-4 w-4 text-[#06b6d4]" /><span>YouTube 影片匯入不限量</span></li>
+                  <li className="flex items-start gap-3"><CheckSquare className="mt-0.5 shrink-0 h-4 w-4 text-[#06b6d4]" /><span>包含 200 GB 儲存空間</span></li>
                 </ul>
-                <p className="mb-8 text-sm text-muted-foreground">Need more storage? Add 100 GB for $5/mo.</p>
+                <p className="mb-8 text-sm text-muted-foreground">需要更多空間？每月 5 美元可加購 100 GB。</p>
 
                 <Link href={hostedCtaHref} className="mt-auto group relative isolate inline-flex h-12 w-full items-center justify-center overflow-hidden bg-[#06b6d4] font-medium text-black transition-colors hover:bg-[#06b6d4]/90 text-sm">
-                  Start free
+                  免費開始
                 </Link>
               </div>
 
               {/* Card 3: Studio & Agency */}
               <div data-reveal className="relative flex flex-col border border-border/40 bg-[#141414] p-8">
                 <div className="mb-6">
-                  <h3 className="text-xl font-semibold text-foreground">Need more than the standard limits?</h3>
+                  <h3 className="text-xl font-semibold text-foreground">標準方案不夠用？</h3>
                 </div>
                 <div className="mb-6 flex items-baseline gap-2">
-                  <span className="text-3xl font-semibold text-[#06b6d4]">Let&apos;s talk</span>
+                  <span className="text-3xl font-semibold text-[#06b6d4]">聯絡洽談</span>
                 </div>
 
                 <p className="mb-8 text-sm text-foreground/80 leading-relaxed">
-                  Custom capacity and setup help for high-volume production teams. Tell us your storage, usage, and workflow - we&apos;ll recommend the right approach.
+                  為大量製作團隊提供客製容量與設定協助。告訴我們你的儲存需求和工作流程，我們會一起找合適方案。
                 </p>
 
                 <a href="mailto:support@openframe.com" className="group relative isolate inline-flex h-12 w-full items-center justify-center overflow-hidden bg-[#0a0a0a] font-medium text-foreground transition-colors hover:bg-white/5 border border-border/50 text-sm">
-                  Contact us
+                  聯絡我們 us
                 </a>
               </div>
 
@@ -587,59 +587,59 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
         <section className="border-b border-border bg-background px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
           <div className="mx-auto w-full max-w-[1200px]">
             <div data-reveal className="mx-auto max-w-4xl">
-              <h2 className="text-3xl font-semibold tracking-[-0.02em] md:text-5xl">Security & privacy, by design.</h2>
+              <h2 className="text-3xl font-semibold tracking-[-0.02em] md:text-5xl">安全與隱私，從設計開始。</h2>
               <ul className="mt-8 space-y-4 text-base text-muted-foreground md:text-lg">
-                <li>- Permissioned share links (control who can view/comment)</li>
-                <li>- Private-by-default projects</li>
-                <li>- Delete videos and projects anytime</li>
-                <li>- Self-host option for full data control</li>
+                <li>- 分享連結可設定觀看與留言權限</li>
+                <li>- 專案預設為私人</li>
+                <li>- 可隨時刪除影片與專案</li>
+                <li>- 可自行架設，完整掌握資料</li>
               </ul>
             </div>
           </div>
         </section>
 
-        {/* 9) FAQ */}
+        {/* 9) 常見問題 */}
         <section className="border-b border-border bg-card/10 px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
           <div className="mx-auto w-full max-w-[1200px]">
             <div data-reveal className="mx-auto max-w-4xl">
-              <h2 className="text-3xl font-semibold tracking-[-0.02em] md:text-5xl">FAQ</h2>
+              <h2 className="text-3xl font-semibold tracking-[-0.02em] md:text-5xl">常見問題</h2>
               <div className="mt-10 space-y-4">
                 {[
                   {
-                    q: 'Do clients need an account?',
-                    a: 'No. They can review in the browser with a share link.',
+                    q: '客戶需要註冊帳號嗎？',
+                    a: '不需要。透過分享連結，就能直接在瀏覽器審片。',
                   },
                   {
-                    q: 'What happens if I exceed my storage?',
-                    a: 'You can add 100 GB for $5/mo. If you need much more, contact us at info@open-frame.net and we\'ll help you choose the best setup.',
+                    q: '儲存空間用完了怎麼辦？',
+                    a: '每月 5 美元可加購 100 GB。若需求更多，請寄信至 info@open-frame.net，我們會協助你評估。',
                   },
                   {
-                    q: 'How is YouTube unlimited?',
-                    a: 'There is no storage limit on YouTube imports. You can import an unlimited amount of unlisted YouTube videos and use all of our review features exactly the same.',
+                    q: 'YouTube 匯入不限量是什麼意思？',
+                    a: '匯入 YouTube 影片不計入儲存空間。你可以匯入不限數量的非公開影片，並使用完整審片功能。',
                   },
                   {
-                    q: 'Can I self-host?',
-                    a: 'Yes. The core is open-source and self-hostable. Hosted Cloud is for teams who want zero setup.',
+                    q: '可以自行架設嗎？',
+                    a: 'Yes. The core is open-source and self-hostable. 雲端代管 is for teams who want zero setup.',
                   },
                   {
-                    q: 'How is this different from sending a Google Drive link?',
-                    a: 'Drive doesn’t give timestamped discussion, voice notes, annotations, or version compare, which is where approval time is actually saved.',
+                    q: '和直接傳 Google Drive 連結有什麼不同？',
+                    a: 'Google Drive 沒有時間標記討論、語音備註、畫面標註和版本比較；這些功能才能真正省下確認時間。',
                   },
                   {
-                    q: 'Is it mobile-friendly?',
-                    a: 'Yes. Clients can review and comment from mobile.',
+                    q: '手機也能使用嗎？',
+                    a: '可以，客戶能用手機審片和留言。',
                   },
                   {
-                    q: 'Can I export feedback?',
-                    a: 'Yes. Export to PDF/CSV for archiving or client handoff.',
+                    q: '可以匯出回饋嗎？',
+                    a: '可以匯出 PDF／CSV，方便存檔或交付客戶。',
                   },
                   {
-                    q: 'Who can access my videos?',
-                    a: 'Only people you invite or share a link with (based on permissions you set).',
+                    q: '誰可以觀看我的影片？',
+                    a: '只有你邀請的人，或符合分享連結權限的人可以觀看。',
                   },
                   {
-                    q: 'Can I cancel anytime?',
-                    a: 'Yes. Cancel anytime from your billing settings.',
+                    q: '可以隨時取消嗎？',
+                    a: '可以，隨時到帳務設定取消。',
                   },
                 ].map((item) => (
                   <div key={item.q} className="border border-border bg-background p-6">
@@ -656,14 +656,14 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
         <section className="border-b border-border bg-background px-4 py-16 sm:px-6 lg:px-8">
           <div data-reveal className="mx-auto flex w-full max-w-[1200px] flex-col items-center justify-between gap-4 text-center md:flex-row md:text-left">
             <div>
-              <h2 className="text-3xl font-semibold tracking-[-0.02em] md:text-4xl">Stop chasing feedback. Start getting approvals.</h2>
-              <p className="mt-2 text-sm text-muted-foreground">Your first review link takes minutes.</p>
+              <h2 className="text-3xl font-semibold tracking-[-0.02em] md:text-4xl">別再追著回饋跑，開始更快取得確認。</h2>
+              <p className="mt-2 text-sm text-muted-foreground">幾分鐘就能建立第一個審片連結。</p>
             </div>
             <Link
               href={hostedCtaHref}
               className="group relative isolate inline-flex h-12 min-w-max items-center justify-center overflow-hidden border border-primary bg-primary px-10 text-sm font-medium whitespace-nowrap text-primary-foreground transition-transform duration-300 hover:scale-[1.02] md:min-w-[240px]"
             >
-              Start free
+              免費開始
             </Link>
           </div>
         </section>
@@ -673,14 +673,14 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
         <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-4 sm:flex-row">
           <div className="flex items-center gap-2">
             <Video className="h-4 w-4 text-primary" />
-            <span className="font-mono text-xs text-muted-foreground">© 2026 IPEK TECH LLC. All rights reserved.</span>
+            <span className="font-mono text-xs text-muted-foreground">© 2026 IPEK TECH LLC. 版權所有。</span>
           </div>
           <div className="flex flex-wrap justify-center gap-4">
             <a href="mailto:info@open-frame.net" className="text-xs text-muted-foreground hover:text-foreground">info@open-frame.net</a>
-            <a href="https://github.com/yusufipk/OpenFrame" className="text-xs text-muted-foreground hover:text-foreground">GitHub</a>
-            <Link href="/terms" className="text-xs text-muted-foreground hover:text-foreground">Terms</Link>
-            <Link href="/privacy" className="text-xs text-muted-foreground hover:text-foreground">Privacy</Link>
-            <Link href="/refund" className="text-xs text-muted-foreground hover:text-foreground">Refund Policy</Link>
+            <a href="https://github.com/yusufipk/冒牌生審片工具" className="text-xs text-muted-foreground hover:text-foreground">GitHub</a>
+            <Link href="/terms" className="text-xs text-muted-foreground hover:text-foreground">服務條款</Link>
+            <Link href="/privacy" className="text-xs text-muted-foreground hover:text-foreground">隱私權</Link>
+            <Link href="/refund" className="text-xs text-muted-foreground hover:text-foreground">退款政策</Link>
           </div>
         </div>
       </footer>
