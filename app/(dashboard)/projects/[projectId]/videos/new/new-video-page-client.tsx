@@ -482,7 +482,7 @@ export default function NewVideoPageClient({
                   />
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Google Drive 影片請設為「知道連結的任何人可檢視」，才能在審片播放器中播放。
+                  Google Drive 影片需允許連結持有人檢視；檢視者權限即可，編輯者權限也能播放。留言不會修改 Drive 原檔。
                 </p>
 
                 {urlError && (
