@@ -210,8 +210,8 @@ export function VideoCard({ video, projectId, canManage, onDeleted }: VideoCardP
               {imgError ? (
                 <div className="absolute inset-0 flex flex-col items-center justify-center bg-muted/80">
                   <Loader2 className="h-8 w-8 animate-spin text-muted-foreground mb-2" />
-                  <span className="text-xs text-muted-foreground font-medium">Processing thumbnail...</span>
-                  <span className="text-[11px] text-muted-foreground/90">Video may already be playable</span>
+                  <span className="text-xs text-muted-foreground font-medium">正在處理影片縮圖…</span>
+                  <span className="text-[11px] text-muted-foreground/90">影片可能已可播放</span>
                 </div>
               ) : (
                 resolvedThumbnailUrl ? (
@@ -321,12 +321,12 @@ export function VideoCard({ video, projectId, canManage, onDeleted }: VideoCardP
       <Dialog open={showEditDialog} onOpenChange={setShowEditDialog}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Edit Video</DialogTitle>
-            <DialogDescription>Update the video title and description.</DialogDescription>
+            <DialogTitle>編輯影片</DialogTitle>
+            <DialogDescription>更新影片標題與說明。</DialogDescription>
           </DialogHeader>
           <div className="space-y-4 mt-2">
             <div className="space-y-2">
-              <Label>Title</Label>
+              <Label>標題</Label>
               <Input
                 value={editTitle}
                 onChange={(e) => setEditTitle(e.target.value)}
@@ -334,7 +334,7 @@ export function VideoCard({ video, projectId, canManage, onDeleted }: VideoCardP
               />
             </div>
             <div className="space-y-2">
-              <Label>Description (optional)</Label>
+              <Label>說明（選填）</Label>
               <Textarea
                 value={editDescription}
                 onChange={(e) => setEditDescription(e.target.value)}
@@ -360,14 +360,14 @@ export function VideoCard({ video, projectId, canManage, onDeleted }: VideoCardP
       <Dialog open={showVersionDialog} onOpenChange={setShowVersionDialog}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Add New Version</DialogTitle>
+            <DialogTitle>新增影片版本</DialogTitle>
             <DialogDescription>
               Upload a new version of &quot;{video.title}&quot;. The new version will become active.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 mt-2">
             <div className="space-y-2">
-              <Label>Video URL</Label>
+              <Label>影片網址</Label>
               <div className="relative">
                 <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
@@ -394,7 +394,7 @@ export function VideoCard({ video, projectId, canManage, onDeleted }: VideoCardP
               )}
             </div>
             <div className="space-y-2">
-              <Label>Version Label (optional)</Label>
+              <Label>版本名稱（選填）</Label>
               <Input
                 placeholder="e.g. Final Cut, Review Round 2"
                 value={versionLabel}
@@ -424,7 +424,7 @@ export function VideoCard({ video, projectId, canManage, onDeleted }: VideoCardP
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={isDeleting}>取消</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
               disabled={isDeleting}
