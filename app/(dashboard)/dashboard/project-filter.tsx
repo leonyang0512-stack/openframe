@@ -95,7 +95,7 @@ export function ProjectFilter({ projects, workspaces, totalPages, canCreateProje
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-          <h1 className="text-3xl font-bold tracking-tight">Projects</h1>
+          <h1 className="text-3xl font-bold tracking-tight">專案</h1>
           {workspaces.length > 0 && (
             <Select
               value={selectedWorkspace}
@@ -104,10 +104,10 @@ export function ProjectFilter({ projects, workspaces, totalPages, canCreateProje
               }}
             >
               <SelectTrigger className="w-[200px]">
-                <SelectValue placeholder="All Workspaces" />
+                <SelectValue placeholder="所有工作空間" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Workspaces</SelectItem>
+                <SelectItem value="all">所有工作空間</SelectItem>
                 {workspaces.map((ws) => (
                   <SelectItem key={ws.id} value={ws.id}>
                     {ws.name}
@@ -130,12 +130,12 @@ export function ProjectFilter({ projects, workspaces, totalPages, canCreateProje
             {sortOrder === 'desc' ? (
               <>
                 <ArrowDown className="h-4 w-4" />
-                Newest first
+                最新優先
               </>
             ) : (
               <>
                 <ArrowUp className="h-4 w-4" />
-                Oldest first
+                最舊優先
               </>
             )}
           </Button>
@@ -143,7 +143,7 @@ export function ProjectFilter({ projects, workspaces, totalPages, canCreateProje
             <Button asChild>
               <Link href="/projects/new">
                 <Plus className="h-4 w-4 mr-2" />
-                New Project
+                新增專案
               </Link>
             </Button>
           )}
