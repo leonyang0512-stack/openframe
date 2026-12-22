@@ -379,7 +379,7 @@ export function VideoPageContent({
   // Memoize comments array
   const comments = useMemo(() => {
     return activeVersion?.comments || [];
-  }, [activeVersion]);
+  }, [activeVersion, videoRef]);
 
   // Memoize filtered comments to avoid filtering on every render
   const filteredComments = useMemo(() => {
@@ -411,6 +411,55 @@ export function VideoPageContent({
     if (!showApprovalRequestDialog || mode !== 'dashboard') return;
     void fetchApprovalCandidates();
   }, [fetchApprovalCandidates, mode, showApprovalRequestDialog]);
+
+  const captureAnnotationImage = useCallback(async (strokes: AnnotationStroke[]): Promise<File> => {
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('無法建立註記圖片');
+
+    const videoElement = videoRef.current;
+    if (videoElement && videoElement.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && videoElement.videoWidth > 0) {
+      canvas.width = videoElement.videoWidth;
+      canvas.height = videoElement.videoHeight;
+      context.drawImage(videoElement, 0, 0, canvas.width, canvas.height);
+    } else if (activeVersion?.providerId === 'google-drive') {
+      const params = new URLSearchParams({ fileId: activeVersion.videoId });
+      try {
+        const resourceKey = new URL(activeVersion.originalUrl).searchParams.get('resourcekey');
+        if (resourceKey) params.set('resourceKey', resourceKey);
+      } catch {
+        // The video ID is enough when the Drive file has no resource key.
+      }
+      const response = await fetch(`/api/google-drive/thumbnail?${params.toString()}`);
+      if (!response.ok) throw new Error('無法取得 Google Drive 影片畫面');
+      const image = await createImageBitmap(await response.blob());
+      canvas.width = image.width;
+      canvas.height = image.height;
+      context.drawImage(image, 0, 0);
+      image.close();
+    } else {
+      throw new Error('無法擷取目前影片畫面');
+    }
+
+    context.lineCap = 'round';
+    context.lineJoin = 'round';
+    for (const stroke of strokes) {
+      if (stroke.points.length < 2) continue;
+      context.strokeStyle = stroke.color;
+      context.lineWidth = stroke.width * canvas.width / 1000;
+      context.beginPath();
+      context.moveTo(stroke.points[0].x * canvas.width, stroke.points[0].y * canvas.height);
+      for (let index = 1; index < stroke.points.length; index += 1) {
+        context.lineTo(stroke.points[index].x * canvas.width, stroke.points[index].y * canvas.height);
+      }
+      context.stroke();
+    }
+
+    const blob = await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob((result) => result ? resolve(result) : reject(new Error('無法產生註記圖片')), 'image/jpeg', 0.9);
+    });
+    return new File([blob], `video-annotation-${Date.now()}.jpg`, { type: 'image/jpeg' });
+  }, [activeVersion, videoRef]);
 
   const {
     commentText,
@@ -487,6 +536,7 @@ export function VideoPageContent({
     setViewingAnnotation,
     annotationCanvasRef,
     editAnnotationCanvasRef,
+    captureAnnotationImage,
     fetchVersionComments,
     fetchAssets,
   });

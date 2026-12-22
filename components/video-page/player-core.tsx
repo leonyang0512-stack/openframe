@@ -228,7 +228,7 @@ export const PlayerCore = memo(function PlayerCore({
 
           {googleDrivePreviewFallback && (
             <div className="absolute top-3 left-3 z-10 rounded bg-black/70 px-3 py-2 text-xs text-white">
-              使用 Google Drive 播放器。留言可正常使用，但不會同步影片時間；需標記時間點時請使用可直接串流的影片來源。
+              Google Drive 圈註留言會附上影片縮圖，留言時間無法同步播放位置。
             </div>
           )}
 

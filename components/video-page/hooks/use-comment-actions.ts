@@ -38,6 +38,7 @@ interface UseCommentActionsParams extends CommentActionsConfig {
   setViewingAnnotation: Dispatch<SetStateAction<AnnotationStroke[] | null>>;
   annotationCanvasRef: RefObject<AnnotationCanvasHandle | null>;
   editAnnotationCanvasRef: RefObject<AnnotationCanvasHandle | null>;
+  captureAnnotationImage: (strokes: AnnotationStroke[]) => Promise<File>;
   fetchVersionComments: (versionId: string, useEtag: boolean) => Promise<void>;
   fetchAssets: () => Promise<void>;
 }
@@ -63,6 +64,7 @@ export function useCommentActions({
   setViewingAnnotation,
   annotationCanvasRef,
   editAnnotationCanvasRef,
+  captureAnnotationImage,
   fetchVersionComments,
   fetchAssets,
 }: UseCommentActionsParams) {
@@ -133,15 +135,28 @@ export function useCommentActions({
       }
     }
 
+    let submittedImage = imageBlob;
+    if (!submittedImage && effectiveStrokes?.length) {
+      setIsUploadingImage(true);
+      try {
+        submittedImage = await captureAnnotationImage(effectiveStrokes);
+      } catch (error) {
+        console.error('Failed to capture annotated video frame:', error);
+        toast.error(error instanceof Error ? error.message : '無法產生註記圖片');
+        setIsUploadingImage(false);
+        return;
+      }
+    }
+
     const tempId = `temp-${Date.now()}`;
     const serializedAnnotation = effectiveStrokes ? JSON.stringify(effectiveStrokes) : null;
     const optimisticComment: Comment = {
       id: tempId,
-      content: (voiceData || imageBlob) ? commentText.trim() || null : commentText,
+      content: (voiceData || submittedImage) ? commentText.trim() || null : commentText,
       timestamp: currentTime,
       voiceUrl: voiceData?.url ?? null,
       voiceDuration: voiceData?.duration ?? null,
-      imageUrl: imageBlob ? URL.createObjectURL(imageBlob) : null,
+      imageUrl: submittedImage ? URL.createObjectURL(submittedImage) : null,
       annotationData: serializedAnnotation,
       isResolved: false,
       createdAt: new Date().toISOString(),
@@ -179,10 +194,10 @@ export function useCommentActions({
     try {
       let imageData: { url: string } | undefined;
 
-      if (imageBlob) {
+      if (submittedImage) {
         setIsUploadingImage(true);
         const imageFormData = new FormData();
-        imageFormData.append('image', imageBlob);
+        imageFormData.append('image', submittedImage);
         imageFormData.append('videoId', videoId);
         const uploadToken = await getGuestUploadToken('image');
         if (uploadToken) imageFormData.append('uploadToken', uploadToken);
@@ -201,7 +216,7 @@ export function useCommentActions({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          content: (voiceData || imageBlob) ? commentText.trim() || null : commentText,
+          content: (voiceData || submittedImage) ? commentText.trim() || null : commentText,
           timestamp: currentTime,
           ...(voiceData && { voiceUrl: voiceData.url, voiceDuration: voiceData.duration }),
           ...(imageData && { imageUrl: imageData.url }),
@@ -278,6 +293,7 @@ export function useCommentActions({
     videoId,
     getGuestUploadToken,
     annotationCanvasRef,
+    captureAnnotationImage,
     setSelectedTagId,
     setAnnotationStrokes,
     setIsAnnotating,
