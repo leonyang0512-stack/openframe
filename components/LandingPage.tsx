@@ -158,7 +158,7 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
             <Link className="text-muted-foreground transition-colors hover:text-foreground" href="#pricing">
               方案
             </Link>
-            <a className="text-muted-foreground transition-colors hover:text-foreground" href="https://github.com/yusufipk/冒牌生審片工具" target="_blank" rel="noreferrer">
+            <a className="text-muted-foreground transition-colors hover:text-foreground" href="https://github.com/yusufipk/OpenFrame" target="_blank" rel="noreferrer">
               GitHub
             </a>
             <a className="text-muted-foreground transition-colors hover:text-foreground" href="mailto:info@open-frame.net">
@@ -528,7 +528,7 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
                   <li className="flex items-center gap-3"><CheckSquare className="h-4 w-4 text-[#06b6d4]" />自行安排更新</li>
                 </ul>
 
-                <a href="https://github.com/yusufipk/冒牌生審片工具" target="_blank" rel="noreferrer" className="mt-auto group relative isolate inline-flex h-12 w-full items-center justify-center overflow-hidden border border-border/50 bg-[#0a0a0a] font-medium text-foreground transition-colors hover:bg-white/5 text-sm">
+                <a href="https://github.com/yusufipk/OpenFrame" target="_blank" rel="noreferrer" className="mt-auto group relative isolate inline-flex h-12 w-full items-center justify-center overflow-hidden border border-border/50 bg-[#0a0a0a] font-medium text-foreground transition-colors hover:bg-white/5 text-sm">
                   <Github className="mr-2 h-4 w-4" /> 前往 GitHub 查看
                 </a>
               </div>
@@ -575,7 +575,7 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
                 </p>
 
                 <a href="mailto:support@openframe.com" className="group relative isolate inline-flex h-12 w-full items-center justify-center overflow-hidden bg-[#0a0a0a] font-medium text-foreground transition-colors hover:bg-white/5 border border-border/50 text-sm">
-                  聯絡我們 us
+                  聯絡洽談
                 </a>
               </div>
 
@@ -611,7 +611,7 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
                   },
                   {
                     q: '儲存空間用完了怎麼辦？',
-                    a: 'You can add 100 GB for $5/mo. If you need much more, contact us at info@open-frame.net and we\'ll help you choose the best setup.',
+                    a: '每月 5 美元可加購 100 GB。若需求更多，請寄信至 info@open-frame.net，我們會協助你評估。',
                   },
                   {
                     q: 'YouTube 匯入不限量是什麼意思？',
@@ -677,7 +677,7 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
           </div>
           <div className="flex flex-wrap justify-center gap-4">
             <a href="mailto:info@open-frame.net" className="text-xs text-muted-foreground hover:text-foreground">info@open-frame.net</a>
-            <a href="https://github.com/yusufipk/冒牌生審片工具" className="text-xs text-muted-foreground hover:text-foreground">GitHub</a>
+            <a href="https://github.com/yusufipk/OpenFrame" className="text-xs text-muted-foreground hover:text-foreground">GitHub</a>
             <Link href="/terms" className="text-xs text-muted-foreground hover:text-foreground">服務條款</Link>
             <Link href="/privacy" className="text-xs text-muted-foreground hover:text-foreground">隱私權</Link>
             <Link href="/refund" className="text-xs text-muted-foreground hover:text-foreground">退款政策</Link>
