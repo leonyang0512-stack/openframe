@@ -249,7 +249,7 @@ export const PlayerCore = memo(function PlayerCore({
                     <Clock className="h-5 w-5 text-primary" />
                   </div>
                   <div>
-                    <p className="font-medium text-sm">Continue watching?</p>
+                    <p className="font-medium text-sm">繼續觀看？</p>
                     <p className="text-xs text-muted-foreground">
                       Resume from {formatTime(savedProgress)}
                     </p>
@@ -333,7 +333,7 @@ export const PlayerCore = memo(function PlayerCore({
             size="icon"
             className="h-8 w-8"
             onClick={() => handleSkip(-10)}
-            title="Back 10s"
+            title="倒退 10 秒"
           >
             <SkipBack className="h-4 w-4" />
           </Button>
@@ -343,7 +343,7 @@ export const PlayerCore = memo(function PlayerCore({
             size="icon"
             className="h-8 w-8"
             onClick={() => handleSkip(10)}
-            title="Forward 10s"
+            title="前進 10 秒"
           >
             <SkipForward className="h-4 w-4" />
           </Button>
@@ -442,7 +442,7 @@ export const PlayerCore = memo(function PlayerCore({
                 size="icon"
                 className="h-8 w-8 lg:hidden"
                 onClick={() => setIsMobileCommentsOpen(true)}
-                title="Show comments"
+                title="顯示留言"
               >
                 <MessageSquare className="h-4 w-4" />
               </Button>
