@@ -39,7 +39,14 @@ const imgSrcParts = [
   cdnOrigin,
 ].filter(Boolean);
 
-const mediaSrcParts = ["'self'", 'blob:', 'https://drive.google.com', 'https://drive.usercontent.google.com', 'https://*.googleusercontent.com', cdnOrigin].filter(Boolean);
+const mediaSrcParts = [
+  "'self'",
+  'blob:',
+  'https://drive.google.com',
+  'https://drive.usercontent.google.com',
+  'https://*.googleusercontent.com',
+  cdnOrigin,
+].filter(Boolean);
 
 const contentSecurityPolicy = [
   "default-src 'self'",
