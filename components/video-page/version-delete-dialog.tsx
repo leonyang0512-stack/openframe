@@ -30,13 +30,13 @@ export const VersionDeleteDialog = memo(function VersionDeleteDialog({
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete this version?</AlertDialogTitle>
+          <AlertDialogTitle>確定刪除此版本嗎？</AlertDialogTitle>
           <AlertDialogDescription>
             This will permanently delete this version and all its comments. This cannot be undone.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={isDeletingVersion}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel disabled={isDeletingVersion}>取消</AlertDialogCancel>
           <AlertDialogAction
             onClick={onDelete}
             disabled={isDeletingVersion}
