@@ -56,6 +56,7 @@ export function useVideoPlayer({
   const [isApiLoaded, setIsApiLoaded] = useState(false);
   const [isReady, setIsReady] = useState(false);
   const [bunnyPlaybackState, setBunnyPlaybackState] = useState<BunnyPlaybackState>('none');
+  const [googleDrivePreviewFallback, setGoogleDrivePreviewFallback] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [videoDuration, setVideoDuration] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -157,6 +158,7 @@ export function useVideoPlayer({
 
     setIsReady(false);
     setBunnyPlaybackState('none');
+    setGoogleDrivePreviewFallback(false);
     setCurrentTime(0);
     setVideoDuration(0);
     setIsPlaying(false);
@@ -253,6 +255,7 @@ export function useVideoPlayer({
         const onVideoError = () => {
           if (destroyed) return;
           setIsReady(false);
+          setGoogleDrivePreviewFallback(true);
           setBunnyPlaybackState('error');
         };
 
@@ -972,6 +975,7 @@ export function useVideoPlayer({
   return {
     isReady,
     bunnyPlaybackState,
+    googleDrivePreviewFallback,
     currentTime,
     setCurrentTime,
     videoDuration,

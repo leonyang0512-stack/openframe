@@ -29,6 +29,20 @@ export function getGoogleDriveMediaUrl(fileId: string, originalUrl?: string): st
   return `https://drive.google.com/uc?${params.toString()}`;
 }
 
+export function getGoogleDrivePreviewUrl(fileId: string, originalUrl?: string): string {
+  const params = new URLSearchParams();
+  if (originalUrl) {
+    try {
+      const resourceKey = new URL(originalUrl).searchParams.get('resourcekey');
+      if (resourceKey) params.set('resourcekey', resourceKey);
+    } catch {
+      // A malformed original URL is ignored; fileId is validated by the provider.
+    }
+  }
+  const query = params.size ? `?${params.toString()}` : '';
+  return `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/preview${query}`;
+}
+
 export const googleDriveProvider: VideoProvider = {
   id: 'google-drive',
   name: 'Google Drive',

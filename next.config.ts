@@ -56,7 +56,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   `img-src ${imgSrcParts.join(' ')}`,
   `media-src ${mediaSrcParts.join(' ')}`,
-  "frame-src 'self' https://www.youtube.com https://iframe.mediadelivery.net",
+  "frame-src 'self' https://www.youtube.com https://iframe.mediadelivery.net https://drive.google.com",
   `connect-src ${connectSrcParts.join(' ')}`,
   // next/font self-hosts Google Fonts at build time — no external font origin needed
   "font-src 'self'",
@@ -91,9 +91,6 @@ const remotePatterns: RemotePattern[] = [
 ];
 
 const nextConfig: NextConfig = {
-  // `bun run build` runs the project's strict TypeScript check in its prebuild script.
-  // Skip Next.js's duplicate typecheck to reduce peak memory during container builds.
-  typescript: { ignoreBuildErrors: true },
   images: {
     remotePatterns,
     formats: ['image/avif', 'image/webp'],

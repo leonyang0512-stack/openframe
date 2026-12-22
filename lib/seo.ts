@@ -25,10 +25,10 @@ export function getSiteUrl(): string {
 }
 
 export const seoConfig = {
-  name: '冒牌生審片工具',
+  name: 'OpenFrame',
   title: '共同審片與影片回饋平台',
   description:
-    '冒牌生審片工具是影片協作與審片平台，讓團隊在影片時間點留下文字、語音與畫面回饋。',
+    'OpenFrame 是團隊共同審片平台，可在影片時間點留下文字與語音回饋。',
   keywords: [
     '共同審片平台',
     '影片審片工具',

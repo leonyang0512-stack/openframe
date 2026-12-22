@@ -33,6 +33,8 @@ interface PlayerCoreProps {
   activeVersionId: string | null;
   activeProviderId: string | undefined;
   embedUrl: string;
+  googleDrivePreviewUrl: string;
+  googleDrivePreviewFallback: boolean;
   videoRef: RefObject<HTMLVideoElement | null>;
   iframeRef: RefObject<HTMLIFrameElement | null>;
   bunnyViewportRef: RefObject<HTMLDivElement | null>;
@@ -90,6 +92,8 @@ export const PlayerCore = memo(function PlayerCore({
   activeVersionId,
   activeProviderId,
   embedUrl,
+  googleDrivePreviewUrl,
+  googleDrivePreviewFallback,
   videoRef,
   iframeRef,
   bunnyViewportRef,
@@ -156,7 +160,16 @@ export const PlayerCore = memo(function PlayerCore({
         onMouseLeave={handleVideoMouseLeave}
       >
         <div className={cn('relative w-full h-full', isFullscreenMode && 'absolute inset-0')}>
-          {activeProviderId === 'bunny' || activeProviderId === 'google-drive' ? (
+          {googleDrivePreviewFallback ? (
+            <iframe
+              key={`${activeVersionId}-drive-preview`}
+              src={googleDrivePreviewUrl}
+              title="Google Drive video preview"
+              className="absolute inset-0 w-full h-full border-0"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+            />
+          ) : activeProviderId === 'bunny' || activeProviderId === 'google-drive' ? (
             <div ref={bunnyViewportRef} className="absolute inset-0 flex items-center justify-center bg-black">
               <div
                 className={cn(
@@ -195,7 +208,7 @@ export const PlayerCore = memo(function PlayerCore({
             />
           )}
 
-          <div
+          {!googleDrivePreviewFallback && <div
             className={cn(
               'absolute inset-0 flex items-center justify-center bg-black/20 transition-opacity duration-300',
               (showBunnyProcessingOverlay || showBunnyErrorOverlay) && 'opacity-0 pointer-events-none',
@@ -211,9 +224,15 @@ export const PlayerCore = memo(function PlayerCore({
                 <Play className="h-8 w-8 text-white relative left-[2px]" />
               )}
             </div>
-          </div>
+          </div>}
 
-          {showBunnyProcessingOverlay && (
+          {googleDrivePreviewFallback && (
+            <div className="absolute top-3 left-3 z-10 rounded bg-black/70 px-3 py-2 text-xs text-white">
+              使用 Google Drive 播放器。留言可正常使用，但不會同步影片時間；需標記時間點時請使用可直接串流的影片來源。
+            </div>
+          )}
+
+          {!googleDrivePreviewFallback && showBunnyProcessingOverlay && (
             <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/65">
               <div className="max-w-sm rounded-md border bg-background/95 px-4 py-3 text-center shadow-lg">
                 <div className="mb-2 flex items-center justify-center gap-2 text-sm font-medium">
@@ -227,7 +246,7 @@ export const PlayerCore = memo(function PlayerCore({
             </div>
           )}
 
-          {showBunnyErrorOverlay && (
+          {!googleDrivePreviewFallback && showBunnyErrorOverlay && (
             <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/65">
               <div className="max-w-sm rounded-md border bg-background/95 px-4 py-3 text-center shadow-lg">
                 <div className="mb-2 flex items-center justify-center gap-2 text-sm font-medium">
@@ -318,7 +337,7 @@ export const PlayerCore = memo(function PlayerCore({
         </div>
       </div>
 
-      <div className={cn(
+      {!googleDrivePreviewFallback && <div className={cn(
         'shrink-0 px-4 py-2 bg-background border-t',
         isFullscreenMode ? 'absolute bottom-0 left-0 right-0 z-50 transition-opacity duration-300' : '',
         isFullscreenMode && cursorIdle && isPlaying && 'opacity-0 pointer-events-none'
@@ -482,7 +501,7 @@ export const PlayerCore = memo(function PlayerCore({
             />
           ))}
         </div>
-      </div>
+      </div>}
     </>
   );
 });

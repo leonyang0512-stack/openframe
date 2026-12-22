@@ -38,7 +38,7 @@ import type {
 import { useApprovals } from '@/components/video-page/hooks/use-approvals';
 import { useVideoAssets } from '@/components/video-page/hooks/use-video-assets';
 import { resolvePublicBunnyCdnHostname } from '@/lib/bunny-cdn';
-import { getGoogleDriveMediaUrl } from '@/lib/video-providers/google-drive';
+import { getGoogleDriveMediaUrl, getGoogleDrivePreviewUrl } from '@/lib/video-providers/google-drive';
 
 function formatTime(seconds: number): string {
   const totalSeconds = Math.floor(seconds);
@@ -295,6 +295,7 @@ export function VideoPageContent({
   const {
     isReady,
     bunnyPlaybackState,
+    googleDrivePreviewFallback,
     currentTime,
     setCurrentTime,
     videoDuration,
@@ -535,6 +536,9 @@ export function VideoPageContent({
     : (video?.projectId ? `/projects/${video.projectId}` : '/');
   const isBunnyVersion = activeVersion?.providerId === 'bunny';
   const isGoogleDriveVersion = activeVersion?.providerId === 'google-drive';
+  const googleDrivePreviewUrl = isGoogleDriveVersion && activeVersion
+    ? getGoogleDrivePreviewUrl(activeVersion.videoId, activeVersion.originalUrl)
+    : '';
   const showBunnyProcessingOverlay = isBunnyVersion && bunnyPlaybackState === 'processing' && !isReady;
   const showBunnyErrorOverlay = (isBunnyVersion || isGoogleDriveVersion) && bunnyPlaybackState === 'error';
 
@@ -720,6 +724,8 @@ export function VideoPageContent({
             activeVersionId={activeVersionId}
             activeProviderId={activeVersion?.providerId}
             embedUrl={embedUrl}
+            googleDrivePreviewUrl={googleDrivePreviewUrl}
+            googleDrivePreviewFallback={googleDrivePreviewFallback}
             videoRef={videoRef}
             iframeRef={iframeRef}
             bunnyViewportRef={bunnyViewportRef}
