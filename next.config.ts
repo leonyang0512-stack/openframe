@@ -91,6 +91,9 @@ const remotePatterns: RemotePattern[] = [
 ];
 
 const nextConfig: NextConfig = {
+  // `bun run build` runs the project's strict TypeScript check in its prebuild script.
+  // Skip Next.js's duplicate typecheck to reduce peak memory during container builds.
+  typescript: { ignoreBuildErrors: true },
   images: {
     remotePatterns,
     formats: ['image/avif', 'image/webp'],
