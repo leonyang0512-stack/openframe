@@ -371,7 +371,7 @@ export function VideoCard({ video, projectId, canManage, onDeleted }: VideoCardP
               <div className="relative">
                 <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
-                  placeholder="https://youtube.com/watch?v=..."
+                  placeholder="YouTube 或 Google Drive 影片連結"
                   value={versionUrl}
                   onChange={(e) => handleVersionUrlChange(e.target.value)}
                   className="pl-10"
@@ -387,9 +387,9 @@ export function VideoCard({ video, projectId, canManage, onDeleted }: VideoCardP
               {versionSource && (
                 <p className="text-sm text-green-600 flex items-center gap-1">
                   <CheckCircle2 className="h-4 w-4" />
-                  {versionSource.providerId.charAt(0).toUpperCase() +
-                    versionSource.providerId.slice(1)}{' '}
-                  video detected
+                  {versionSource.providerId === 'google-drive'
+                    ? 'Google Drive 影片連結已辨識'
+                    : `${versionSource.providerId} 影片連結已辨識`}
                 </p>
               )}
             </div>
