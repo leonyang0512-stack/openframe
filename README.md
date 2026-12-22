@@ -80,7 +80,7 @@ OpenFrame is built with:
 
 ## Google Drive review links
 
-Paste a Google Drive video link in the video URL field. Set its sharing access to **Anyone with the link — Viewer** so reviewers can play it in OpenFrame. OpenFrame uses its native video player for Google Drive links, which keeps timestamped comments and frame annotations connected to playback. Playback still depends on the video's format being supported by the reviewer's browser and on Google Drive allowing the file to be streamed.
+Paste a Google Drive video link in the video URL field. Give link holders at least **Viewer** access; **Editor** access also works, but is not required for playback. OpenFrame uses its native video player for Google Drive links, which keeps timestamped comments and frame annotations connected to playback. Comments and annotations are stored in OpenFrame and do not edit the Drive original. Playback still depends on the video's format being supported by the reviewer's browser and on Google Drive allowing the file to be streamed.
 
 ## Self-Hosting
 
