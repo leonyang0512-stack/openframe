@@ -266,7 +266,9 @@ export function useVideoPlayer({
         videoEl.load();
 
         playerRef.current = {
-          playVideo: () => { void videoEl.play().catch((error) => console.error('Error playing Google Drive video:', error)); },
+          playVideo: () => {
+            void videoEl.play().catch((error) => console.error('Error playing Google Drive video:', error));
+          },
           pauseVideo: () => videoEl.pause(),
           seekTo: (time: number) => { videoEl.currentTime = time; },
           mute: () => { videoEl.muted = true; setIsMuted(true); },
