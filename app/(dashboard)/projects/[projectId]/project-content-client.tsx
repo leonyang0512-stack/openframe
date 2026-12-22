@@ -141,12 +141,12 @@ export function ProjectContentClient({
             {sortOrder === 'desc' ? (
               <>
                 <ArrowDown className="h-4 w-4" />
-                最新優先
+                Newest first
               </>
             ) : (
               <>
                 <ArrowUp className="h-4 w-4" />
-                最舊優先
+                Oldest first
               </>
             )}
           </Button>
@@ -154,7 +154,7 @@ export function ProjectContentClient({
             <Button variant="outline" size="sm" asChild>
               <Link href={`/projects/${projectId}/share`}>
                 <Share2 className="h-4 w-4 mr-2" />
-                分享
+                Share
               </Link>
             </Button>
           )}
@@ -163,13 +163,13 @@ export function ProjectContentClient({
               <Button variant="outline" size="sm" asChild>
                 <Link href={`/projects/${projectId}/members`}>
                   <Users className="h-4 w-4 mr-2" />
-                  成員
+                  Members
                 </Link>
               </Button>
               <Button variant="outline" size="sm" asChild>
                 <Link href={`/projects/${projectId}/settings`}>
                   <Settings className="h-4 w-4 mr-2" />
-                  設定
+                  Settings
                 </Link>
               </Button>
             </>
@@ -178,7 +178,7 @@ export function ProjectContentClient({
             <Button size="sm" asChild>
               <Link href={`/projects/${projectId}/videos/new`}>
                 <Plus className="h-4 w-4 mr-2" />
-                新增影片
+                Add Video
               </Link>
             </Button>
           )}
@@ -202,15 +202,15 @@ export function ProjectContentClient({
         <Card className="border-dashed">
           <CardContent className="flex flex-col items-center justify-center py-16">
             <Play className="h-12 w-12 text-muted-foreground mb-4" />
-            <h3 className="text-lg font-medium mb-2">目前還沒有影片</h3>
+            <h3 className="text-lg font-medium mb-2">No videos yet</h3>
             <p className="text-muted-foreground text-center mb-4">
-              新增第一支影片，開始收集團隊回饋
+              Add your first video to start collecting feedback
             </p>
             {canEdit && (
               <Button asChild>
                 <Link href={`/projects/${projectId}/videos/new`}>
                   <Plus className="h-4 w-4 mr-2" />
-                  新增影片
+                  Add Video
                 </Link>
               </Button>
             )}
@@ -228,7 +228,7 @@ export function ProjectContentClient({
             asChild={currentPage > 1}
           >
             {currentPage > 1 ? (
-              <Link href={`?${createQueryString('page', (currentPage - 1).toString())}`}>上一頁</Link>
+              <Link href={`?${createQueryString('page', (currentPage - 1).toString())}`}>Previous</Link>
             ) : (
               "Previous"
             )}
@@ -243,7 +243,7 @@ export function ProjectContentClient({
             asChild={currentPage < totalPages}
           >
             {currentPage < totalPages ? (
-              <Link href={`?${createQueryString('page', (currentPage + 1).toString())}`}>下一頁</Link>
+              <Link href={`?${createQueryString('page', (currentPage + 1).toString())}`}>Next</Link>
             ) : (
               "Next"
             )}

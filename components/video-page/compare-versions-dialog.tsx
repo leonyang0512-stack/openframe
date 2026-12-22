@@ -29,7 +29,7 @@ export const CompareVersionsDialog = memo(function CompareVersionsDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>選擇要比較的版本</DialogTitle>
+          <DialogTitle>Select Versions to Compare</DialogTitle>
           <DialogDescription>
             Choose 2 or more versions to compare side by side.
           </DialogDescription>

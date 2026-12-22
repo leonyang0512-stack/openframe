@@ -187,7 +187,7 @@ export const CommentsPane = memo(function CommentsPane({
       >
         {isPaneDraggingOver && (
           <div className="absolute inset-0 z-20 flex items-center justify-center border-2 border-dashed border-primary bg-primary/10 pointer-events-none">
-            <p className="text-sm font-medium text-primary">放開即可附加圖片</p>
+            <p className="text-sm font-medium text-primary">Drop image to attach</p>
           </div>
         )}
         <div className="shrink-0 p-4 border-b lg:cursor-default space-y-2">
@@ -200,7 +200,7 @@ export const CommentsPane = memo(function CommentsPane({
                 onClick={() => setActivePane('comments')}
               >
                 <MessageSquare className="h-4 w-4 mr-1" />
-                留言
+                Comments
                 <Badge variant="secondary" className="ml-2">{comments.length}</Badge>
               </Button>
               <Button
@@ -210,7 +210,7 @@ export const CommentsPane = memo(function CommentsPane({
                 onClick={() => setActivePane('assets')}
               >
                 <FolderOpen className="h-4 w-4 mr-1" />
-                素材
+                Assets
                 <Badge variant="secondary" className="ml-2">{assets.length}</Badge>
               </Button>
             </div>
@@ -227,7 +227,7 @@ export const CommentsPane = memo(function CommentsPane({
                 className="h-8"
                 onClick={(e) => { e.stopPropagation(); handleToggleShowResolved(); }}
               >
-                已處理
+                Resolved
               </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -236,8 +236,8 @@ export const CommentsPane = memo(function CommentsPane({
                     size="sm"
                     className="h-8 px-2"
                     disabled={!activeVersion || isExportingCsv || isExportingPdf}
-                    aria-label="下載留言"
-                    title="下載留言"
+                    aria-label="Download comments"
+                    title="Download comments"
                   >
                     {isExportingCsv || isExportingPdf ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -254,10 +254,10 @@ export const CommentsPane = memo(function CommentsPane({
                         e.stopPropagation();
                         handleExportComments('csv');
                     }}
-                    title={isGuest ? '登入後才能匯出 CSV' : '下載留言 CSV'}
+                    title={isGuest ? 'CSV export requires an authenticated account' : 'Download comments as CSV'}
                     >
                       <Download className="h-4 w-4 mr-2" />
-                      下載 CSV
+                      Download CSV
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       disabled={!activeVersion || isExportingCsv || isExportingPdf}
@@ -265,10 +265,10 @@ export const CommentsPane = memo(function CommentsPane({
                         e.stopPropagation();
                       handleExportComments('pdf');
                     }}
-                    title="下載留言 PDF"
+                    title="Download comments as PDF"
                     >
                       <FileText className="h-4 w-4 mr-2" />
-                      下載 PDF
+                      Download PDF
                     </DropdownMenuItem>
                   </DropdownMenuContent>
               </DropdownMenu>
@@ -285,8 +285,8 @@ export const CommentsPane = memo(function CommentsPane({
             {filteredComments.length === 0 ? (
               <div className="text-center py-8 text-muted-foreground">
                 <MessageSquare className="h-8 w-8 mx-auto mb-2 opacity-50" />
-                <p>目前還沒有留言</p>
-                <p className="text-sm">留下第一則回饋吧！</p>
+                <p>No comments yet</p>
+                <p className="text-sm">Be the first to leave feedback!</p>
               </div>
             ) : (
               sortedComments.map((comment) => {
@@ -320,7 +320,7 @@ export const CommentsPane = memo(function CommentsPane({
                       <button
                         onClick={() => handleSeekToTimestamp(comment.timestamp, comment.annotationData, { pauseAfterSeek: true })}
                         className="flex items-center gap-1 text-xs text-primary hover:underline px-1.5 py-0.5 rounded bg-primary/10 hover:bg-primary/20 transition-colors"
-                        title="跳至這個時間點"
+                        title="Jump to this timestamp"
                       >
                         <Clock className="h-3 w-3" />
                         {formatTime(comment.timestamp)}
@@ -359,7 +359,7 @@ export const CommentsPane = memo(function CommentsPane({
                               setReplyText('');
                             }}>
                               <Reply className="h-4 w-4 mr-2" />
-                              回覆
+                              Reply
                             </DropdownMenuItem>
                             {canEditComment && (
                               <DropdownMenuItem onClick={() => {
@@ -423,7 +423,7 @@ export const CommentsPane = memo(function CommentsPane({
                           onClick={() => { setEditingCommentId(null); setEditText(''); setEditTagId(null); setEditAnnotationData(undefined); setIsEditingAnnotation(false); }}
                           className="h-7 text-xs"
                         >
-                          取消
+                          Cancel
                         </Button>
                         <Button
                           size="icon"
@@ -643,7 +643,7 @@ export const CommentsPane = memo(function CommentsPane({
                                     onClick={() => { setEditingCommentId(null); setEditText(''); }}
                                     className="h-7 text-xs"
                                   >
-                                    取消
+                                    Cancel
                                   </Button>
                                 </div>
                               </div>
@@ -779,7 +779,7 @@ export const CommentsPane = memo(function CommentsPane({
                             value={replyText}
                             onChange={setReplyText}
                             assets={assets}
-                            placeholder="補充說明（選填）…"
+                            placeholder="Add a note (optional)..."
                             rows={1}
                             className="resize-none text-sm"
                           />
@@ -792,7 +792,7 @@ export const CommentsPane = memo(function CommentsPane({
                             >
                               {isUploadingReplyAudio || isUploadingReplyImage ? <Loader2 className="h-3 w-3 animate-spin" /> : 'Send Reply'}
                             </Button>
-                            <Button size="sm" variant="ghost" onClick={cancelReplyRecording} className="h-7 text-xs">取消</Button>
+                            <Button size="sm" variant="ghost" onClick={cancelReplyRecording} className="h-7 text-xs">Cancel</Button>
                           </div>
                         </div>
                       ) : (
@@ -816,7 +816,7 @@ export const CommentsPane = memo(function CommentsPane({
                               value={replyText}
                               onChange={setReplyText}
                               assets={assets}
-                              placeholder="輸入回覆…"
+                              placeholder="Write a reply..."
                               rows={2}
                               className="resize-none text-sm flex-1"
                               autoFocus
@@ -835,7 +835,7 @@ export const CommentsPane = memo(function CommentsPane({
                               size="icon"
                               variant="outline"
                               onClick={startReplyRecording}
-                              title="錄製語音回覆"
+                              title="Record voice reply"
                               className="h-8 w-8 shrink-0 self-end"
                             >
                               <Mic className="h-3 w-3" />
@@ -844,7 +844,7 @@ export const CommentsPane = memo(function CommentsPane({
                               size="icon"
                               variant="outline"
                               onClick={() => replyImageInputRef.current?.click()}
-                              title="附加圖片"
+                              title="Attach Image"
                               className="h-8 w-8 shrink-0 self-end"
                             >
                               <ImageIcon className="h-3 w-3" />
@@ -872,7 +872,7 @@ export const CommentsPane = memo(function CommentsPane({
                               onClick={() => { setReplyingTo(null); setReplyText(''); }}
                               className="h-7 text-xs"
                             >
-                              取消
+                              Cancel
                             </Button>
                           </div>
                         </>
@@ -886,7 +886,7 @@ export const CommentsPane = memo(function CommentsPane({
                       className="mt-2 text-xs text-muted-foreground hover:text-foreground flex items-center gap-1"
                     >
                       <Reply className="h-3 w-3" />
-                      回覆
+                      Reply
                     </button>
                   )}
                   </div>

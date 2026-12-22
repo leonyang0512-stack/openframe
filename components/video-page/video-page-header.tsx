@@ -129,7 +129,7 @@ export const VideoPageHeader = memo(function VideoPageHeader({
           className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground transition-colors shrink-0"
         >
           <ArrowLeft className="h-4 w-4 mr-1" />
-          返回
+          Back
         </Link>
         <Separator orientation="vertical" className="h-5 shrink-0" />
         <div className="hidden sm:flex min-w-0 items-center gap-2">
@@ -162,9 +162,9 @@ export const VideoPageHeader = memo(function VideoPageHeader({
                 >
                   v{version.versionNumber}
                 </Badge>
-                {version.versionLabel || `第 ${version.versionNumber} 版`}
+                {version.versionLabel || `Version ${version.versionNumber}`}
                 <span className="ml-auto text-xs text-muted-foreground">
-                  {version._count.comments} 則留言
+                  {version._count.comments} comments
                 </span>
               </DropdownMenuItem>
             ))}
@@ -176,7 +176,7 @@ export const VideoPageHeader = memo(function VideoPageHeader({
                   onClick={onDeleteCurrentVersionClick}
                 >
                   <Trash2 className="h-4 w-4 mr-2" />
-                  刪除目前版本
+                  Delete Current Version
                 </DropdownMenuItem>
               </>
             )}
@@ -195,7 +195,7 @@ export const VideoPageHeader = memo(function VideoPageHeader({
             {canManageVideo ? (
               <Button variant="outline" size="sm" onClick={() => setShowVersionDialog(true)} className="hidden sm:inline-flex">
                 <Plus className="h-4 w-4 mr-1" />
-                新增版本
+                New Version
               </Button>
             ) : null}
 
@@ -203,7 +203,7 @@ export const VideoPageHeader = memo(function VideoPageHeader({
               <ListChecks className="h-4 w-4 mr-1" />
               Approvals
               {hasPendingApprovalRequest ? (
-                <Badge variant="default" className="ml-2 hidden xl:inline-flex">待審核</Badge>
+                <Badge variant="default" className="ml-2 hidden xl:inline-flex">Pending</Badge>
               ) : null}
             </Button>
 
@@ -220,7 +220,7 @@ export const VideoPageHeader = memo(function VideoPageHeader({
             {versions.length >= 2 && (
               <Button variant="outline" size="sm" onClick={onOpenCompare} className="hidden sm:inline-flex">
                 <GitCompareArrows className="h-4 w-4 mr-1" />
-                比較版本
+                Compare
               </Button>
             )}
 
@@ -262,13 +262,13 @@ export const VideoPageHeader = memo(function VideoPageHeader({
                       <DropdownMenuItem asChild>
                         <Link href={`/projects/${projectId}/videos/${videoId}/share`}>
                           <Share2 className="h-4 w-4 mr-2" />
-                          分享影片
+                          Share Video
                         </Link>
                       </DropdownMenuItem>
                     ) : (
                       <DropdownMenuItem disabled>
                         <Share2 className="h-4 w-4 mr-2" />
-                        分享影片
+                        Share Video
                       </DropdownMenuItem>
                     )}
                     <DropdownMenuItem
@@ -276,7 +276,7 @@ export const VideoPageHeader = memo(function VideoPageHeader({
                       disabled={!canRequestApproval}
                     >
                       <ShieldCheck className="h-4 w-4 mr-2" />
-                      提出審核申請
+                      Request Approval
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>

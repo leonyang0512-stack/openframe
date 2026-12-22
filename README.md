@@ -21,11 +21,11 @@ OpenFrame is built for video teams that want one system for review, revision, ap
 - Comment tags, resolved states, and CSV/PDF exports
 - Video-linked assets for supporting media and references
 - Email and Telegram notifications
-- URL-based YouTube and Google Drive video intake plus optional Bunny direct uploads
+- URL-based YouTube video intake plus optional Bunny direct uploads
 
 ## Core Workflow
 
-1. Add a video to a project from a YouTube or Google Drive link, or use the direct upload flow.
+1. Add a video to a project from a YouTube URL or direct upload flow.
 2. Share a review link with internal collaborators or external stakeholders.
 3. Collect timestamped feedback with text, voice, images, and annotations.
 4. Compare versions, resolve comments, and request approvals.
@@ -77,10 +77,6 @@ OpenFrame is built with:
 - Tailwind CSS
 - MinIO or other S3-compatible object storage for self-hosted media
 - Bunny Stream for optional direct video uploads
-
-## Google Drive review links
-
-Paste a Google Drive video link in the video URL field. Give link holders at least **Viewer** access; **Editor** access also works, but is not required for playback. OpenFrame uses its native video player for Google Drive links, which keeps timestamped comments and frame annotations connected to playback. Comments and annotations are stored in OpenFrame and do not edit the Drive original. Playback still depends on the video's format being supported by the reviewer's browser and on Google Drive allowing the file to be streamed.
 
 ## Self-Hosting
 

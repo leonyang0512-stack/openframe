@@ -32,15 +32,15 @@ interface ApprovalRequestsPanelProps {
 
 function statusBadge(status: ApprovalRequest['status']) {
   if (status === 'PENDING') {
-    return <Badge variant="secondary" className="gap-1"><Clock3 className="h-3 w-3" />待審核</Badge>;
+    return <Badge variant="secondary" className="gap-1"><Clock3 className="h-3 w-3" />Pending</Badge>;
   }
   if (status === 'APPROVED') {
-    return <Badge className="gap-1 bg-emerald-600 hover:bg-emerald-600"><CheckCircle2 className="h-3 w-3" />已核准</Badge>;
+    return <Badge className="gap-1 bg-emerald-600 hover:bg-emerald-600"><CheckCircle2 className="h-3 w-3" />Approved</Badge>;
   }
   if (status === 'REJECTED') {
-    return <Badge variant="destructive" className="gap-1"><XCircle className="h-3 w-3" />未核准</Badge>;
+    return <Badge variant="destructive" className="gap-1"><XCircle className="h-3 w-3" />Rejected</Badge>;
   }
-  return <Badge variant="outline" className="gap-1"><ShieldX className="h-3 w-3" />已取消</Badge>;
+  return <Badge variant="outline" className="gap-1"><ShieldX className="h-3 w-3" />Canceled</Badge>;
 }
 
 function decisionLabel(
@@ -97,8 +97,8 @@ export function ApprovalRequestsPanel({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="right" className="w-full sm:max-w-xl p-0">
         <SheetHeader>
-          <SheetTitle>審核申請</SheetTitle>
-          <SheetDescription>查看審核紀錄並回覆待處理的申請。</SheetDescription>
+          <SheetTitle>Approvals</SheetTitle>
+          <SheetDescription>Review request history and respond to pending approvals.</SheetDescription>
         </SheetHeader>
 
         <div className="px-4 pb-4 space-y-3 overflow-y-auto">
@@ -127,14 +127,14 @@ export function ApprovalRequestsPanel({
 
           {pendingRequest && myPendingDecision ? (
             <div className="rounded-md border p-3 space-y-2">
-              <p className="text-sm font-medium">需要你回覆</p>
+              <p className="text-sm font-medium">Your response is required</p>
               <p className="text-xs text-muted-foreground">
                 {pendingRequest.requestedBy.name || pendingRequest.requestedBy.email || 'A user'} requested approval.
               </p>
               <Textarea
                 value={decisionNote}
                 onChange={(event) => setDecisionNote(event.target.value)}
-                placeholder="補充說明（選填）"
+                placeholder="Optional note"
                 rows={3}
                 maxLength={2000}
               />
@@ -176,7 +176,7 @@ export function ApprovalRequestsPanel({
 
           <div className="space-y-2">
             {requests.length === 0 ? (
-              <p className="text-sm text-muted-foreground py-4 text-center">目前還沒有審核申請。</p>
+              <p className="text-sm text-muted-foreground py-4 text-center">No approval requests yet.</p>
             ) : (
               requests.map((request) => (
                 <div key={request.id} className="rounded-md border p-3 space-y-2">

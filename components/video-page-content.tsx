@@ -38,7 +38,6 @@ import type {
 import { useApprovals } from '@/components/video-page/hooks/use-approvals';
 import { useVideoAssets } from '@/components/video-page/hooks/use-video-assets';
 import { resolvePublicBunnyCdnHostname } from '@/lib/bunny-cdn';
-import { getGoogleDriveMediaUrl, getGoogleDrivePreviewUrl } from '@/lib/video-providers/google-drive';
 
 function formatTime(seconds: number): string {
   const totalSeconds = Math.floor(seconds);
@@ -278,9 +277,6 @@ export function VideoPageContent({
       if (!bunnyCdnHostname) return '';
       return `https://${bunnyCdnHostname}/${activeVersion.videoId}/playlist.m3u8`;
     }
-    if (activeVersion.providerId === 'google-drive') {
-      return getGoogleDriveMediaUrl(activeVersion.videoId, activeVersion.originalUrl);
-    }
     try {
       const url = new URL(activeVersion.originalUrl);
       if (url.protocol !== 'http:' && url.protocol !== 'https:') {
@@ -295,7 +291,6 @@ export function VideoPageContent({
   const {
     isReady,
     bunnyPlaybackState,
-    googleDrivePreviewFallback,
     currentTime,
     setCurrentTime,
     videoDuration,
@@ -535,12 +530,8 @@ export function VideoPageContent({
     ? `/projects/${propProjectId}`
     : (video?.projectId ? `/projects/${video.projectId}` : '/');
   const isBunnyVersion = activeVersion?.providerId === 'bunny';
-  const isGoogleDriveVersion = activeVersion?.providerId === 'google-drive';
-  const googleDrivePreviewUrl = isGoogleDriveVersion && activeVersion
-    ? getGoogleDrivePreviewUrl(activeVersion.videoId, activeVersion.originalUrl)
-    : '';
   const showBunnyProcessingOverlay = isBunnyVersion && bunnyPlaybackState === 'processing' && !isReady;
-  const showBunnyErrorOverlay = (isBunnyVersion || isGoogleDriveVersion) && bunnyPlaybackState === 'error';
+  const showBunnyErrorOverlay = isBunnyVersion && bunnyPlaybackState === 'error';
 
   const confirmGuestName = useCallback(() => {
     if (!guestName.trim()) return;
@@ -724,8 +715,6 @@ export function VideoPageContent({
             activeVersionId={activeVersionId}
             activeProviderId={activeVersion?.providerId}
             embedUrl={embedUrl}
-            googleDrivePreviewUrl={googleDrivePreviewUrl}
-            googleDrivePreviewFallback={googleDrivePreviewFallback}
             videoRef={videoRef}
             iframeRef={iframeRef}
             bunnyViewportRef={bunnyViewportRef}

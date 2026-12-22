@@ -171,7 +171,7 @@ export const CommentComposer = memo(function CommentComposer({
           )}
 
           <MentionTextarea
-            placeholder="為語音留言補充說明（選填）…"
+            placeholder="Add a note to your voice comment (optional)..."
             value={commentText}
             onChange={setCommentText}
             assets={assets}
@@ -202,7 +202,7 @@ export const CommentComposer = memo(function CommentComposer({
           {(annotationStrokes || isAnnotating) && (
             <div className="flex items-center gap-2 px-2 py-1.5 mb-2 rounded-md bg-violet-500/10 border border-violet-500/30">
               <Pencil className="h-3.5 w-3.5 text-violet-500 shrink-0" />
-              <span className="text-xs text-violet-400 font-medium">已加入畫面註記</span>
+              <span className="text-xs text-violet-400 font-medium">Annotation attached</span>
               <button
                 className="ml-auto text-xs text-muted-foreground hover:text-destructive transition-colors"
                 onClick={() => { setAnnotationStrokes(null); setIsAnnotating(false); }}
@@ -228,7 +228,7 @@ export const CommentComposer = memo(function CommentComposer({
           <div className="flex gap-2 items-stretch">
             <div className="flex-1 min-w-0">
               <MentionTextarea
-                placeholder="輸入留言…"
+                placeholder="Add a comment..."
                 value={commentText}
                 onChange={setCommentText}
                 assets={assets}
@@ -258,7 +258,7 @@ export const CommentComposer = memo(function CommentComposer({
                 size="icon"
                 variant="outline"
                 onClick={startRecording}
-                title="錄製語音留言"
+                title="Record voice comment"
               >
                 <Mic className="h-4 w-4" />
               </Button>
@@ -266,7 +266,7 @@ export const CommentComposer = memo(function CommentComposer({
                 size="icon"
                 variant="outline"
                 onClick={() => imageInputRef.current?.click()}
-                title="附加圖片"
+                title="Attach Image"
               >
                 <ImageIcon className="h-4 w-4" />
               </Button>
@@ -279,7 +279,7 @@ export const CommentComposer = memo(function CommentComposer({
                   pauseVideoForAnnotation();
                   setIsAnnotating(true);
                 }}
-                title={annotationStrokes ? '已加入註記 ✓（點擊可重畫）' : '在影片上繪製註記'}
+                title={annotationStrokes ? 'Annotation added ✓ (click to redraw)' : 'Draw annotation on video'}
               >
                 <Pencil className="h-4 w-4" />
               </Button>
@@ -296,7 +296,7 @@ export const CommentComposer = memo(function CommentComposer({
                     <Button
                       size="icon"
                       variant={selectedTagId ? 'default' : 'outline'}
-                      title="選擇標籤"
+                      title="Select tag"
                       style={selectedTagId ? {
                         backgroundColor: availableTags.find(t => t.id === selectedTagId)?.color
                       } : undefined}
@@ -335,7 +335,7 @@ export const CommentComposer = memo(function CommentComposer({
               )}
             </div>
           </div>
-          <p className="text-xs text-muted-foreground mt-2">按 Cmd+Enter 送出</p>
+          <p className="text-xs text-muted-foreground mt-2">Cmd+Enter to submit</p>
         </>
       )}
     </div>

@@ -118,8 +118,8 @@ export const AssetListSection = memo(function AssetListSection({
                           size="icon"
                           variant="outline"
                           className="h-7 w-7"
-                          title="下載素材"
-                          aria-label="下載素材"
+                          title="Download asset"
+                          aria-label="Download asset"
                           disabled={activeDownloadAssetId === asset.id || isBunnyProcessing}
                         >
                           {activeDownloadAssetId === asset.id ? <Loader2 className="h-3 w-3 animate-spin" /> : <Download className="h-3 w-3" />}
@@ -141,8 +141,8 @@ export const AssetListSection = memo(function AssetListSection({
                       size="icon"
                       variant="outline"
                       className="h-7 w-7"
-                      title="下載素材"
-                      aria-label="下載素材"
+                      title="Download asset"
+                      aria-label="Download asset"
                       disabled={activeDownloadAssetId === asset.id || isBunnyProcessing}
                       onClick={() => onDownloadAsset(asset)}
                     >
@@ -156,8 +156,8 @@ export const AssetListSection = memo(function AssetListSection({
                     size="icon"
                     variant="destructive"
                     className="h-7 w-7"
-                    title="刪除素材"
-                    aria-label="刪除素材"
+                    title="Delete asset"
+                    aria-label="Delete asset"
                     disabled={activeDeleteAssetId === asset.id}
                     onClick={() => onDeleteAsset(asset.id)}
                   >

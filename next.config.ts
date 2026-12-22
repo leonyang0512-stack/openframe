@@ -34,19 +34,10 @@ const imgSrcParts = [
   'https://i.ytimg.com',
   'https://images.unsplash.com',
   'https://vz-thumbnail.b-cdn.net',
-  'https://drive.google.com',
-  'https://*.googleusercontent.com',
   cdnOrigin,
 ].filter(Boolean);
 
-const mediaSrcParts = [
-  "'self'",
-  'blob:',
-  'https://drive.google.com',
-  'https://drive.usercontent.google.com',
-  'https://*.googleusercontent.com',
-  cdnOrigin,
-].filter(Boolean);
+const mediaSrcParts = ["'self'", 'blob:', cdnOrigin].filter(Boolean);
 
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -56,7 +47,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   `img-src ${imgSrcParts.join(' ')}`,
   `media-src ${mediaSrcParts.join(' ')}`,
-  "frame-src 'self' https://www.youtube.com https://iframe.mediadelivery.net https://drive.google.com",
+  "frame-src 'self' https://www.youtube.com https://iframe.mediadelivery.net",
   `connect-src ${connectSrcParts.join(' ')}`,
   // next/font self-hosts Google Fonts at build time — no external font origin needed
   "font-src 'self'",
@@ -85,8 +76,6 @@ const remotePatterns: RemotePattern[] = [
   { protocol: 'https', hostname: 'i.ytimg.com' },
   { protocol: 'https', hostname: 'images.unsplash.com' },
   { protocol: 'https', hostname: 'vz-thumbnail.b-cdn.net' },
-  { protocol: 'https', hostname: 'drive.google.com' },
-  { protocol: 'https', hostname: '*.googleusercontent.com' },
   ...(bunnyCdnHostname ? [{ protocol: 'https' as const, hostname: bunnyCdnHostname }] : []),
 ];
 
