@@ -20,7 +20,7 @@ export default function RegisterPageClient({ requireInviteCode, googleEnabled, g
   const router = useRouter();
   const searchParams = useSearchParams();
   const invitationToken = useMemo(() => searchParams.get('invitationToken') || '', [searchParams]);
-  const invited電子郵件 = useMemo(() => searchParams.get('email') || '', [searchParams]);
+  const invitedEmail = useMemo(() => searchParams.get('email') || '', [searchParams]);
   const isInvitationFlow = invitationToken.length > 0;
   const shouldShowInviteCode = requireInviteCode && !isInvitationFlow;
   const [isLoading, setIsLoading] = useState(false);
@@ -30,17 +30,17 @@ export default function RegisterPageClient({ requireInviteCode, googleEnabled, g
     name: '',
     email: '',
     password: '',
-    confirm密碼: '',
+    confirmPassword: '',
     inviteCode: '',
   });
 
   useEffect(() => {
-    if (!invited電子郵件) return;
+    if (!invitedEmail) return;
     setFormData((prev) => ({
       ...prev,
-      email: invited電子郵件,
+      email: invitedEmail,
     }));
-  }, [invited電子郵件]);
+  }, [invitedEmail]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData((prev) => ({
@@ -55,14 +55,14 @@ export default function RegisterPageClient({ requireInviteCode, googleEnabled, g
     setError('');
     setIsLoading(true);
 
-    if (formData.password !== formData.confirm密碼) {
-      setError('密碼s do not match');
+    if (formData.password !== formData.confirmPassword) {
+      setError('兩次輸入的密碼不一致');
       setIsLoading(false);
       return;
     }
 
     if (formData.password.length < 8) {
-      setError('密碼 must be at least 8 characters');
+      setError('密碼至少需要 8 個字元');
       setIsLoading(false);
       return;
     }
@@ -218,7 +218,7 @@ export default function RegisterPageClient({ requireInviteCode, googleEnabled, g
                   id="name"
                   name="name"
                   type="text"
-                  placeholder="John Doe"
+                  placeholder="王小明"
                   value={formData.name}
                   onChange={handleChange}
                   required
@@ -257,13 +257,13 @@ export default function RegisterPageClient({ requireInviteCode, googleEnabled, g
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="confirm密碼">Confirm 密碼</Label>
+                <Label htmlFor="confirmPassword">確認密碼</Label>
                 <Input
-                  id="confirm密碼"
-                  name="confirm密碼"
+                  id="confirmPassword"
+                  name="confirmPassword"
                   type="password"
                   placeholder="••••••••"
-                  value={formData.confirm密碼}
+                  value={formData.confirmPassword}
                   onChange={handleChange}
                   required
                   disabled={isLoading}
