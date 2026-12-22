@@ -20,7 +20,7 @@ export default function RegisterPageClient({ requireInviteCode, googleEnabled, g
   const router = useRouter();
   const searchParams = useSearchParams();
   const invitationToken = useMemo(() => searchParams.get('invitationToken') || '', [searchParams]);
-  const invitedEmail = useMemo(() => searchParams.get('email') || '', [searchParams]);
+  const invited電子郵件 = useMemo(() => searchParams.get('email') || '', [searchParams]);
   const isInvitationFlow = invitationToken.length > 0;
   const shouldShowInviteCode = requireInviteCode && !isInvitationFlow;
   const [isLoading, setIsLoading] = useState(false);
@@ -30,17 +30,17 @@ export default function RegisterPageClient({ requireInviteCode, googleEnabled, g
     name: '',
     email: '',
     password: '',
-    confirmPassword: '',
+    confirm密碼: '',
     inviteCode: '',
   });
 
   useEffect(() => {
-    if (!invitedEmail) return;
+    if (!invited電子郵件) return;
     setFormData((prev) => ({
       ...prev,
-      email: invitedEmail,
+      email: invited電子郵件,
     }));
-  }, [invitedEmail]);
+  }, [invited電子郵件]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData((prev) => ({
@@ -55,14 +55,14 @@ export default function RegisterPageClient({ requireInviteCode, googleEnabled, g
     setError('');
     setIsLoading(true);
 
-    if (formData.password !== formData.confirmPassword) {
-      setError('Passwords do not match');
+    if (formData.password !== formData.confirm密碼) {
+      setError('密碼s do not match');
       setIsLoading(false);
       return;
     }
 
     if (formData.password.length < 8) {
-      setError('Password must be at least 8 characters');
+      setError('密碼 must be at least 8 characters');
       setIsLoading(false);
       return;
     }
@@ -83,13 +83,13 @@ export default function RegisterPageClient({ requireInviteCode, googleEnabled, g
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.error || 'Registration failed');
+        setError(data.error || '註冊失敗');
         return;
       }
 
       router.push('/login?registered=true');
     } catch {
-      setError('Something went wrong. Please try again.');
+      setError('發生錯誤，請再試一次。');
     } finally {
       setIsLoading(false);
     }
@@ -109,17 +109,17 @@ export default function RegisterPageClient({ requireInviteCode, googleEnabled, g
       <div className="w-full max-w-md">
         <Link href="/" className="flex items-center justify-center gap-2 mb-8">
           <Video className="h-8 w-8 text-primary" />
-          <span className="font-bold text-2xl">OpenFrame</span>
+          <span className="font-bold text-2xl">冒牌生審片工具</span>
         </Link>
 
         <Card>
           <CardHeader className="text-center">
             <CardTitle className="flex items-center justify-center gap-2">
               <UserPlus className="h-5 w-5" />
-              Create Account
+              建立帳號
             </CardTitle>
             <CardDescription>
-              Join OpenFrame to collaborate on video projects
+              加入冒牌生審片工具，一起協作影片專案
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -144,7 +144,7 @@ export default function RegisterPageClient({ requireInviteCode, googleEnabled, g
                         <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
                       </svg>
                     )}
-                    Continue with Google
+                    使用 Google 繼續
                   </Button>
                 )}
                 {githubEnabled && (
@@ -162,7 +162,7 @@ export default function RegisterPageClient({ requireInviteCode, googleEnabled, g
                         <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
                       </svg>
                     )}
-                    Continue with GitHub
+                    使用 GitHub 繼續
                   </Button>
                 )}
               </div>
@@ -175,7 +175,7 @@ export default function RegisterPageClient({ requireInviteCode, googleEnabled, g
                   <span className="w-full border-t" />
                 </div>
                 <div className="relative flex justify-center text-xs uppercase">
-                  <span className="bg-card px-2 text-muted-foreground">or continue with email</span>
+                  <span className="bg-card px-2 text-muted-foreground">或使用電子郵件註冊</span>
                 </div>
               </div>
             )}
@@ -183,20 +183,20 @@ export default function RegisterPageClient({ requireInviteCode, googleEnabled, g
             <form onSubmit={handleRegister} className="space-y-4">
               {isInvitationFlow ? (
                 <div className="p-3 rounded-md bg-primary/10 text-sm">
-                  You are registering via an invitation link.
+                  你正在透過邀請連結註冊。
                 </div>
               ) : shouldShowInviteCode ? (
                 <>
                   <div className="space-y-2">
                     <Label htmlFor="inviteCode" className="flex items-center gap-2">
                       <KeyRound className="h-4 w-4 text-amber-500" />
-                      Invite Code
+                      邀請碼
                     </Label>
                     <Input
                       id="inviteCode"
                       name="inviteCode"
                       type="text"
-                      placeholder="Enter your invite code"
+                      placeholder="請輸入邀請碼"
                       value={formData.inviteCode}
                       onChange={handleChange}
                       required
@@ -204,7 +204,7 @@ export default function RegisterPageClient({ requireInviteCode, googleEnabled, g
                       className="border-amber-500/30 focus:border-amber-500"
                     />
                     <p className="text-xs text-muted-foreground">
-                      An invite code is required to create an account
+                      建立帳號需要邀請碼
                     </p>
                   </div>
 
@@ -213,7 +213,7 @@ export default function RegisterPageClient({ requireInviteCode, googleEnabled, g
               ) : null}
 
               <div className="space-y-2">
-                <Label htmlFor="name">Full Name</Label>
+                <Label htmlFor="name">姓名</Label>
                 <Input
                   id="name"
                   name="name"
@@ -228,7 +228,7 @@ export default function RegisterPageClient({ requireInviteCode, googleEnabled, g
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="email">電子郵件</Label>
                 <Input
                   id="email"
                   name="email"
@@ -242,7 +242,7 @@ export default function RegisterPageClient({ requireInviteCode, googleEnabled, g
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="password">Password</Label>
+                <Label htmlFor="password">密碼</Label>
                 <Input
                   id="password"
                   name="password"
@@ -257,13 +257,13 @@ export default function RegisterPageClient({ requireInviteCode, googleEnabled, g
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="confirmPassword">Confirm Password</Label>
+                <Label htmlFor="confirm密碼">Confirm 密碼</Label>
                 <Input
-                  id="confirmPassword"
-                  name="confirmPassword"
+                  id="confirm密碼"
+                  name="confirm密碼"
                   type="password"
                   placeholder="••••••••"
-                  value={formData.confirmPassword}
+                  value={formData.confirm密碼}
                   onChange={handleChange}
                   required
                   disabled={isLoading}
@@ -278,24 +278,24 @@ export default function RegisterPageClient({ requireInviteCode, googleEnabled, g
 
               <Button type="submit" className="w-full" disabled={anyLoading}>
                 {isLoading && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
-                Create Account
+                建立帳號
               </Button>
             </form>
 
             <p className="text-center text-sm text-muted-foreground mt-6">
-              Already have an account?{' '}
+              已經有帳號了嗎？{' '}
               <Link href="/login" className="text-primary hover:underline">
-                Sign in
+                登入
               </Link>
             </p>
           </CardContent>
         </Card>
 
         <p className="text-center text-xs text-muted-foreground mt-4">
-          By continuing, you agree to our{' '}
-          <a href="/terms" className="underline hover:text-foreground">Terms of Service</a>
+          繼續即表示你同意我們的{' '}
+          <a href="/terms" className="underline hover:text-foreground">服務條款</a>
           {' '}and{' '}
-          <a href="/privacy" className="underline hover:text-foreground">Privacy Policy</a>
+          <a href="/privacy" className="underline hover:text-foreground">隱私權政策</a>
         </p>
       </div>
     </div>
