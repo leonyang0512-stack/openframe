@@ -150,8 +150,12 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
             <Video className="relative z-10 h-4 w-4 text-primary" />
             <span className="relative z-10 text-xs font-semibold tracking-[0.12em]">冒牌生審片工具</span>
           </Link>
-
-
+          <Link href="/dashboard" className={controlButtonClass}>
+            <span className="relative z-10 inline-flex items-center gap-2">
+              進入工作區
+              <MoveRight className="h-3.5 w-3.5" />
+            </span>
+          </Link>
         </div>
       </header>
 
@@ -176,6 +180,9 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
 
             <p data-hero-copy className="mx-auto max-w-2xl text-base text-muted-foreground md:text-xl">
               團隊可以在同一個地方觀看影片、留下時間點註解與畫面標記，並追蹤每次修改。留下註解前輸入名字，大家就能清楚知道是誰提出的意見。
+            </p>
+            <p data-hero-copy className="mx-auto max-w-2xl text-sm text-muted-foreground md:text-base">
+              內部成員使用既有團隊帳號進入工作區；審片與留言者透過影片分享連結輸入名字即可，無需註冊。
             </p>
 
 
