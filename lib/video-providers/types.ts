@@ -38,7 +38,7 @@ export interface EmbedOptions {
 export type ThumbnailSize = 'small' | 'medium' | 'large' | 'maxres';
 
 // Supported provider types - extend as we add more
-export type VideoProviderType = 'youtube' | 'direct' | 'bunny';
+export type VideoProviderType = 'youtube' | 'direct' | 'bunny' | 'google-drive';
 
 // Video source stored in database
 export interface VideoSource {
