@@ -23,12 +23,12 @@ function getSafeCallbackUrl(value: string | null): string {
 }
 
 const ERROR_MESSAGES: Record<string, string> = {
-  RegistrationClosed: 'Sign-up is currently invite-only. Contact an administrator.',
+  RegistrationClosed: '目前僅限受邀者註冊，請聯絡管理員。',
   // Generic message — avoid confirming whether a credentials account exists for this email
-  OAuthAccountNotLinked: 'Sign-in failed. Please try a different method or contact support.',
-  OAuthCallbackError: 'OAuth sign-in failed. Please try again.',
-  OAuthEmailNotVerified: 'Your OAuth account email is not verified. Please verify it with your provider and try again.',
-  Default: 'Something went wrong. Please try again.',
+  OAuthAccountNotLinked: '登入失敗，請改用其他方式或聯絡客服。',
+  OAuthCallbackError: '第三方帳號登入失敗，請再試一次。',
+  OAuth電子郵件NotVerified: '你的第三方帳號電子郵件尚未驗證，請先完成驗證再試一次。',
+  Default: '發生錯誤，請再試一次。',
 };
 
 interface LoginFormInnerProps {
@@ -42,8 +42,8 @@ function LoginFormInner({ googleEnabled, githubEnabled }: LoginFormInnerProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [oauthLoading, setOauthLoading] = useState<string | null>(null);
   const [error, setError] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, set電子郵件] = useState('');
+  const [password, set密碼] = useState('');
   const [showSuccess, setShowSuccess] = useState(false);
   const callbackUrl = getSafeCallbackUrl(searchParams.get('callbackUrl'));
 
@@ -57,7 +57,7 @@ function LoginFormInner({ googleEnabled, githubEnabled }: LoginFormInnerProps) {
     }
   }, [searchParams]);
 
-  const handleEmailLogin = async (e: React.FormEvent) => {
+  const handle電子郵件Login = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setError('');
@@ -71,7 +71,7 @@ function LoginFormInner({ googleEnabled, githubEnabled }: LoginFormInnerProps) {
       });
 
       if (result?.error) {
-        setError('Invalid email or password');
+        setError('電子郵件或密碼不正確');
         return;
       }
 
@@ -79,7 +79,7 @@ function LoginFormInner({ googleEnabled, githubEnabled }: LoginFormInnerProps) {
       router.push(destination);
       router.refresh();
     } catch {
-      setError('Something went wrong. Please try again.');
+      setError('發生錯誤，請再試一次。');
     } finally {
       setIsLoading(false);
     }
@@ -97,13 +97,13 @@ function LoginFormInner({ googleEnabled, githubEnabled }: LoginFormInnerProps) {
   return (
     <Card>
       <CardHeader className="text-center">
-        <CardTitle>Welcome back</CardTitle>
-        <CardDescription>Sign in to your account to continue</CardDescription>
+        <CardTitle>歡迎回來</CardTitle>
+        <CardDescription>登入帳號以繼續</CardDescription>
       </CardHeader>
       <CardContent>
         {showSuccess && (
           <div className="p-3 rounded-md bg-green-500/10 text-green-600 text-sm mb-4">
-            Account created successfully! Please sign in.
+            帳號已建立，請登入。
           </div>
         )}
 
@@ -146,7 +146,7 @@ function LoginFormInner({ googleEnabled, githubEnabled }: LoginFormInnerProps) {
                     />
                   </svg>
                 )}
-                Continue with Google
+                使用 Google 繼續
               </Button>
             )}
             {githubEnabled && (
@@ -164,7 +164,7 @@ function LoginFormInner({ googleEnabled, githubEnabled }: LoginFormInnerProps) {
                     <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
                   </svg>
                 )}
-                Continue with GitHub
+                使用 GitHub 繼續
               </Button>
             )}
           </div>
@@ -177,22 +177,22 @@ function LoginFormInner({ googleEnabled, githubEnabled }: LoginFormInnerProps) {
               <span className="w-full border-t" />
             </div>
             <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-card px-2 text-muted-foreground">or continue with email</span>
+              <span className="bg-card px-2 text-muted-foreground">或使用電子郵件登入</span>
             </div>
           </div>
         )}
 
-        {/* Email Form */}
-        <form onSubmit={handleEmailLogin} className="space-y-4">
+        {/* 電子郵件 Form */}
+        <form onSubmit={handle電子郵件Login} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="email">電子郵件</Label>
             <Input
               id="email"
               type="email"
               placeholder="you@example.com"
               value={email}
               onChange={(e) => {
-                setEmail(e.target.value);
+                set電子郵件(e.target.value);
                 setError('');
               }}
               required
@@ -200,14 +200,14 @@ function LoginFormInner({ googleEnabled, githubEnabled }: LoginFormInnerProps) {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
+            <Label htmlFor="password">密碼</Label>
             <Input
               id="password"
               type="password"
               placeholder="••••••••"
               value={password}
               onChange={(e) => {
-                setPassword(e.target.value);
+                set密碼(e.target.value);
                 setError('');
               }}
               required
@@ -217,14 +217,14 @@ function LoginFormInner({ googleEnabled, githubEnabled }: LoginFormInnerProps) {
 
           <Button type="submit" className="w-full" disabled={anyLoading}>
             {isLoading && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
-            Sign in
+            登入
           </Button>
         </form>
 
         <p className="text-center text-sm text-muted-foreground mt-6">
-          Don&apos;t have an account?{' '}
+          還沒有帳號嗎？{' '}
           <Link href="/register" className="text-primary hover:underline">
-            Sign up
+            註冊
           </Link>
         </p>
       </CardContent>
@@ -236,8 +236,8 @@ export function LoginFormSkeleton() {
   return (
     <Card>
       <CardHeader className="text-center">
-        <CardTitle>Welcome back</CardTitle>
-        <CardDescription>Sign in to your account to continue</CardDescription>
+        <CardTitle>歡迎回來</CardTitle>
+        <CardDescription>登入帳號以繼續</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="h-10 bg-muted animate-pulse rounded-md" />
