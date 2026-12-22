@@ -19,8 +19,7 @@ export default async function InvitationAcceptPage({ searchParams }: InvitationA
 
   const session = await auth();
   if (!session?.user?.id) {
-    const callbackUrl = `/invitations/accept?token=${encodeURIComponent(token)}`;
-    redirect(`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`);
+    redirect(`/register?invitationToken=${encodeURIComponent(token)}`);
   }
 
   const invitation = await db.invitation.findUnique({
