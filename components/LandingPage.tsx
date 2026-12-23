@@ -150,12 +150,6 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
             <Video className="relative z-10 h-4 w-4 text-primary" />
             <span className="relative z-10 text-xs font-semibold tracking-[0.12em]">冒牌生審片工具</span>
           </Link>
-          <Link href="/dashboard" className={controlButtonClass}>
-            <span className="relative z-10 inline-flex items-center gap-2">
-              進入工作區
-              <MoveRight className="h-3.5 w-3.5" />
-            </span>
-          </Link>
         </div>
       </header>
 
@@ -179,10 +173,24 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
             </h1>
 
             <p data-hero-copy className="mx-auto max-w-2xl text-base text-muted-foreground md:text-xl">
-              團隊可以在同一個地方觀看影片、留下時間點註解與畫面標記，並追蹤每次修改。留下註解前輸入名字，大家就能清楚知道是誰提出的意見。
+              團隊可以在同一個地方觀看影片、依秒數留下文字建議，並追蹤每次修改。審片者透過分享連結輸入名字即可留言。
             </p>
             <p data-hero-copy className="mx-auto max-w-2xl text-sm text-muted-foreground md:text-base">
               內部成員使用既有團隊帳號進入工作區；審片與留言者透過影片分享連結輸入名字即可，無需註冊。
+            </p>
+
+            <Link
+              data-hero-copy
+              href={isLoggedIn ? '/projects/new' : '/login'}
+              className="group relative mt-2 inline-flex min-h-16 w-full max-w-[440px] items-center justify-center gap-3 border border-primary bg-primary px-8 py-4 text-xl font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:scale-[1.03] hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 sm:min-h-[72px] sm:text-2xl"
+            >
+              {isLoggedIn ? '建立新專案' : '登入／建立帳號'}
+              <ArrowRight className="h-6 w-6 transition-transform group-hover:translate-x-1" />
+            </Link>
+            <p data-hero-copy className="mx-auto max-w-xl text-sm text-muted-foreground">
+              {isLoggedIn
+                ? '點擊即可開始建立審片專案'
+                : '登入後即可建立專案；審片留言者仍可透過分享連結免註冊使用。'}
             </p>
 
 
