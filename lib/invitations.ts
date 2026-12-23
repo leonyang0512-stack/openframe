@@ -39,8 +39,19 @@ function scopeLabel(scope: InvitationScope): string {
   return scope === 'WORKSPACE' ? 'workspace' : 'project';
 }
 
-export function buildInvitationUrl(token: string, origin?: string): string {
-  const baseUrl = origin || process.env.NEXTAUTH_URL || 'http://localhost:3000';
+export function buildInvitationUrl(
+  token: string,
+  request?: { headers: Headers; nextUrl: { origin: string } }
+): string {
+  const forwardedHost = request?.headers.get('x-forwarded-host')?.split(',')[0]?.trim();
+  const forwardedProto = request?.headers.get('x-forwarded-proto')?.split(',')[0]?.trim();
+  const railwayDomain = process.env.RAILWAY_PUBLIC_DOMAIN;
+  const requestOrigin = forwardedHost
+    ? `${forwardedProto || 'https'}://${forwardedHost}`
+    : request?.nextUrl.origin;
+  const baseUrl = railwayDomain
+    ? `https://${railwayDomain}`
+    : requestOrigin || process.env.NEXTAUTH_URL || 'http://localhost:3000';
   const url = new URL('/invitations/accept', baseUrl);
   url.searchParams.set('token', token);
   return url.toString();
