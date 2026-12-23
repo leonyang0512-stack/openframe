@@ -176,7 +176,7 @@ export function ProjectFilter({ projects, workspaces, totalPages, canCreateProje
                     </div>
                   )}
                   <CardDescription className="line-clamp-2">
-                    {project.description || 'No description'}
+                      {project.description || '尚無說明'}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -201,12 +201,12 @@ export function ProjectFilter({ projects, workspaces, totalPages, canCreateProje
           <CardContent className="flex flex-col items-center justify-center py-16">
             <FolderOpen className="h-12 w-12 text-muted-foreground mb-4" />
             <h3 className="text-lg font-medium mb-2">
-              {selectedWorkspace === 'all' ? 'No projects yet' : 'No projects in this workspace'}
+              {selectedWorkspace === 'all' ? '目前還沒有專案' : '此工作空間目前沒有專案'}
             </h3>
             <p className="text-muted-foreground text-center mb-4">
               {selectedWorkspace === 'all'
-                ? 'Create your first project to start collecting video feedback'
-                : 'Create a project in this workspace to get started'}
+                ? '建立第一個專案，開始收集影片回饋。'
+                : '在這個工作空間建立專案，就可以開始使用。'}
             </p>
             {canCreateProjects && (
               <Button asChild>

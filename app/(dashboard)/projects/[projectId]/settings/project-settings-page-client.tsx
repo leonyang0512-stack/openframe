@@ -26,20 +26,20 @@ type Visibility = 'PRIVATE' | 'INVITE' | 'PUBLIC';
 const visibilityOptions: { value: Visibility; label: string; description: string; icon: React.ReactNode }[] = [
     {
         value: 'PRIVATE',
-        label: 'Private',
-        description: 'Only you can access this project',
+        label: '私人',
+        description: '只有你可以存取此專案',
         icon: <Lock className="h-5 w-5" />,
     },
     {
         value: 'INVITE',
-        label: 'Invite Only',
-        description: 'Share with specific people via email',
+        label: '僅限受邀者',
+        description: '透過電子郵件與指定成員分享',
         icon: <UserPlus className="h-5 w-5" />,
     },
     {
         value: 'PUBLIC',
-        label: 'Public',
-        description: 'Anyone with the link can view',
+        label: '公開',
+        description: '任何取得連結的人都可以檢視',
         icon: <Globe className="h-5 w-5" />,
     },
 ];
@@ -94,7 +94,7 @@ export default function ProjectSettingsPageClient({ projectId }: ProjectSettings
                     });
                 }
             })
-            .catch(() => setError('Failed to load project'))
+            .catch(() => setError('無法載入專案'))
             .finally(() => setIsLoading(false));
 
         // Fetch tags
@@ -124,14 +124,14 @@ export default function ProjectSettingsPageClient({ projectId }: ProjectSettings
             const data = await response.json();
 
             if (!response.ok) {
-                setError(data.error || 'Failed to update project');
+                setError(data.error || '更新專案失敗');
                 return;
             }
 
-            setSuccess('Project settings saved successfully');
+            setSuccess('專案設定已儲存');
             setTimeout(() => setSuccess(''), 3000);
         } catch {
-            setError('Something went wrong. Please try again.');
+            setError('發生錯誤，請稍後再試。');
         } finally {
             setIsSaving(false);
         }
@@ -194,7 +194,7 @@ export default function ProjectSettingsPageClient({ projectId }: ProjectSettings
 
     const handleDelete = async () => {
         if (deleteConfirmation !== formData.name) {
-            setError('Project name does not match');
+            setError('專案名稱不符');
             return;
         }
 
@@ -208,13 +208,13 @@ export default function ProjectSettingsPageClient({ projectId }: ProjectSettings
 
             if (!response.ok) {
                 const data = await response.json();
-                setError(data.error || 'Failed to delete project');
+                setError(data.error || '刪除專案失敗');
                 return;
             }
 
             router.push('/dashboard');
         } catch {
-            setError('Something went wrong. Please try again.');
+            setError('發生錯誤，請稍後再試。');
         } finally {
             setIsDeleting(false);
         }
@@ -237,7 +237,7 @@ export default function ProjectSettingsPageClient({ projectId }: ProjectSettings
                         className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground transition-colors"
                     >
                         <ArrowLeft className="h-4 w-4 mr-1" />
-                        Back to Project
+                        返回專案
                     </Link>
                 </div>
 
@@ -248,16 +248,16 @@ export default function ProjectSettingsPageClient({ projectId }: ProjectSettings
                             <div className="mx-auto w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                                 <Settings className="h-7 w-7 text-primary" />
                             </div>
-                            <CardTitle className="text-2xl">Project Settings</CardTitle>
+                            <CardTitle className="text-2xl">專案設定</CardTitle>
                             <CardDescription className="text-base">
-                                Update your project details and access settings
+                                修改專案資訊與存取權限
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="pt-6">
                             <form onSubmit={handleSave} className="space-y-6">
                                 <div className="space-y-2">
                                     <Label htmlFor="name" className="text-sm font-medium">
-                                        Project Name
+                                        專案名稱
                                     </Label>
                                     <Input
                                         id="name"
@@ -271,7 +271,7 @@ export default function ProjectSettingsPageClient({ projectId }: ProjectSettings
 
                                 <div className="space-y-2">
                                     <Label htmlFor="description" className="text-sm font-medium">
-                                        Description
+                                        專案說明
                                     </Label>
                                     <Textarea
                                         id="description"
@@ -284,7 +284,7 @@ export default function ProjectSettingsPageClient({ projectId }: ProjectSettings
                                 </div>
 
                                 <div className="space-y-3">
-                                    <Label className="text-sm font-medium">Who can access?</Label>
+                                    <Label className="text-sm font-medium">誰可以存取？</Label>
                                     <div className="grid gap-3">
                                         {visibilityOptions.map((option) => (
                                             <button
@@ -337,7 +337,7 @@ export default function ProjectSettingsPageClient({ projectId }: ProjectSettings
 
                                 <Button type="submit" disabled={isSaving || !formData.name.trim()} className="h-11">
                                     {isSaving && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
-                                    Save Changes
+                                    儲存變更
                                 </Button>
                             </form>
                         </CardContent>
@@ -348,10 +348,10 @@ export default function ProjectSettingsPageClient({ projectId }: ProjectSettings
                         <CardHeader className="pb-3">
                             <CardTitle className="text-lg flex items-center gap-2">
                                 <Tag className="h-5 w-5" />
-                                Comment Tags
+                                留言標籤
                             </CardTitle>
                             <CardDescription>
-                                Customize tags for categorizing comments on videos
+                                自訂標籤，分類影片留言
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-4">
@@ -396,7 +396,7 @@ export default function ProjectSettingsPageClient({ projectId }: ProjectSettings
                                                         setEditTagColor(tag.color);
                                                     }}
                                                 >
-                                                    Edit
+                                                    編輯
                                                 </Button>
                                                 <Button
                                                     size="sm"
@@ -421,7 +421,7 @@ export default function ProjectSettingsPageClient({ projectId }: ProjectSettings
                                     className="w-8 h-8 rounded cursor-pointer border-0"
                                 />
                                 <Input
-                                    placeholder="New tag name..."
+                                    placeholder="輸入新標籤名稱…"
                                     value={newTagName}
                                     onChange={(e) => setNewTagName(e.target.value)}
                                     className="flex-1 h-8"
@@ -439,45 +439,45 @@ export default function ProjectSettingsPageClient({ projectId }: ProjectSettings
                         <CardHeader className="pb-3">
                             <CardTitle className="text-lg text-destructive flex items-center gap-2">
                                 <AlertTriangle className="h-5 w-5" />
-                                Danger Zone
+                                危險操作
                             </CardTitle>
                             <CardDescription>
-                                Irreversible actions that will permanently affect your project
+                                以下操作會永久影響專案，且無法復原。
                             </CardDescription>
                         </CardHeader>
                         <CardContent>
                             <div className="flex items-center justify-between p-4 rounded-xl border border-destructive/20 bg-destructive/5">
                                 <div>
-                                    <h4 className="font-medium">Delete this project</h4>
+                                    <h4 className="font-medium">刪除此專案</h4>
                                     <p className="text-sm text-muted-foreground">
-                                        This action cannot be undone
+                                        此操作無法復原。
                                     </p>
                                 </div>
                                 <AlertDialog>
                                     <AlertDialogTrigger asChild>
                                         <Button variant="destructive" size="sm">
                                             <Trash2 className="h-4 w-4 mr-2" />
-                                            Delete
+                                            刪除
                                         </Button>
                                     </AlertDialogTrigger>
                                     <AlertDialogContent>
                                         <AlertDialogHeader>
-                                            <AlertDialogTitle>Delete &quot;{formData.name}&quot;?</AlertDialogTitle>
+                                            <AlertDialogTitle>確定要刪除「{formData.name}」嗎？</AlertDialogTitle>
                                             <AlertDialogDescription asChild>
                                                 <div className="space-y-4">
                                                     <p>
-                                                        This will permanently delete this project and all of its
-                                                        videos, versions, and comments. This action cannot be undone.
+                                                        這會永久刪除此專案及其中所有
+                                                        影片、版本和留言。這項操作無法復原。
                                                     </p>
                                                     <div className="space-y-2">
                                                         <Label htmlFor="delete-confirm">
-                                                            Type <strong className="text-foreground">{formData.name}</strong> to confirm
+                                                            請輸入 <strong className="text-foreground">{formData.name}</strong> 以確認
                                                         </Label>
                                                         <Input
                                                             id="delete-confirm"
                                                             value={deleteConfirmation}
                                                             onChange={(e) => setDeleteConfirmation(e.target.value)}
-                                                            placeholder="Project name"
+                                                            placeholder="專案名稱"
                                                             className="h-11"
                                                         />
                                                     </div>
@@ -486,7 +486,7 @@ export default function ProjectSettingsPageClient({ projectId }: ProjectSettings
                                         </AlertDialogHeader>
                                         <AlertDialogFooter>
                                             <AlertDialogCancel onClick={() => setDeleteConfirmation('')}>
-                                                Cancel
+                                                取消
                                             </AlertDialogCancel>
                                             <AlertDialogAction
                                                 onClick={handleDelete}
@@ -494,7 +494,7 @@ export default function ProjectSettingsPageClient({ projectId }: ProjectSettings
                                                 className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                                             >
                                                 {isDeleting && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
-                                                Delete Project
+                                                刪除專案
                                             </AlertDialogAction>
                                         </AlertDialogFooter>
                                     </AlertDialogContent>

@@ -13,10 +13,10 @@ function formatRelativeTime(date: Date): string {
   const diffHours = Math.floor(diffMs / 3600000);
   const diffDays = Math.floor(diffMs / 86400000);
 
-  if (diffMins < 1) return 'just now';
-  if (diffMins < 60) return `${diffMins}m ago`;
-  if (diffHours < 24) return `${diffHours}h ago`;
-  if (diffDays < 7) return `${diffDays}d ago`;
+  if (diffMins < 1) return '剛剛';
+  if (diffMins < 60) return `${diffMins} 分鐘前`;
+  if (diffHours < 24) return `${diffHours} 小時前`;
+  if (diffDays < 7) return `${diffDays} 天前`;
   return date.toLocaleDateString();
 }
 
@@ -54,9 +54,9 @@ export function WorkspacesClient({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Workspaces</h1>
+          <h1 className="text-3xl font-bold tracking-tight">工作空間</h1>
           <p className="text-muted-foreground mt-1">
-            Manage your workspaces and their projects
+            管理工作空間與其中的專案
           </p>
           {!workspaceCreation.canCreateWorkspace && workspaceCreation.reason ? (
             <p className="text-sm text-amber-700 dark:text-amber-400 mt-2">
@@ -68,13 +68,13 @@ export function WorkspacesClient({
           <Button asChild className="w-full sm:w-auto">
             <Link href="/workspaces/new">
               <Plus className="h-4 w-4 mr-2" />
-              New Workspace
+              新增工作空間
             </Link>
           </Button>
         ) : (
           <Button asChild className="w-full sm:w-auto">
             <Link href="/settings">
-              Upgrade to Create Workspace
+              升級方案以新增工作空間
             </Link>
           </Button>
         )}
@@ -92,7 +92,7 @@ export function WorkspacesClient({
                     {workspace.name}
                   </CardTitle>
                   <CardDescription className="line-clamp-2">
-                    {workspace.description || 'No description'}
+                    {workspace.description || '尚無說明'}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -103,7 +103,7 @@ export function WorkspacesClient({
                     </span>
                     <span className="flex items-center gap-1">
                       <FolderOpen className="h-3.5 w-3.5" />
-                      {workspace._count.projects} projects
+                      {workspace._count.projects} 個專案
                     </span>
                     <span className="flex items-center gap-1">
                       <Users className="h-3.5 w-3.5" />
@@ -119,20 +119,20 @@ export function WorkspacesClient({
         <Card className="border-dashed">
           <CardContent className="flex flex-col items-center justify-center py-16">
             <Building2 className="h-12 w-12 text-muted-foreground mb-4" />
-            <h3 className="text-lg font-medium mb-2">No workspaces yet</h3>
+            <h3 className="text-lg font-medium mb-2">目前還沒有工作空間</h3>
             <p className="text-muted-foreground text-center mb-4">
-              Create a workspace to organize your projects and invite team members
+              建立工作空間，整理專案並邀請團隊成員加入。
             </p>
             {workspaceCreation.canCreateWorkspace ? (
               <Button asChild>
                 <Link href="/workspaces/new">
                   <Plus className="h-4 w-4 mr-2" />
-                  Create Workspace
+                  建立工作空間
                 </Link>
               </Button>
             ) : (
               <Button asChild>
-                <Link href="/settings">Upgrade to Create Workspace</Link>
+                <Link href="/settings">升級方案以新增工作空間</Link>
               </Button>
             )}
           </CardContent>
@@ -153,10 +153,10 @@ export function WorkspacesClient({
               }
             }}
           >
-            Previous
+            上一頁
           </Button>
           <span className="text-sm font-medium">
-            Page {currentPage} of {totalPages}
+            第 {currentPage} 頁，共 {totalPages} 頁
           </span>
           <Button
             variant="outline"
@@ -169,7 +169,7 @@ export function WorkspacesClient({
               }
             }}
           >
-            Next
+            下一頁
           </Button>
         </div>
       )}

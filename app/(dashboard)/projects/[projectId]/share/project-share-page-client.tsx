@@ -48,7 +48,7 @@ export default function ProjectSharePageClient({ projectId }: ProjectSharePagePr
                     setMembers(project.members || []);
                 }
             })
-            .catch(() => setError('Failed to load project'))
+            .catch(() => setError('無法載入專案'))
             .finally(() => setIsLoading(false));
     }, [projectId]);
 
@@ -80,7 +80,7 @@ export default function ProjectSharePageClient({ projectId }: ProjectSharePagePr
             setInviteEmail('');
             setTimeout(() => setInviteSuccess(''), 3000);
         } catch {
-            setError('Failed to send invitation');
+            setError('寄送邀請失敗');
         } finally {
             setIsInviting(false);
         }
@@ -111,11 +111,11 @@ export default function ProjectSharePageClient({ projectId }: ProjectSharePagePr
     const getVisibilityLabel = () => {
         switch (projectVisibility) {
             case 'PUBLIC':
-                return { title: 'Public', description: 'Anyone with the link can view this project' };
+                return { title: '公開', description: '任何取得連結的人都可以檢視此專案' };
             case 'INVITE':
-                return { title: 'Invite Only', description: 'Only people you invite can access' };
+                return { title: '僅限受邀者', description: '只有受邀的人可以存取此專案' };
             default:
-                return { title: 'Private', description: 'Only you can access this project' };
+            return { title: '私人', description: '只有你可以存取此專案' };
         }
     };
 
@@ -138,7 +138,7 @@ export default function ProjectSharePageClient({ projectId }: ProjectSharePagePr
                         className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground transition-colors"
                     >
                         <ArrowLeft className="h-4 w-4 mr-1" />
-                        Back to Project
+                        返回專案
                     </Link>
                 </div>
 
@@ -149,9 +149,9 @@ export default function ProjectSharePageClient({ projectId }: ProjectSharePagePr
                             <div className="mx-auto w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                                 <Share2 className="h-7 w-7 text-primary" />
                             </div>
-                            <CardTitle className="text-2xl">Share Project</CardTitle>
+                            <CardTitle className="text-2xl">分享專案</CardTitle>
                             <CardDescription className="text-base">
-                                Share &quot;{projectName}&quot; with your team or clients
+                                與團隊分享「{projectName}」
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="pt-4">
@@ -166,7 +166,7 @@ export default function ProjectSharePageClient({ projectId }: ProjectSharePagePr
                                 </div>
                                 <Link href={`/projects/${projectId}/settings`}>
                                     <Button variant="ghost" size="sm" className="text-current hover:bg-current/10">
-                                        Change
+                                        修改
                                     </Button>
                                 </Link>
                             </div>
@@ -179,10 +179,10 @@ export default function ProjectSharePageClient({ projectId }: ProjectSharePagePr
                             <CardHeader className="pb-3">
                                 <CardTitle className="text-lg flex items-center gap-2">
                                     <Mail className="h-5 w-5 text-primary" />
-                                    Invite People
+                                    邀請成員
                                 </CardTitle>
                                 <CardDescription>
-                                    Send email invitations to specific people
+                                    透過電子郵件邀請指定成員
                                 </CardDescription>
                             </CardHeader>
                             <CardContent className="space-y-4">
@@ -201,7 +201,7 @@ export default function ProjectSharePageClient({ projectId }: ProjectSharePagePr
                                         ) : (
                                             <>
                                                 <UserPlus className="h-4 w-4 mr-2" />
-                                                Invite
+                                                邀請
                                             </>
                                         )}
                                     </Button>
@@ -216,7 +216,7 @@ export default function ProjectSharePageClient({ projectId }: ProjectSharePagePr
                                 {/* Current Members */}
                                 {members.length > 0 && (
                                     <div className="space-y-2 pt-2">
-                                        <Label className="text-sm text-muted-foreground">Project Members</Label>
+                                        <Label className="text-sm text-muted-foreground">專案成員</Label>
                                         <div className="space-y-2">
                                             {members.map((member) => (
                                                 <div
@@ -231,7 +231,7 @@ export default function ProjectSharePageClient({ projectId }: ProjectSharePagePr
                                                         </Avatar>
                                                         <div>
                                                             <div className="font-medium text-sm">
-                                                                {member.user.name || 'Unknown'}
+                                                                {member.user.name || '未知成員'}
                                                             </div>
                                                             <div className="text-xs text-muted-foreground">
                                                                 {member.user.email}
@@ -255,8 +255,8 @@ export default function ProjectSharePageClient({ projectId }: ProjectSharePagePr
                                 {members.length === 0 && (
                                     <div className="text-center py-6 text-muted-foreground">
                                         <UserPlus className="h-8 w-8 mx-auto mb-2 opacity-50" />
-                                        <p className="text-sm">No members yet</p>
-                                        <p className="text-xs opacity-70">Invite people to collaborate on this project</p>
+                                        <p className="text-sm">目前還沒有成員</p>
+                                        <p className="text-xs opacity-70">邀請成員一起協作此專案</p>
                                     </div>
                                 )}
                             </CardContent>
@@ -269,10 +269,10 @@ export default function ProjectSharePageClient({ projectId }: ProjectSharePagePr
                             <CardHeader className="pb-3">
                                 <CardTitle className="text-lg flex items-center gap-2">
                                     <Globe className="h-5 w-5 text-primary" />
-                                    Public Link
+                                    公開連結
                                 </CardTitle>
                                 <CardDescription>
-                                    Share this link with anyone
+                                    將此連結分享給任何人
                                 </CardDescription>
                             </CardHeader>
                             <CardContent>
@@ -307,13 +307,13 @@ export default function ProjectSharePageClient({ projectId }: ProjectSharePagePr
                                     <div className="w-16 h-16 rounded-full bg-muted/50 flex items-center justify-center mx-auto mb-4">
                                         <Lock className="h-8 w-8 text-muted-foreground/50" />
                                     </div>
-                                    <h3 className="font-medium mb-1">This project is private</h3>
+                                    <h3 className="font-medium mb-1">此專案目前為私人</h3>
                                     <p className="text-sm text-muted-foreground mb-4">
-                                        Only you can access this project. Change visibility to share with others.
+                                        目前只有你可以存取此專案。修改可見範圍即可與其他人分享。
                                     </p>
                                     <Button asChild variant="outline">
                                         <Link href={`/projects/${projectId}/settings`}>
-                                            Change Visibility
+                                            修改可見範圍
                                         </Link>
                                     </Button>
                                 </div>

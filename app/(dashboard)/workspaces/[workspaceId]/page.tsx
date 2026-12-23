@@ -115,7 +115,7 @@ export default async function WorkspacePage({ params, searchParams }: WorkspaceP
           className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
           <ArrowLeft className="h-4 w-4 mr-1" />
-          All Workspaces
+          所有工作空間
         </Link>
       </div>
 
@@ -128,11 +128,11 @@ export default async function WorkspacePage({ params, searchParams }: WorkspaceP
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mt-2 text-sm text-muted-foreground">
             <span className="flex items-center gap-1">
               <FolderOpen className="h-3.5 w-3.5" />
-              {workspace._count.projects} projects
+              {workspace._count.projects} 個專案
             </span>
             <span className="flex items-center gap-1">
               <Users className="h-3.5 w-3.5" />
-              {workspace._count.members + 1} members
+              {workspace._count.members + 1} 位成員
             </span>
           </div>
         </div>
@@ -142,19 +142,19 @@ export default async function WorkspacePage({ params, searchParams }: WorkspaceP
               <Button asChild variant="outline" size="sm" className="flex-1 sm:flex-none">
                 <Link href={`/workspaces/${workspaceId}/members`}>
                   <Users className="h-4 w-4 mr-2" />
-                  Members
+                  成員
                 </Link>
               </Button>
               <Button asChild variant="outline" size="sm" className="flex-1 sm:flex-none">
                 <Link href={`/workspaces/${workspaceId}/settings`}>
                   <Settings className="h-4 w-4 mr-2" />
-                  Settings
+                  設定
                 </Link>
               </Button>
               <Button asChild size="sm" className="w-full sm:w-auto">
                 <Link href={`/workspaces/${workspaceId}/projects/new`}>
                   <Plus className="h-4 w-4 mr-2" />
-                  New Project
+                  新增專案
                 </Link>
               </Button>
             </>
@@ -177,11 +177,11 @@ export default async function WorkspacePage({ params, searchParams }: WorkspaceP
                       </CardTitle>
                       <Badge variant="outline" className="flex items-center gap-1">
                         <VisibilityIcon visibility={project.visibility} />
-                        {project.visibility.toLowerCase()}
+                      {project.visibility === 'PRIVATE' ? '私人' : project.visibility === 'INVITE_ONLY' ? '僅限受邀者' : '公開'}
                       </Badge>
                     </div>
                     <CardDescription className="line-clamp-2">
-                      {project.description || 'No description'}
+                      {project.description || '尚無說明'}
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -194,7 +194,7 @@ export default async function WorkspacePage({ params, searchParams }: WorkspaceP
                         <Users className="h-3.5 w-3.5" />
                         {project._count.members + 1}
                       </span>
-                      <span>{project._count.videos} videos</span>
+                      <span>{project._count.videos} 部影片</span>
                     </div>
                   </CardContent>
                 </Card>
@@ -205,19 +205,19 @@ export default async function WorkspacePage({ params, searchParams }: WorkspaceP
             <div className="mt-8 flex items-center justify-end space-x-2">
               <Button variant="outline" size="sm" disabled={page <= 1} asChild={page > 1}>
                 {page > 1 ? (
-                  <Link href={`/workspaces/${workspaceId}?page=${page - 1}`}>Previous</Link>
+                  <Link href={`/workspaces/${workspaceId}?page=${page - 1}`}>上一頁</Link>
                 ) : (
-                  'Previous'
+                  '上一頁'
                 )}
               </Button>
               <span className="text-sm font-medium">
-                Page {page} of {totalPages}
+                第 {page} 頁，共 {totalPages} 頁
               </span>
               <Button variant="outline" size="sm" disabled={page >= totalPages} asChild={page < totalPages}>
                 {page < totalPages ? (
-                  <Link href={`/workspaces/${workspaceId}?page=${page + 1}`}>Next</Link>
+                  <Link href={`/workspaces/${workspaceId}?page=${page + 1}`}>下一頁</Link>
                 ) : (
-                  'Next'
+                  '下一頁'
                 )}
               </Button>
             </div>
@@ -227,15 +227,15 @@ export default async function WorkspacePage({ params, searchParams }: WorkspaceP
         <Card className="border-dashed">
           <CardContent className="flex flex-col items-center justify-center py-16">
             <FolderOpen className="h-12 w-12 text-muted-foreground mb-4" />
-            <h3 className="text-lg font-medium mb-2">No projects yet</h3>
+            <h3 className="text-lg font-medium mb-2">目前還沒有專案</h3>
             <p className="text-muted-foreground text-center mb-4">
-              Create a project in this workspace to get started
+              在這個工作空間建立專案，就可以開始使用。
             </p>
             {isAdmin && (
               <Button asChild>
                 <Link href={`/workspaces/${workspaceId}/projects/new`}>
                   <Plus className="h-4 w-4 mr-2" />
-                  Create Project
+                  建立專案
                 </Link>
               </Button>
             )}

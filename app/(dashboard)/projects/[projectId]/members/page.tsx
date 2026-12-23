@@ -17,13 +17,13 @@ export default async function ProjectMembersPage({ params }: ProjectMembersPageP
     <MembersManagementPage
       apiBasePath={`/api/projects/${projectId}`}
       backHref={`/projects/${projectId}`}
-      backLabel="Back to Project"
-      title="Project Members"
-      subtitle="Manage who has access to this project. Admins can manage settings and delete content. Commentators can only view and leave comments."
+      backLabel="返回專案"
+      title="專案成員"
+      subtitle="管理可以存取此專案的人員。管理員可以管理設定與刪除內容；留言者只能檢視內容並留下留言。"
       membersDescription={
         <>
-          <strong>Admin</strong> - can manage project settings, members, and delete content.{' '}
-          <strong>Commentator</strong> - can view and comment only.
+          <strong>管理員</strong>：可以管理專案設定、成員及刪除內容。{' '}
+          <strong>留言者</strong>：只能檢視內容和留言。
         </>
       }
     />

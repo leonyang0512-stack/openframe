@@ -60,7 +60,7 @@ export default function NewVideoPageClient({
     description: '',
   });
   const isUploadingFile = isLoading && uploadMode === 'file';
-  const leaveWarningMessage = 'A video upload is in progress. Leaving this page will interrupt it. Do you want to leave?';
+  const leaveWarningMessage = '影片正在上傳，離開此頁面會中斷上傳。確定要離開嗎？';
 
   useEffect(() => {
     pendingBunnyVideoIdRef.current = pendingBunnyVideoId;
@@ -193,7 +193,7 @@ export default function NewVideoPageClient({
     const file = e.target.files?.[0];
     if (file) {
       if (!isVideoFile(file)) {
-        setSubmitError('Please select a valid video file.');
+        setSubmitError('請選擇有效的影片檔案。');
         return;
       }
       setSelectedFile(file);
@@ -208,7 +208,7 @@ export default function NewVideoPageClient({
 
   const setSelectedVideoFile = useCallback((file: File) => {
     if (!isVideoFile(file)) {
-      setSubmitError('Please select a valid video file.');
+      setSubmitError('請選擇有效的影片檔案。');
       return;
     }
 
@@ -262,7 +262,7 @@ export default function NewVideoPageClient({
     file: File
   ): Promise<{ videoId: string; libraryId: string; providerId: string; url: string; uploadToken: string }> => {
     // 1. Initialize Bunny Stream upload (creates video & gets signature)
-    setUploadStatus('Initializing upload...');
+    setUploadStatus('正在準備上傳…');
     const initRes = await fetch(`/api/projects/${projectId}/videos/bunny-init`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -271,7 +271,7 @@ export default function NewVideoPageClient({
 
     if (!initRes.ok) {
       const data = await initRes.json();
-      throw new Error(data.error || 'Failed to initialize upload');
+      throw new Error(data.error || '無法準備上傳');
     }
 
     const { data: { videoId, libraryId, signature, expirationTime, uploadToken } } = await initRes.json();
@@ -282,7 +282,7 @@ export default function NewVideoPageClient({
 
     // 2. Upload via TUS
     return new Promise((resolve, reject) => {
-      setUploadStatus('Uploading video...');
+      setUploadStatus('正在上傳影片…');
       const upload = new tus.Upload(file, {
         endpoint: 'https://video.bunnycdn.com/tusupload',
         retryDelays: [0, 3000, 5000, 10000, 20000],
@@ -298,7 +298,7 @@ export default function NewVideoPageClient({
         },
         onError: (error) => {
           activeTusUploadRef.current = null;
-          reject(new Error('Upload failed: ' + error.message));
+          reject(new Error('上傳失敗：' + error.message));
         },
         onProgress: (bytesUploaded, bytesTotal) => {
           const percentage = ((bytesUploaded / bytesTotal) * 100).toFixed(1);
@@ -307,7 +307,7 @@ export default function NewVideoPageClient({
         },
         onSuccess: () => {
           activeTusUploadRef.current = null;
-          setUploadStatus('Processing video...');
+          setUploadStatus('正在處理影片…');
           resolve({
             videoId,
             libraryId,
@@ -343,11 +343,11 @@ export default function NewVideoPageClient({
 
       if (uploadMode === 'url') {
         if (!videoSource) {
-          setUrlError('Please enter a valid video URL');
+          setUrlError('請輸入有效的影片連結');
           setIsLoading(false);
           return;
         }
-        finalTitle = finalTitle || videoSource.metadata?.title || 'Untitled Video';
+        finalTitle = finalTitle || videoSource.metadata?.title || '未命名影片';
         finalVideoUrl = videoSource.originalUrl;
         finalProviderId = videoSource.providerId;
         finalVideoId = videoSource.videoId;
@@ -355,11 +355,11 @@ export default function NewVideoPageClient({
         finalDuration = videoSource.metadata?.duration || null;
       } else {
         if (!bunnyUploadsEnabled) {
-          throw new Error('Direct uploads are disabled by this host');
+          throw new Error('此網站目前不支援直接上傳');
         }
 
         if (!selectedFile) {
-          setSubmitError('Please select a video file to upload');
+          setSubmitError('請選擇要上傳的影片檔案');
           setIsLoading(false);
           return;
         }
@@ -398,7 +398,7 @@ export default function NewVideoPageClient({
 
       if (!response.ok) {
         const data = await response.json();
-        setSubmitError(data.error || 'Failed to add video');
+        setSubmitError(data.error || '新增影片失敗');
         if (uploadedBunnyVideoId && uploadedBunnyUploadToken) {
           await cleanupPendingBunnyVideo(uploadedBunnyVideoId, uploadedBunnyUploadToken);
         }
@@ -412,7 +412,7 @@ export default function NewVideoPageClient({
       router.push(`/projects/${projectId}`);
     } catch (error: unknown) {
       console.error('Failed to add video:', error);
-      setSubmitError(error instanceof Error ? error.message : 'An unexpected error occurred');
+      setSubmitError(error instanceof Error ? error.message : '發生未預期的錯誤');
       if (pendingBunnyVideoIdRef.current && pendingBunnyUploadTokenRef.current) {
         await cleanupPendingBunnyVideo(pendingBunnyVideoIdRef.current, pendingBunnyUploadTokenRef.current);
       }
@@ -441,25 +441,25 @@ export default function NewVideoPageClient({
           }}
         >
           <ArrowLeft className="h-4 w-4 mr-1" />
-          Back to Project
+          返回專案
         </Link>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Add Video</CardTitle>
+          <CardTitle>新增影片</CardTitle>
           <CardDescription>
             {bunnyUploadsEnabled
-              ? 'Paste a video link or upload a file directly to add it to your project. Currently supports YouTube.'
-              : 'Paste a video link to add it to your project. Direct uploads are disabled on this host.'}
+              ? '貼上影片連結或直接上傳檔案，將影片加入專案。目前支援 YouTube。'
+              : '貼上影片連結，將影片加入專案。此網站目前不支援直接上傳影片。'}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Tabs value={uploadMode} onValueChange={(v) => !isLoading && setUploadMode(v as 'url' | 'file')} className="mb-6">
             <TabsList className={`grid w-full ${bunnyUploadsEnabled ? 'grid-cols-2' : 'grid-cols-1'}`}>
-              <TabsTrigger value="url" disabled={isLoading}>Paste URL</TabsTrigger>
+              <TabsTrigger value="url" disabled={isLoading}>貼上連結</TabsTrigger>
               {bunnyUploadsEnabled ? (
-                <TabsTrigger value="file" disabled={isLoading}>Direct Upload</TabsTrigger>
+                <TabsTrigger value="file" disabled={isLoading}>直接上傳</TabsTrigger>
               ) : null}
             </TabsList>
           </Tabs>
@@ -468,7 +468,7 @@ export default function NewVideoPageClient({
 
             {uploadMode === 'url' ? (
               <div className="space-y-2">
-                <Label htmlFor="url">Video URL</Label>
+                <Label htmlFor="url">影片連結</Label>
                 <div className="relative">
                   <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
@@ -496,13 +496,13 @@ export default function NewVideoPageClient({
                   <p className="text-sm text-green-600 flex items-center gap-1">
                     <CheckCircle2 className="h-4 w-4" />
                     {videoSource.providerId === 'google-drive' ? 'Google Drive' : videoSource.providerId} 影片連結已辨識
-                    {isFetchingMeta && ' — fetching metadata...'}
+                    {isFetchingMeta && '，正在讀取影片資訊…'}
                   </p>
                 )}
               </div>
             ) : (
               <div className="space-y-2">
-                <Label htmlFor="file">Video File</Label>
+                <Label htmlFor="file">影片檔案</Label>
                 <div className="flex items-center justify-center w-full">
                   <label
                     htmlFor="file"
@@ -531,9 +531,9 @@ export default function NewVideoPageClient({
                         <>
                           <UploadCloud className="w-10 h-10 mb-3 text-muted-foreground" />
                           <p className="mb-2 text-sm text-muted-foreground">
-                            <span className="font-semibold">Click to upload</span> or drag and drop
+                            <span className="font-semibold">點擊選擇檔案</span>，或將檔案拖放至此
                           </p>
-                          <p className="text-xs text-muted-foreground">MP4, WebM, or OGG</p>
+                          <p className="text-xs text-muted-foreground">支援 MP4、WebM 或 OGG 格式</p>
                         </>
                       )}
                     </div>
@@ -546,7 +546,7 @@ export default function NewVideoPageClient({
             {/* Video Preview (Only for URL mode) */}
             {uploadMode === 'url' && thumbnailUrl && videoSource && (
               <div className="space-y-2">
-                <Label>Preview</Label>
+                <Label>影片預覽</Label>
                 <div className="relative aspect-video rounded-lg overflow-hidden bg-muted">
                   <Image
                     src={thumbnailUrl}
@@ -561,25 +561,25 @@ export default function NewVideoPageClient({
 
             {/* Title */}
             <div className="space-y-2">
-              <Label htmlFor="title">Title</Label>
+              <Label htmlFor="title">標題</Label>
               <Input
                 id="title"
-                placeholder={isFetchingMeta ? 'Fetching title...' : 'Video title (will auto-fill from video if empty)'}
+                placeholder={isFetchingMeta ? '正在讀取影片標題…' : '影片標題（留空時會自動帶入原始標題）'}
                 value={formData.title}
                 onChange={(e) => setFormData((prev) => ({ ...prev, title: e.target.value }))}
                 disabled={isLoading}
               />
               <p className="text-xs text-muted-foreground">
-                Leave empty to use the original video title
+                留空即可使用原始影片標題。
               </p>
             </div>
 
             {/* Description */}
             <div className="space-y-2">
-              <Label htmlFor="description">Description (optional)</Label>
+              <Label htmlFor="description">說明（選填）</Label>
               <Textarea
                 id="description"
-                placeholder="Add context about this video..."
+                placeholder="補充這支影片的相關說明…"
                 value={formData.description}
                 onChange={(e) => setFormData((prev) => ({ ...prev, description: e.target.value }))}
                 rows={3}
@@ -604,7 +604,7 @@ export default function NewVideoPageClient({
                 )}
                 {isUploadingFile && (
                   <p className="text-xs text-amber-500">
-                    Do not close, refresh, or navigate away while the upload is in progress.
+                    上傳期間請勿關閉、重新整理或離開此頁面。
                   </p>
                 )}
               </div>
@@ -613,10 +613,10 @@ export default function NewVideoPageClient({
             <div className="flex flex-wrap gap-3">
               <Button type="submit" disabled={isLoading || (uploadMode === 'url' && !videoSource) || (uploadMode === 'file' && !selectedFile)}>
                 {isLoading && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
-                Add Video
+                新增影片
               </Button>
               <Button type="button" variant="outline" onClick={() => router.back()} disabled={isLoading}>
-                Cancel
+                取消
               </Button>
             </div>
           </form>

@@ -27,20 +27,20 @@ interface Workspace {
 const visibilityOptions: { value: Visibility; label: string; description: string; icon: React.ReactNode }[] = [
   {
     value: 'PRIVATE',
-    label: 'Private',
-    description: 'Only workspace members and project members can access',
+    label: '私人',
+    description: '只有工作空間成員與專案成員可以存取',
     icon: <Lock className="h-5 w-5" />,
   },
   {
     value: 'INVITE',
-    label: 'Invite Only',
-    description: 'Share with specific people via email',
+    label: '僅限受邀者',
+    description: '透過電子郵件與指定成員分享',
     icon: <UserPlus className="h-5 w-5" />,
   },
   {
     value: 'PUBLIC',
-    label: 'Public',
-    description: 'Anyone with the link can view',
+    label: '公開',
+    description: '任何取得連結的人都可以檢視',
     icon: <Globe className="h-5 w-5" />,
   },
 ];
@@ -86,7 +86,7 @@ export default function NewProjectPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.workspaceId) {
-      setError('Please select a workspace');
+      setError('請選擇工作空間');
       return;
     }
     setIsLoading(true);
@@ -102,13 +102,13 @@ export default function NewProjectPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.error || 'Failed to create project');
+        setError(data.error || '建立專案失敗');
         return;
       }
 
       router.push(`/projects/${data.data.id}`);
     } catch {
-      setError('Something went wrong. Please try again.');
+      setError('發生錯誤，請稍後再試。');
     } finally {
       setIsLoading(false);
     }
@@ -123,7 +123,7 @@ export default function NewProjectPage() {
             className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft className="h-4 w-4 mr-1" />
-            Back to Projects
+            返回專案列表
           </Link>
         </div>
 
@@ -132,29 +132,29 @@ export default function NewProjectPage() {
             <div className="mx-auto w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-4">
               <FolderPlus className="h-7 w-7 text-primary" />
             </div>
-            <CardTitle className="text-2xl">Create New Project</CardTitle>
+            <CardTitle className="text-2xl">建立新專案</CardTitle>
             <CardDescription className="text-base">
-              Set up a new project to organize your videos and collect feedback
+              建立專案來整理影片並收集團隊回饋
             </CardDescription>
           </CardHeader>
           <CardContent className="pt-6">
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Workspace selector */}
               <div className="space-y-2">
-                <Label className="text-sm font-medium">Workspace</Label>
+                <Label className="text-sm font-medium">工作空間</Label>
                 {isLoadingWorkspaces ? (
                   <div className="flex items-center gap-2 text-sm text-muted-foreground py-2">
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    Loading workspaces...
+                    正在載入工作空間…
                   </div>
                 ) : workspaces.length === 0 ? (
                   <div className="rounded-lg border border-dashed p-4 text-center">
                     <Building2 className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
                     <p className="text-sm text-muted-foreground mb-2">
-                      You need a workspace first. Every project belongs to a workspace.
+                      請先建立工作空間。每個專案都需要隸屬於一個工作空間。
                     </p>
                     <Button asChild size="sm" variant="outline">
-                      <Link href="/workspaces/new">Create Workspace</Link>
+                      <Link href="/workspaces/new">建立工作空間</Link>
                     </Button>
                   </div>
                 ) : (
@@ -163,7 +163,7 @@ export default function NewProjectPage() {
                     onValueChange={(v) => setFormData(prev => ({ ...prev, workspaceId: v }))}
                   >
                     <SelectTrigger className="h-11">
-                      <SelectValue placeholder="Select a workspace" />
+                      <SelectValue placeholder="選擇工作空間" />
                     </SelectTrigger>
                     <SelectContent>
                       {workspaces.map((ws) => (
@@ -185,7 +185,7 @@ export default function NewProjectPage() {
                 </Label>
                 <Input
                   id="name"
-                  placeholder="e.g. Product Demo Q1"
+                  placeholder="例如：第一季產品介紹"
                   value={formData.name}
                   onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
                   required
@@ -197,11 +197,11 @@ export default function NewProjectPage() {
               <div className="space-y-2">
                 <Label htmlFor="description" className="text-sm font-medium">
                   Description
-                  <span className="text-muted-foreground font-normal ml-1">(optional)</span>
+                  <span className="text-muted-foreground font-normal ml-1">（選填）</span>
                 </Label>
                 <Textarea
                   id="description"
-                  placeholder="Brief description of what this project is about..."
+                  placeholder="簡單說明這個專案的內容…"
                   value={formData.description}
                   onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
                   rows={3}
@@ -211,7 +211,7 @@ export default function NewProjectPage() {
               </div>
 
               <div className="space-y-3">
-                <Label className="text-sm font-medium">Who can access?</Label>
+                <Label className="text-sm font-medium">誰可以存取？</Label>
                 <div className="grid gap-3">
                   {visibilityOptions.map((option) => (
                     <button

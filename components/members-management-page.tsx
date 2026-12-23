@@ -112,7 +112,7 @@ export function MembersManagementPage({
       setOwner(data.data.owner);
       setPendingInvitations(data.data.pendingInvitations || []);
     } catch {
-      setError('Failed to load members');
+      setError('無法載入成員資料');
     } finally {
       setIsLoading(false);
     }
@@ -146,19 +146,19 @@ export function MembersManagementPage({
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.error || 'Failed to invite member');
+        setError(data.error || '邀請成員失敗');
         return;
       }
 
       if (data.user) {
-        setSuccess(`Invited ${data.user.name || data.user.email || inviteEmail} as ${inviteRole.toLowerCase()}`);
+        setSuccess(`已邀請 ${data.user.name || data.user.email || inviteEmail}，身分：${inviteRole === 'ADMIN' ? '管理員' : '留言者'}`);
       } else {
-        setSuccess(data.message || `Invitation sent to ${inviteEmail}`);
+        setSuccess(data.message || `已將邀請寄送至 ${inviteEmail}`);
       }
       setInviteEmail('');
       fetchMembers();
     } catch {
-      setError('Something went wrong');
+      setError('發生錯誤，請稍後再試');
     } finally {
       setIsInviting(false);
     }
@@ -174,18 +174,18 @@ export function MembersManagementPage({
 
       if (!res.ok) {
         const data = await res.json();
-        setError(data.error || 'Failed to update role');
+        setError(data.error || '更新成員身分失敗');
         return;
       }
 
       fetchMembers();
     } catch {
-      setError('Failed to update role');
+      setError('更新成員身分失敗');
     }
   };
 
   const handleRemove = async (memberId: string) => {
-    if (!confirm('Are you sure you want to remove this member?')) return;
+    if (!confirm('確定要移除此成員嗎？')) return;
 
     try {
       const res = await fetch(`${apiBasePath}/members/${memberId}`, {
@@ -194,13 +194,13 @@ export function MembersManagementPage({
 
       if (!res.ok) {
         const data = await res.json();
-        setError(data.error || 'Failed to remove member');
+        setError(data.error || '移除成員失敗');
         return;
       }
 
       fetchMembers();
     } catch {
-      setError('Failed to remove member');
+      setError('移除成員失敗');
     }
   };
 
@@ -216,14 +216,14 @@ export function MembersManagementPage({
 
       if (!res.ok) {
         const data = await res.json();
-        setError(data.error || 'Failed to cancel invitation');
+        setError(data.error || '取消邀請失敗');
         return;
       }
 
-      setSuccess('Invitation canceled');
+      setSuccess('已取消邀請');
       fetchMembers();
     } catch {
-      setError('Failed to cancel invitation');
+      setError('取消邀請失敗');
     } finally {
       setCancelingInvitationId(null);
     }
@@ -258,16 +258,16 @@ export function MembersManagementPage({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <UserPlus className="h-5 w-5" />
-            Invite Member
+            邀請成員
           </CardTitle>
           <CardDescription>
-            Invite someone by email. They must have an account to be added.
+            輸入電子郵件邀請成員。對方需要先註冊帳號才能加入。
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleInvite} className="flex flex-col sm:flex-row gap-3 sm:items-end">
             <div className="w-full sm:flex-1">
-              <Label htmlFor="email" className="mb-2 block">Email Address</Label>
+              <Label htmlFor="email" className="mb-2 block">電子郵件</Label>
               <Input
                 id="email"
                 type="email"
@@ -279,14 +279,14 @@ export function MembersManagementPage({
               />
             </div>
             <div className="w-full sm:w-40">
-              <Label className="mb-2 block">Role</Label>
+              <Label className="mb-2 block">成員身分</Label>
               <Select value={inviteRole} onValueChange={(v) => setInviteRole(v as 'ADMIN' | 'COMMENTATOR')}>
                 <SelectTrigger className="w-full">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="ADMIN">Admin</SelectItem>
-                  <SelectItem value="COMMENTATOR">Commentator</SelectItem>
+                  <SelectItem value="ADMIN">管理員</SelectItem>
+                  <SelectItem value="COMMENTATOR">留言者</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -296,7 +296,7 @@ export function MembersManagementPage({
               ) : (
                 <>
                   <Plus className="h-4 w-4 mr-1" />
-                  Invite
+                  邀請
                 </>
               )}
             </Button>
@@ -317,7 +317,7 @@ export function MembersManagementPage({
 
       <Card>
         <CardHeader>
-          <CardTitle>Current Members</CardTitle>
+          <CardTitle>目前成員</CardTitle>
           <CardDescription>{membersDescription}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -329,13 +329,13 @@ export function MembersManagementPage({
                   <AvatarFallback>{owner.name?.charAt(0).toUpperCase() ?? 'U'}</AvatarFallback>
                 </Avatar>
                 <div>
-                  <p className="text-sm font-medium">{owner.name || 'Unnamed'}</p>
+                  <p className="text-sm font-medium">{owner.name || '未命名'}</p>
                   <p className="text-xs text-muted-foreground">{owner.email}</p>
                 </div>
               </div>
               <Badge variant="default" className="flex items-center gap-1">
                 <Crown className="h-3 w-3" />
-                Owner
+                擁有者
               </Badge>
             </div>
           )}
@@ -348,7 +348,7 @@ export function MembersManagementPage({
                   <AvatarFallback>{member.user.name?.charAt(0).toUpperCase() ?? 'U'}</AvatarFallback>
                 </Avatar>
                 <div>
-                  <p className="text-sm font-medium">{member.user.name || 'Unnamed'}</p>
+                  <p className="text-sm font-medium">{member.user.name || '未命名'}</p>
                   <p className="text-xs text-muted-foreground">{member.user.email}</p>
                 </div>
               </div>
@@ -364,13 +364,13 @@ export function MembersManagementPage({
                     <SelectItem value="ADMIN">
                       <span className="flex items-center gap-1.5">
                         <Shield className="h-3.5 w-3.5" />
-                        Admin
+                        管理員
                       </span>
                     </SelectItem>
                     <SelectItem value="COMMENTATOR">
                       <span className="flex items-center gap-1.5">
                         <MessageSquare className="h-3.5 w-3.5" />
-                        Commentator
+                        留言者
                       </span>
                     </SelectItem>
                   </SelectContent>
@@ -389,7 +389,7 @@ export function MembersManagementPage({
 
           {members.length === 0 && (
             <p className="text-sm text-muted-foreground text-center py-4">
-              No members yet. Invite someone above.
+              目前還沒有其他成員，請在上方邀請。
             </p>
           )}
         </CardContent>
@@ -399,10 +399,10 @@ export function MembersManagementPage({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Clock3 className="h-5 w-5" />
-            Pending Invitations
+            尚未接受的邀請
           </CardTitle>
           <CardDescription>
-            Invitations that were sent but not accepted yet.
+            已寄出但尚未接受的邀請會顯示在這裡。
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -411,10 +411,10 @@ export function MembersManagementPage({
               <div>
                 <p className="text-sm font-medium">{invitation.email}</p>
                 <p className="text-xs text-muted-foreground">
-                  {invitation.role === 'ADMIN' ? 'Admin' : 'Commentator'} · Sent by {invitation.invitedBy.name || invitation.invitedBy.email || 'Unknown'}
+                  {invitation.role === 'ADMIN' ? '管理員' : '留言者'} · 邀請人：{invitation.invitedBy.name || invitation.invitedBy.email || '未知'}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  Expires {new Date(invitation.expiresAt).toLocaleString()}
+                  到期時間：{new Date(invitation.expiresAt).toLocaleString('zh-TW')}
                 </p>
               </div>
               <Button
@@ -428,7 +428,7 @@ export function MembersManagementPage({
                 ) : (
                   <>
                     <MailX className="h-4 w-4 mr-2" />
-                    Cancel
+                    取消邀請
                   </>
                 )}
               </Button>
@@ -437,7 +437,7 @@ export function MembersManagementPage({
 
           {pendingInvitations.length === 0 && (
             <p className="text-sm text-muted-foreground text-center py-4">
-              No pending invitations.
+              目前沒有待接受的邀請。
             </p>
           )}
         </CardContent>
