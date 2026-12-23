@@ -177,7 +177,7 @@ export default async function WorkspacePage({ params, searchParams }: WorkspaceP
                       </CardTitle>
                       <Badge variant="outline" className="flex items-center gap-1">
                         <VisibilityIcon visibility={project.visibility} />
-                      {project.visibility === 'PRIVATE' ? '私人' : project.visibility === 'INVITE_ONLY' ? '僅限受邀者' : '公開'}
+                      {project.visibility === 'PRIVATE' ? '私人' : project.visibility === 'INVITE' ? '僅限受邀者' : '公開'}
                       </Badge>
                     </div>
                     <CardDescription className="line-clamp-2">
