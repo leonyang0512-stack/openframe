@@ -3,7 +3,7 @@ import { db } from '@/lib/db';
 import { auth, checkProjectAccess } from '@/lib/auth';
 import { InvitationRole, ProjectMemberRole } from '@prisma/client';
 import { rateLimit } from '@/lib/rate-limit';
-import { buildInvitationUrl, createOrRefreshInvitation, sendInvitationEmail } from '@/lib/invitations';
+import { buildInvitationUrl, createOrRefreshInvitation } from '@/lib/invitations';
 import { apiErrors, successResponse, withCacheControl } from '@/lib/api-response';
 import { logError } from '@/lib/logger';
 
@@ -65,6 +65,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
                         id: true,
                         email: true,
                         role: true,
+                        token: true,
                         createdAt: true,
                         expiresAt: true,
                         invitedBy: {
@@ -76,7 +77,14 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
                 : Promise.resolve([]),
         ]);
 
-        const response = successResponse({ members, owner, pendingInvitations });
+        const response = successResponse({
+            members,
+            owner,
+            pendingInvitations: pendingInvitations.map((invitation) => ({
+                ...invitation,
+                invitationUrl: buildInvitationUrl(invitation.token),
+            })),
+        });
         return withCacheControl(response, 'private, no-store');
     } catch (error) {
         logError('Error fetching project members:', error);
@@ -161,16 +169,10 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
         });
 
         const invitationUrl = buildInvitationUrl(invitation.token);
-        void sendInvitationEmail({
-            to: normalizedEmail,
-            inviterName: session.user.name || 'A team member',
-            role: invitation.role,
-            scope: invitation.scope,
-            targetName: project.name,
+        const response = successResponse({
+            message: 'Invitation link created.',
             invitationUrl,
         });
-
-        const response = successResponse({ message: 'Invitation email sent.' });
         return withCacheControl(response, 'private, no-store');
     } catch (error) {
         logError('Error inviting project member:', error);
