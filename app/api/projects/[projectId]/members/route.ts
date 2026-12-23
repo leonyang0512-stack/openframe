@@ -82,7 +82,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
             owner,
             pendingInvitations: pendingInvitations.map((invitation) => ({
                 ...invitation,
-                invitationUrl: buildInvitationUrl(invitation.token),
+                invitationUrl: buildInvitationUrl(invitation.token, request.nextUrl.origin),
             })),
         });
         return withCacheControl(response, 'private, no-store');
@@ -168,7 +168,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
             projectId,
         });
 
-        const invitationUrl = buildInvitationUrl(invitation.token);
+        const invitationUrl = buildInvitationUrl(invitation.token, request.nextUrl.origin);
         const response = successResponse({
             message: 'Invitation link created.',
             invitationUrl,
