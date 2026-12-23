@@ -3,7 +3,7 @@ import { db } from '@/lib/db';
 import { auth, checkWorkspaceAccess } from '@/lib/auth';
 import { InvitationRole, WorkspaceMemberRole } from '@prisma/client';
 import { rateLimit } from '@/lib/rate-limit';
-import { buildInvitationUrl, createOrRefreshInvitation, sendInvitationEmail } from '@/lib/invitations';
+import { buildInvitationUrl, createOrRefreshInvitation } from '@/lib/invitations';
 import { apiErrors, successResponse, withCacheControl } from '@/lib/api-response';
 import { logError } from '@/lib/logger';
 
@@ -93,6 +93,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
                         id: true,
                         email: true,
                         role: true,
+                        token: true,
                         createdAt: true,
                         expiresAt: true,
                         invitedBy: {
@@ -111,7 +112,14 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
         });
 
         const response = successResponse(
-            { members, owner, pendingInvitations },
+            {
+                members,
+                owner,
+                pendingInvitations: pendingInvitations.map((invitation) => ({
+                    ...invitation,
+                    invitationUrl: buildInvitationUrl(invitation.token),
+                })),
+            },
             200,
             {
                 page,
@@ -207,16 +215,10 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
         });
 
         const invitationUrl = buildInvitationUrl(invitation.token);
-        void sendInvitationEmail({
-            to: normalizedEmail,
-            inviterName: session.user.name || 'A team member',
-            role: invitation.role,
-            scope: invitation.scope,
-            targetName: workspace.name,
+        const response = successResponse({
+            message: 'Invitation link created.',
             invitationUrl,
         });
-
-        const response = successResponse({ message: 'Invitation email sent.' });
         return withCacheControl(response, 'private, no-store');
     } catch (error) {
         logError('Error inviting workspace member:', error);
