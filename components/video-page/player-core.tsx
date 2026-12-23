@@ -297,43 +297,6 @@ export const PlayerCore = memo(function PlayerCore({
             </div>
           )}
 
-          {isAnnotating && (
-            <AnnotationCanvas
-              ref={annotationCanvasRef}
-              mode="draw"
-              onConfirm={(strokes) => {
-                setAnnotationStrokes(strokes);
-                setIsAnnotating(false);
-              }}
-              onCancel={() => {
-                setIsAnnotating(false);
-                setAnnotationStrokes(null);
-              }}
-            />
-          )}
-
-          {viewingAnnotation && !isAnnotating && !isEditingAnnotation && (
-            <AnnotationCanvas
-              mode="view"
-              strokes={viewingAnnotation}
-              onDismiss={() => setViewingAnnotation(null)}
-            />
-          )}
-
-          {isEditingAnnotation && (
-            <AnnotationCanvas
-              ref={editAnnotationCanvasRef}
-              mode="draw"
-              strokes={editAnnotationInitialStrokes}
-              onConfirm={(strokes) => {
-                setEditAnnotationData(JSON.stringify(strokes));
-                setIsEditingAnnotation(false);
-              }}
-              onCancel={() => {
-                setIsEditingAnnotation(false);
-              }}
-            />
-          )}
         </div>
       </div>
 

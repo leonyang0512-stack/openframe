@@ -11,15 +11,18 @@ interface UseCommentExportParams {
 export function useCommentExport({ activeVersionId, showResolved }: UseCommentExportParams) {
   const [isExportingCsv, setIsExportingCsv] = useState(false);
   const [isExportingPdf, setIsExportingPdf] = useState(false);
+  const [isExportingDocx, setIsExportingDocx] = useState(false);
 
   const exportComments = useCallback(
-    async (format: 'csv' | 'pdf') => {
+    async (format: 'csv' | 'pdf' | 'docx') => {
       if (!activeVersionId) return;
 
       if (format === 'csv') {
         setIsExportingCsv(true);
-      } else {
+      } else if (format === 'pdf') {
         setIsExportingPdf(true);
+      } else {
+        setIsExportingDocx(true);
       }
 
       try {
@@ -55,15 +58,17 @@ export function useCommentExport({ activeVersionId, showResolved }: UseCommentEx
         a.remove();
         URL.revokeObjectURL(downloadUrl);
 
-        toast.success(`Comments exported as ${format.toUpperCase()}`);
+        toast.success(format === 'docx' ? '已下載 Word 修改建議' : `留言已匯出為 ${format.toUpperCase()}`);
       } catch (error) {
         console.error('Failed to export comments:', error);
         toast.error(error instanceof Error ? error.message : 'Failed to export comments');
       } finally {
         if (format === 'csv') {
           setIsExportingCsv(false);
-        } else {
+        } else if (format === 'pdf') {
           setIsExportingPdf(false);
+        } else {
+          setIsExportingDocx(false);
         }
       }
     },
@@ -73,6 +78,7 @@ export function useCommentExport({ activeVersionId, showResolved }: UseCommentEx
   return {
     isExportingCsv,
     isExportingPdf,
+    isExportingDocx,
     exportComments,
   };
 }

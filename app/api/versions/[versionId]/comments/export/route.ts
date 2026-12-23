@@ -3,6 +3,7 @@ import { auth, checkProjectAccess } from '@/lib/auth';
 import { db } from '@/lib/db';
 import {
   buildCommentsCsv,
+  buildCommentsDocx,
   buildCommentsPdf,
   buildExportFileBaseName,
   flattenCommentsForExport,
@@ -14,7 +15,7 @@ import { logError } from '@/lib/logger';
 type RouteParams = { params: Promise<{ versionId: string }> };
 const MAX_EXPORT_COMMENTS = 5000;
 
-// GET /api/versions/[versionId]/comments/export?format=csv|pdf&includeResolved=true|false
+// GET /api/versions/[versionId]/comments/export?format=csv|pdf|docx&includeResolved=true|false
 export async function GET(request: NextRequest, { params }: RouteParams) {
   try {
     const limited = await rateLimit(request, 'comment-export');
@@ -29,8 +30,8 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     const { searchParams } = new URL(request.url);
 
     const format = (searchParams.get('format') || 'csv').toLowerCase();
-    if (format !== 'csv' && format !== 'pdf') {
-      return apiErrors.badRequest('Invalid format. Use "csv" or "pdf"');
+    if (format !== 'csv' && format !== 'pdf' && format !== 'docx') {
+      return apiErrors.badRequest('Invalid format. Use "csv", "pdf", or "docx"');
     }
 
     const includeResolved = searchParams.get('includeResolved') !== 'false';
@@ -142,6 +143,18 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
         },
       });
 
+      return withCacheControl(response, 'private, no-store');
+    }
+
+    if (format === 'docx') {
+      const docx = buildCommentsDocx(rows, versionMeta);
+      const response = new Response(Uint8Array.from(docx), {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+          'Content-Disposition': `attachment; filename="${fileBaseName}.docx"`,
+        },
+      });
       return withCacheControl(response, 'private, no-store');
     }
 

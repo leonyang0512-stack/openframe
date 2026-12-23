@@ -223,7 +223,7 @@ export function VideoPageContent({
     setHighlightedAssetId(assetId);
   }, []);
 
-  const { isExportingCsv, isExportingPdf, exportComments } = useCommentExport({
+  const { isExportingCsv, isExportingPdf, isExportingDocx, exportComments } = useCommentExport({
     activeVersionId,
     showResolved,
   });
@@ -844,6 +844,7 @@ export function VideoPageContent({
           isGuest={isGuest}
           isExportingCsv={isExportingCsv}
           isExportingPdf={isExportingPdf}
+          isExportingDocx={isExportingDocx}
           handleExportComments={commentsActions.onExportComments}
           canResolveComments={canResolveComments}
           handleResolveComment={commentsActions.onResolveComment}
@@ -919,41 +920,10 @@ export function VideoPageContent({
           )}
           composer={(
             <CommentComposer
-              isRecording={isRecording}
-              recordingTime={recordingTime}
-              stopRecording={stopRecording}
-              cancelRecording={cancelRecording}
-              audioBlob={audioBlob}
-              imageBlob={imageBlob}
-              imageInputRef={imageInputRef}
-              setImageBlob={setImageBlob}
               commentText={commentText}
               setCommentText={setCommentText}
-              playVoice={playVoice}
-              playingVoiceId={playingVoiceId}
-              voiceProgress={voiceProgress}
-              voiceCurrentTime={voiceCurrentTime}
-              formatTime={formatTime}
-              toggleVoiceSpeed={toggleVoiceSpeed}
-              voicePlaybackRate={voicePlaybackRate}
-              submitCommentWithMedia={composerActions.onSubmitCommentWithMedia}
-              isUploadingAudio={isUploadingAudio}
-              isUploadingImage={isUploadingImage}
-              annotationStrokes={annotationStrokes}
-              isAnnotating={isAnnotating}
-              setAnnotationStrokes={setAnnotationStrokes}
-              setIsAnnotating={setIsAnnotating}
               handleAddComment={composerActions.onAddComment}
               isSubmittingComment={isSubmittingComment}
-              startRecording={startRecording}
-              handlePaste={handlePaste}
-              handleImageSelect={handleImageSelect}
-              availableTags={availableTags}
-              selectedTagId={selectedTagId}
-              setSelectedTagId={setSelectedTagId}
-              canManageTags={!!video.canManageTags}
-              projectId={projectId}
-              pauseVideoForAnnotation={composerActions.onPauseVideoForAnnotation}
               assets={assets}
             />
           )}

@@ -217,6 +217,88 @@ export function buildCommentsCsv(
   return lines.join('\n');
 }
 
+function xmlEscape(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+}
+
+function docxParagraph(text: string, style?: string): string {
+  const pStyle = style ? `<w:pPr><w:pStyle w:val="${style}"/></w:pPr>` : '';
+  const lines = text.split(/\r?\n/);
+  const runs = lines.map((line, index) => `${index ? '<w:br/>' : ''}<w:r><w:t xml:space="preserve">${xmlEscape(line)}</w:t></w:r>`).join('');
+  return `<w:p>${pStyle}${runs}</w:p>`;
+}
+
+function crc32(bytes: Uint8Array): number {
+  let crc = 0xffffffff;
+  for (const byte of bytes) {
+    crc ^= byte;
+    for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function createZip(files: Array<{ name: string; content: string }>): Buffer {
+  const encoder = new TextEncoder();
+  const localParts: Buffer[] = [];
+  const centralParts: Buffer[] = [];
+  let offset = 0;
+  for (const file of files) {
+    const name = encoder.encode(file.name);
+    const data = encoder.encode(file.content);
+    const crc = crc32(data);
+    const local = Buffer.alloc(30 + name.length + data.length);
+    local.writeUInt32LE(0x04034b50, 0); local.writeUInt16LE(20, 4); local.writeUInt16LE(0x800, 6);
+    local.writeUInt16LE(0, 8); local.writeUInt32LE(crc, 14); local.writeUInt32LE(data.length, 18); local.writeUInt32LE(data.length, 22);
+    local.writeUInt16LE(name.length, 26); local.writeUInt16LE(0, 28); Buffer.from(name).copy(local, 30); Buffer.from(data).copy(local, 30 + name.length);
+    localParts.push(local);
+    const central = Buffer.alloc(46 + name.length);
+    central.writeUInt32LE(0x02014b50, 0); central.writeUInt16LE(20, 4); central.writeUInt16LE(20, 6); central.writeUInt16LE(0x800, 8);
+    central.writeUInt16LE(0, 10); central.writeUInt32LE(crc, 16); central.writeUInt32LE(data.length, 20); central.writeUInt32LE(data.length, 24);
+    central.writeUInt16LE(name.length, 28); central.writeUInt16LE(0, 30); central.writeUInt16LE(0, 32); central.writeUInt16LE(0, 34); central.writeUInt16LE(0, 36);
+    central.writeUInt32LE(0, 38); central.writeUInt32LE(offset, 42); Buffer.from(name).copy(central, 46);
+    centralParts.push(central); offset += local.length;
+  }
+  const centralSize = centralParts.reduce((sum, part) => sum + part.length, 0);
+  const end = Buffer.alloc(22); end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(files.length, 8); end.writeUInt16LE(files.length, 10);
+  end.writeUInt32LE(centralSize, 12); end.writeUInt32LE(offset, 16);
+  return Buffer.concat([...localParts, ...centralParts, end]);
+}
+
+export function buildCommentsDocx(
+  rows: ExportCommentRow[],
+  meta: { videoTitle: string; versionNumber: number; versionLabel: string | null }
+): Buffer {
+  const versionTitle = meta.versionLabel ? `第 ${meta.versionNumber} 版（${meta.versionLabel}）` : `第 ${meta.versionNumber} 版`;
+  const body = [
+    docxParagraph('影片修改建議', 'Title'),
+    docxParagraph(`影片：${meta.videoTitle}`),
+    docxParagraph(`版本：${versionTitle}`),
+    docxParagraph(`留言數：${rows.length}`),
+    docxParagraph('使用方式：依照下方秒數與留言逐項修改影片；可將本文件內容交給 AI，請它整理成剪輯待辦清單。'),
+    docxParagraph('修改建議', 'Heading1'),
+    ...rows.map((row, index) => {
+      const who = row.level ? `回覆者：${row.authorName}` : `留言者：${row.authorName}`;
+      const timestamp = `${Math.floor(row.timestamp / 60)}:${Math.floor(row.timestamp % 60).toString().padStart(2, '0')}`;
+      const details = [docxParagraph(`${index + 1}. ${timestamp}｜${who}`, 'Heading2')];
+      if (row.tag) details.push(docxParagraph(`分類：${row.tag}`));
+      details.push(docxParagraph(`建議：${row.content || '（未附文字）'}`));
+      if (row.isResolved) details.push(docxParagraph('狀態：已處理'));
+      return details.join('');
+    }),
+    docxParagraph('給 AI 的整理指令', 'Heading1'),
+    docxParagraph('請根據本文件的影片留言，整理一份清楚、可執行的剪輯修改清單。依影片時間排序，保留每則建議的原意，指出需要修改的秒數與具體動作；若建議互相衝突，請列出並提醒我確認。不要自行新增影片中不存在的內容。'),
+  ].join('');
+  const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:rPr><w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Microsoft JhengHei"/><w:sz w:val="22"/></w:rPr><w:pPr><w:spacing w:after="160" w:line="300" w:lineRule="auto"/></w:pPr></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:rPr><w:b/><w:sz w:val="36"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:rPr><w:b/><w:sz w:val="28"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:rPr><w:b/><w:sz w:val="24"/></w:rPr></w:style></w:styles>`;
+  return createZip([
+    { name: '[Content_Types].xml', content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>' },
+    { name: '_rels/.rels', content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>' },
+    { name: 'word/document.xml', content: documentXml },
+    { name: 'word/styles.xml', content: stylesXml },
+    { name: 'word/_rels/document.xml.rels', content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>' },
+  ]);
+}
+
 export function buildCommentsPdf(
   rows: ExportCommentRow[],
   meta: { videoTitle: string; versionNumber: number; versionLabel: string | null }

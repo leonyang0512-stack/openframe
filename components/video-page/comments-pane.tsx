@@ -31,7 +31,8 @@ interface CommentsPaneProps {
   isGuest: boolean;
   isExportingCsv: boolean;
   isExportingPdf: boolean;
-  handleExportComments: (format: 'csv' | 'pdf') => void;
+  isExportingDocx: boolean;
+  handleExportComments: (format: 'csv' | 'pdf' | 'docx') => void;
   canResolveComments: boolean;
   handleResolveComment: (commentId: string, currentlyResolved: boolean) => void;
   handleSeekToTimestamp: (
@@ -105,6 +106,7 @@ export const CommentsPane = memo(function CommentsPane({
   isGuest,
   isExportingCsv,
   isExportingPdf,
+  isExportingDocx,
   handleExportComments,
   canResolveComments,
   handleResolveComment,
@@ -235,11 +237,11 @@ export const CommentsPane = memo(function CommentsPane({
                     variant="outline"
                     size="sm"
                     className="h-8 px-2"
-                    disabled={!activeVersion || isExportingCsv || isExportingPdf}
+                    disabled={!activeVersion || isExportingCsv || isExportingPdf || isExportingDocx}
                     aria-label="下載留言"
                     title="下載留言"
                   >
-                    {isExportingCsv || isExportingPdf ? (
+                    {isExportingCsv || isExportingPdf || isExportingDocx ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
                       <Download className="h-4 w-4" />
@@ -249,7 +251,7 @@ export const CommentsPane = memo(function CommentsPane({
                 </DropdownMenuTrigger>
                   <DropdownMenuContent align="start">
                     <DropdownMenuItem
-                      disabled={!activeVersion || isGuest || isExportingCsv || isExportingPdf}
+                      disabled={!activeVersion || isGuest || isExportingCsv || isExportingPdf || isExportingDocx}
                       onClick={(e) => {
                         e.stopPropagation();
                         handleExportComments('csv');
@@ -260,7 +262,7 @@ export const CommentsPane = memo(function CommentsPane({
                       下載 CSV
                     </DropdownMenuItem>
                     <DropdownMenuItem
-                      disabled={!activeVersion || isExportingCsv || isExportingPdf}
+                      disabled={!activeVersion || isExportingCsv || isExportingPdf || isExportingDocx}
                       onClick={(e) => {
                         e.stopPropagation();
                       handleExportComments('pdf');
@@ -269,6 +271,18 @@ export const CommentsPane = memo(function CommentsPane({
                     >
                       <FileText className="h-4 w-4 mr-2" />
                       下載 PDF
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem
+                      disabled={!activeVersion || isExportingCsv || isExportingPdf || isExportingDocx}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleExportComments('docx');
+                      }}
+                      title="下載 Word 修改建議"
+                    >
+                      <FileText className="h-4 w-4 mr-2" />
+                      下載 Word 修改建議
                     </DropdownMenuItem>
                   </DropdownMenuContent>
               </DropdownMenu>
@@ -318,7 +332,7 @@ export const CommentsPane = memo(function CommentsPane({
 
                     <div className="flex items-center gap-1 shrink-0">
                       <button
-                        onClick={() => handleSeekToTimestamp(comment.timestamp, comment.annotationData, { pauseAfterSeek: true })}
+                        onClick={() => handleSeekToTimestamp(comment.timestamp, undefined, { pauseAfterSeek: true })}
                         className="flex items-center gap-1 text-xs text-primary hover:underline px-1.5 py-0.5 rounded bg-primary/10 hover:bg-primary/20 transition-colors"
                         title="跳至這個時間點"
                       >
@@ -425,17 +439,6 @@ export const CommentsPane = memo(function CommentsPane({
                         >
                           取消
                         </Button>
-                        <Button
-                          size="icon"
-                          variant={comment.annotationData ? 'default' : 'outline'}
-                          className={`h-7 w-7 ${comment.annotationData ? 'bg-violet-500 hover:bg-violet-600' : ''}`}
-                          onClick={() => {
-                            onStartEditAnnotation();
-                          }}
-                          title={comment.annotationData ? 'Redraw annotation' : 'Add annotation'}
-                        >
-                          <Pencil className="h-3.5 w-3.5" />
-                        </Button>
                         {availableTags.length > 0 && (
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
@@ -484,15 +487,6 @@ export const CommentsPane = memo(function CommentsPane({
                           <CommentRichText text={comment.content} onAssetMentionClick={onAssetMentionClick} assets={assets} />
                         </p>
                       )}
-                      {comment.imageUrl && (
-                        <div
-                          className="rounded-md overflow-hidden bg-muted mb-2 max-h-60 flex items-center justify-center cursor-pointer hover:opacity-90 transition-opacity"
-                          onClick={() => setPreviewImage(comment.imageUrl)}
-                        >
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={comment.imageUrl} alt="Attachment" className="max-h-60 w-auto object-contain" />
-                        </div>
-                      )}
                     </div>
                   )}
 
@@ -536,12 +530,6 @@ export const CommentsPane = memo(function CommentsPane({
                     <p className="text-xs text-muted-foreground">
                       {new Date(comment.createdAt).toLocaleDateString()}
                     </p>
-                    {comment.annotationData && (
-                      <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-violet-500 text-white shrink-0 flex items-center gap-1">
-                        <Pencil className="h-2.5 w-2.5" />
-                        Annotated
-                      </span>
-                    )}
                     {comment.tag && (
                       <span
                         className="text-[10px] font-medium px-2 py-0.5 rounded-full text-white shrink-0"
