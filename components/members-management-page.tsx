@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import {
   ArrowLeft,
   Clock3,
+  Copy,
   Crown,
   Loader2,
   MailX,
@@ -54,6 +55,7 @@ interface PendingInvitation {
   role: 'ADMIN' | 'COMMENTATOR';
   createdAt: string;
   expiresAt: string;
+  invitationUrl: string;
   invitedBy: {
     id: string;
     name: string | null;
@@ -90,6 +92,8 @@ export function MembersManagementPage({
   const [cancelingInvitationId, setCancelingInvitationId] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const [invitationUrl, setInvitationUrl] = useState('');
+  const [copiedInvitationId, setCopiedInvitationId] = useState<string | null>(null);
 
   const fetchMembers = useCallback(async () => {
     try {
@@ -135,6 +139,7 @@ export function MembersManagementPage({
     setIsInviting(true);
     setError('');
     setSuccess('');
+    setInvitationUrl('');
 
     try {
       const res = await fetch(`${apiBasePath}/members`, {
@@ -150,17 +155,24 @@ export function MembersManagementPage({
         return;
       }
 
-      if (data.user) {
-        setSuccess(`已邀請 ${data.user.name || data.user.email || inviteEmail}，身分：${inviteRole === 'ADMIN' ? '管理員' : '留言者'}`);
-      } else {
-        setSuccess(data.message || `已將邀請寄送至 ${inviteEmail}`);
-      }
+      setInvitationUrl(data.data.invitationUrl);
+      setSuccess(`已為 ${inviteEmail} 建立邀請連結。請用 LINE 或其他方式傳給對方。`);
       setInviteEmail('');
       fetchMembers();
     } catch {
       setError('發生錯誤，請稍後再試');
     } finally {
       setIsInviting(false);
+    }
+  };
+
+  const copyInvitationLink = async (url: string, id: string) => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedInvitationId(id);
+      window.setTimeout(() => setCopiedInvitationId(null), 2000);
+    } catch {
+      setError('無法自動複製連結，請檢查瀏覽器剪貼簿權限。');
     }
   };
 
@@ -310,6 +322,15 @@ export function MembersManagementPage({
           {success && (
             <div className="mt-3 rounded-md bg-green-500/10 p-3 text-sm text-green-700 dark:text-green-400">
               {success}
+              {invitationUrl && (
+                <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
+                  <Input readOnly value={invitationUrl} aria-label="邀請連結" />
+                  <Button type="button" variant="outline" onClick={() => copyInvitationLink(invitationUrl, 'new')}>
+                    <Copy className="mr-2 h-4 w-4" />
+                    {copiedInvitationId === 'new' ? '已複製' : '複製邀請連結'}
+                  </Button>
+                </div>
+              )}
             </div>
           )}
         </CardContent>
@@ -402,7 +423,7 @@ export function MembersManagementPage({
             尚未接受的邀請
           </CardTitle>
           <CardDescription>
-            已寄出但尚未接受的邀請會顯示在這裡。
+            將邀請連結傳給對方；對方需使用這個電子郵件註冊或登入後才能加入。
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -420,17 +441,18 @@ export function MembersManagementPage({
               <Button
                 variant="outline"
                 size="sm"
+                onClick={() => copyInvitationLink(invitation.invitationUrl, invitation.id)}
+              >
+                <Copy className="h-4 w-4 mr-2" />
+                {copiedInvitationId === invitation.id ? '已複製' : '複製邀請連結'}
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
                 onClick={() => handleCancelInvitation(invitation.id)}
                 disabled={cancelingInvitationId === invitation.id}
               >
-                {cancelingInvitationId === invitation.id ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  <>
-                    <MailX className="h-4 w-4 mr-2" />
-                    取消邀請
-                  </>
-                )}
+                {cancelingInvitationId === invitation.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <><MailX className="h-4 w-4 mr-2" />取消邀請</>}
               </Button>
             </div>
           ))}
