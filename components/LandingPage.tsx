@@ -179,18 +179,26 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
               內部成員使用既有團隊帳號進入工作區；審片與留言者透過影片分享連結輸入名字即可，無需註冊。
             </p>
 
-            <Link
-              data-hero-copy
-              href={isLoggedIn ? '/projects/new' : '/login'}
-              className="group relative mt-2 inline-flex min-h-16 w-full max-w-[440px] items-center justify-center gap-3 border border-primary bg-primary px-8 py-4 text-xl font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:scale-[1.03] hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 sm:min-h-[72px] sm:text-2xl"
-            >
-              {isLoggedIn ? '建立新專案' : '登入／建立帳號'}
-              <ArrowRight className="h-6 w-6 transition-transform group-hover:translate-x-1" />
-            </Link>
+            <div data-hero-copy className="mx-auto mt-2 flex w-full max-w-[680px] flex-col justify-center gap-3 sm:flex-row sm:gap-4">
+              <Link
+                href={isLoggedIn ? '/projects/new' : '/login?callbackUrl=%2Fprojects%2Fnew'}
+                className="group inline-flex min-h-16 flex-1 items-center justify-center gap-3 border border-primary bg-primary px-7 py-4 text-lg font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:scale-[1.03] hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 sm:text-xl"
+              >
+                新增專案
+                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href={isLoggedIn ? '/dashboard' : '/login?callbackUrl=%2Fdashboard'}
+                className="group inline-flex min-h-16 flex-1 items-center justify-center gap-3 border-2 border-primary/70 bg-background px-7 py-4 text-lg font-semibold text-foreground transition-all hover:scale-[1.03] hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 sm:text-xl"
+              >
+                進入所有專案
+                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
             <p data-hero-copy className="mx-auto max-w-xl text-sm text-muted-foreground">
               {isLoggedIn
-                ? '點擊上方按鈕即可開始建立審片專案'
-                : '點擊上方按鈕登入或建立帳號；審片留言者可透過分享連結免註冊使用。'}
+                ? '選擇上方按鈕，建立新專案或查看所有專案'
+                : '請選擇新增專案或查看所有專案，登入後即可繼續。審片留言者仍可透過分享連結免註冊使用。'}
             </p>
 
 
