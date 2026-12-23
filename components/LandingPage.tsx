@@ -189,8 +189,8 @@ export function LandingPage({ isLoggedIn }: LandingPageProps) {
             </Link>
             <p data-hero-copy className="mx-auto max-w-xl text-sm text-muted-foreground">
               {isLoggedIn
-                ? '點擊即可開始建立審片專案'
-                : '登入後即可建立專案；審片留言者仍可透過分享連結免註冊使用。'}
+                ? '點擊上方按鈕即可開始建立審片專案'
+                : '點擊上方按鈕登入或建立帳號；審片留言者可透過分享連結免註冊使用。'}
             </p>
 
 
