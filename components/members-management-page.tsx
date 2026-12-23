@@ -270,10 +270,10 @@ export function MembersManagementPage({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <UserPlus className="h-5 w-5" />
-            邀請成員
+            建立邀請連結
           </CardTitle>
           <CardDescription>
-            輸入電子郵件邀請成員。對方需要先註冊帳號才能加入。
+            輸入小編註冊或登入會使用的電子郵件，建立專屬邀請連結。系統不會寄信，請複製連結後自行傳給對方。
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -308,7 +308,7 @@ export function MembersManagementPage({
               ) : (
                 <>
                   <Plus className="h-4 w-4 mr-1" />
-                  邀請
+                  建立連結
                 </>
               )}
             </Button>
