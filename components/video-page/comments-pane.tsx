@@ -93,8 +93,6 @@ interface CommentsPaneProps {
 }
 
 export const CommentsPane = memo(function CommentsPane({
-  isMobileCommentsOpen,
-  setIsMobileCommentsOpen,
   isFullscreenMode,
   showComments,
   comments,
@@ -168,19 +166,9 @@ export const CommentsPane = memo(function CommentsPane({
     <>
       <div
         className={cn(
-          'fixed inset-0 z-40 bg-black/50 backdrop-blur-sm lg:hidden transition-opacity duration-300',
-          isMobileCommentsOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
-        )}
-        onClick={() => setIsMobileCommentsOpen(false)}
-      />
-
-      <div
-        className={cn(
-          'bg-card flex flex-col overflow-hidden z-50 relative',
-          'fixed inset-y-0 right-0 w-[85%] sm:w-[400px] shadow-2xl transition-transform duration-300 transform',
-          isMobileCommentsOpen ? 'translate-x-0' : 'translate-x-full',
-          'lg:static lg:w-80 lg:shrink-0 lg:border-l lg:transition-none lg:translate-x-0 lg:shadow-none lg:z-auto',
-          isFullscreenMode && !showComments ? 'hidden' : ''
+          'relative flex w-full shrink-0 flex-col border-t bg-card',
+          'lg:w-80 lg:border-l lg:border-t-0 lg:overflow-hidden',
+          isFullscreenMode && !showComments && 'hidden'
         )}
         onDragOver={(e) => { if (activePane !== 'comments') return; e.preventDefault(); setIsPaneDraggingOver(true); }}
         onDragEnter={(e) => { if (activePane !== 'comments') return; e.preventDefault(); setIsPaneDraggingOver(true); }}
@@ -192,7 +180,7 @@ export const CommentsPane = memo(function CommentsPane({
             <p className="text-sm font-medium text-primary">放開即可附加圖片</p>
           </div>
         )}
-        <div className="shrink-0 p-4 border-b lg:cursor-default space-y-2">
+        <div className="order-1 shrink-0 p-4 border-b lg:cursor-default space-y-2">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1 min-w-0 overflow-x-auto">
               <Button
@@ -216,9 +204,6 @@ export const CommentsPane = memo(function CommentsPane({
                 <Badge variant="secondary" className="ml-2">{assets.length}</Badge>
               </Button>
             </div>
-            <Button variant="ghost" size="icon" className="h-8 w-8 lg:hidden shrink-0" onClick={() => setIsMobileCommentsOpen(false)}>
-              <X className="h-4 w-4" />
-            </Button>
           </div>
 
           {activePane === 'comments' && (
@@ -290,7 +275,7 @@ export const CommentsPane = memo(function CommentsPane({
           )}
         </div>
 
-        <div className="flex-1 overflow-y-auto">
+        <div className="order-3 lg:order-2 lg:flex-1 lg:overflow-y-auto">
           <div className={cn(activePane === 'assets' ? 'block p-4' : 'hidden')} aria-hidden={activePane !== 'assets'}>
             {assetsPane}
           </div>
@@ -884,7 +869,7 @@ export const CommentsPane = memo(function CommentsPane({
           </div>
         </div>
 
-        {activePane === 'comments' ? composer : null}
+        {activePane === 'comments' && <div className="order-2 lg:order-3">{composer}</div>}
       </div>
     </>
   );

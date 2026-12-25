@@ -2,8 +2,6 @@
 
 import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import Hls from 'hls.js';
-import { MessageSquare } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { type AnnotationStroke, type AnnotationCanvasHandle } from '@/components/annotation-canvas';
@@ -582,7 +580,7 @@ export function VideoPageContent({
     setVideo,
   });
 
-  const containerHeight = 'h-screen';
+  const containerHeight = 'h-dvh';
   const backHref = mode === 'dashboard'
     ? `/projects/${propProjectId}`
     : (video?.projectId ? `/projects/${video.projectId}` : '/');
@@ -830,20 +828,6 @@ export function VideoPageContent({
             handleSeekToTimestamp={handleSeekToTimestamp}
             commentMarkers={commentMarkers}
           />
-          {!isFullscreenMode && (
-            <div className="border-t bg-background px-4 py-3 lg:hidden">
-              <Button
-                className="w-full min-h-12 text-base"
-                onClick={() => {
-                  setActiveSidePane('comments');
-                  setIsMobileCommentsOpen(true);
-                }}
-              >
-                <MessageSquare className="mr-2 h-5 w-5" />
-                查看與新增留言（{comments.length}）
-              </Button>
-            </div>
-          )}
         </div>
 
         <CommentsPane
