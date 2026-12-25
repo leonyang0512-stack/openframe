@@ -405,14 +405,29 @@ export function VideoPageContent({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ commentId, targetId }),
       });
-      if (!response.ok) throw new Error('reorder failed');
-      await fetchVersionComments(activeVersionId, false);
-    } catch {
-      toast.error('留言順序儲存失敗，請再試一次');
+      if (!response.ok) {
+        if (response.status === 403) throw new Error('目前沒有調整留言順序的權限');
+        if (response.status === 429) throw new Error('操作太頻繁，請稍後再試');
+        if (response.status === 404) throw new Error('留言已變更，請重新整理後再試');
+        throw new Error('留言順序儲存失敗，請再試一次');
+      }
+      const data: { order?: string[] } = await response.json();
+      if (!Array.isArray(data.order)) throw new Error('留言順序儲存失敗，請再試一次');
+      const positions = new Map(data.order.map((id, index) => [id, index]));
+      setVideo((previous) => previous && ({
+        ...previous,
+        versions: previous.versions.map((version) => version.id === activeVersionId
+          ? { ...version, comments: version.comments.map((comment) => ({
+              ...comment, sortOrder: positions.get(comment.id) ?? comment.sortOrder ?? null,
+            })) }
+          : version),
+      }));
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : '留言順序儲存失敗，請再試一次');
     } finally {
       setIsReorderingComments(false);
     }
-  }, [activeVersionId, isReorderingComments, fetchVersionComments]);
+  }, [activeVersionId, isReorderingComments, setVideo]);
 
   // Memoize duration computation
   const duration = useMemo(() => {

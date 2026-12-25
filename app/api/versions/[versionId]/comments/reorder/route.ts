@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { Prisma } from '@prisma/client';
+import { logError } from '@/lib/logger';
 import { db } from '@/lib/db';
 import { auth, computeProjectAccess, projectAccessInclude } from '@/lib/auth';
 import { validateShareLinkAccess } from '@/lib/share-links';
@@ -10,7 +10,7 @@ type RouteParams = { params: Promise<{ versionId: string }> };
 
 export async function POST(request: NextRequest, { params }: RouteParams) {
   try {
-    const limited = await rateLimit(request, 'comment');
+    const limited = await rateLimit(request, 'comment-reorder', { windowMs: 60_000, maxRequests: 60 });
     if (limited) return limited;
 
     const { versionId } = await params;
@@ -44,12 +44,10 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       return NextResponse.json({ error: 'Invalid comment IDs' }, { status: 400 });
     }
 
-    const result = await db.$transaction(async (tx) => {
-      // Serialize reorder operations for this version.
-      await tx.$queryRaw`SELECT id FROM video_versions WHERE id = ${versionId} FOR UPDATE`;
+    const reorder = () => db.$transaction(async (tx) => {
       const comments = await tx.comment.findMany({
         where: { versionId, parentId: null },
-        select: { id: true },
+        select: { id: true, sortOrder: true },
         orderBy: [{ sortOrder: { sort: 'asc', nulls: 'last' } }, { timestamp: 'asc' }, { id: 'asc' }],
       });
       if (comments.length > 5000) return 'too-many' as const;
@@ -57,22 +55,38 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       const from = ids.indexOf(commentId);
       const to = ids.indexOf(targetId);
       if (from < 0 || to < 0) return null;
-      if (from === to) return true;
-      ids.splice(from, 1);
-      ids.splice(to, 0, commentId);
-      const values = Prisma.join(ids.map((id, index) => Prisma.sql`(${id}::text, ${index}::integer)`));
-      await tx.$executeRaw`
-        UPDATE comments AS c
-        SET "sortOrder" = v.position, "updatedAt" = NOW()
-        FROM (VALUES ${values}) AS v(id, position)
-        WHERE c.id = v.id AND c."versionId" = ${versionId} AND c."sortOrder" IS DISTINCT FROM v.position
-      `;
-      return true;
-    });
+      if (from !== to) {
+        ids.splice(from, 1);
+        ids.splice(to, 0, commentId);
+        const previous = new Map(comments.map((comment) => [comment.id, comment.sortOrder]));
+        const changes = ids.flatMap((id, sortOrder) =>
+          previous.get(id) === sortOrder ? [] : [{ id, sortOrder }]
+        );
+        for (let offset = 0; offset < changes.length; offset += 100) {
+          await Promise.all(changes.slice(offset, offset + 100).map(({ id, sortOrder }) =>
+            tx.comment.update({ where: { id }, data: { sortOrder } })
+          ));
+        }
+      }
+      return ids;
+    }, { isolationLevel: 'Serializable', maxWait: 10_000, timeout: 60_000 });
+
+    let result: Awaited<ReturnType<typeof reorder>>;
+    for (let attempt = 0; ; attempt++) {
+      try {
+        result = await reorder();
+        break;
+      } catch (error) {
+        if (attempt < 2 && typeof error === 'object' && error !== null &&
+            'code' in error && error.code === 'P2034') continue;
+        throw error;
+      }
+    }
     if (result === 'too-many') return NextResponse.json({ error: 'Too many comments' }, { status: 400 });
     if (!result) return NextResponse.json({ error: 'Comment not found' }, { status: 404 });
-    return NextResponse.json({ success: true });
-  } catch {
+    return NextResponse.json({ success: true, order: result });
+  } catch (error) {
+    logError('Unable to reorder comments:', error);
     return NextResponse.json({ error: 'Unable to reorder comments' }, { status: 500 });
   }
 }
