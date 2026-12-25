@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import Hls from 'hls.js';
+import { toast } from 'sonner';
 import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { type AnnotationStroke, type AnnotationCanvasHandle } from '@/components/annotation-canvas';
@@ -386,10 +387,32 @@ export function VideoPageContent({
     return comments.filter((c) => showResolved || !c.isResolved);
   }, [comments, showResolved]);
 
-  // Memoize sorted comments to avoid sorting on every render
   const sortedComments = useMemo(() => {
-    return [...filteredComments].sort((a, b) => a.timestamp - b.timestamp);
+    return [...filteredComments].sort((a, b) =>
+      (a.sortOrder ?? Number.MAX_SAFE_INTEGER) - (b.sortOrder ?? Number.MAX_SAFE_INTEGER)
+      || a.timestamp - b.timestamp
+      || a.id.localeCompare(b.id)
+    );
   }, [filteredComments]);
+
+  const [isReorderingComments, setIsReorderingComments] = useState(false);
+  const moveComment = useCallback(async (commentId: string, targetId: string) => {
+    if (!activeVersionId || commentId === targetId || isReorderingComments) return;
+    setIsReorderingComments(true);
+    try {
+      const response = await fetch(`/api/versions/${encodeURIComponent(activeVersionId)}/comments/reorder`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ commentId, targetId }),
+      });
+      if (!response.ok) throw new Error('reorder failed');
+      await fetchVersionComments(activeVersionId, false);
+    } catch {
+      toast.error('留言順序儲存失敗，請再試一次');
+    } finally {
+      setIsReorderingComments(false);
+    }
+  }, [activeVersionId, isReorderingComments, fetchVersionComments]);
 
   // Memoize duration computation
   const duration = useMemo(() => {
@@ -838,6 +861,9 @@ export function VideoPageContent({
           comments={comments}
           filteredComments={filteredComments}
           sortedComments={sortedComments}
+          canReorderComments={video.canComment !== false}
+          isReorderingComments={isReorderingComments}
+          onMoveComment={moveComment}
           showResolved={showResolved}
           handleToggleShowResolved={handleToggleShowResolved}
           activeVersion={activeVersion}

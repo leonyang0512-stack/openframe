@@ -430,6 +430,9 @@ model Comment {
   // Annotation drawing data (JSON string of strokes)
   annotationData String?    @db.Text
   
+  // Manual order within a video version. Null uses the video timestamp.
+  sortOrder     Int?
+
   // Threading
   parentId      String?
   parent        Comment?    @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)

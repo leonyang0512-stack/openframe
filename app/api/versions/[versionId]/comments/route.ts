@@ -121,13 +121,14 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
 
         const comments = await db.comment.findMany({
             where: commentsFilter,
-            orderBy: { timestamp: 'asc' },
+            orderBy: [{ sortOrder: { sort: 'asc', nulls: 'last' } }, { timestamp: 'asc' }, { id: 'asc' }],
             skip: offset,
             take: limit,
             select: {
                 id: true,
                 content: true,
                 timestamp: true,
+                sortOrder: true,
                 timestampEnd: true,
                 createdAt: true,
                 updatedAt: true,

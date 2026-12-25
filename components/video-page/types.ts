@@ -92,6 +92,7 @@ export interface CommentReply {
 
 export interface Comment {
   id: string;
+  sortOrder?: number | null;
   content: string | null;
   timestamp: number;
   voiceUrl: string | null;
