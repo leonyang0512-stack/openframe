@@ -23,14 +23,14 @@ export const CommentComposer = memo(function CommentComposer({
 }: CommentComposerProps) {
   return (
     <div className="shrink-0 border-t bg-background p-4">
-      <div className="flex items-end gap-2">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2">
         <MentionTextarea
           placeholder="輸入留言，記得寫明影片秒數與修改建議…"
           value={commentText}
           onChange={setCommentText}
           assets={assets}
           rows={3}
-          className="min-h-20 flex-1 resize-y text-sm"
+          className="min-h-20 w-full resize-y"
           onKeyDown={(event) => {
             if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) handleAddComment();
           }}

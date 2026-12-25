@@ -147,7 +147,7 @@ export function MentionTextarea({
         onChange={handleChange}
         placeholder={placeholder}
         rows={rows}
-        className={className}
+        className={cn(className, "text-base md:text-base")}
         onPaste={onPaste}
         onKeyDown={handleKeyDown}
         autoFocus={autoFocus}
