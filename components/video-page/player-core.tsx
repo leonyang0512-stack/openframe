@@ -146,15 +146,14 @@ export const PlayerCore = memo(function PlayerCore({
   handleSeekToTimestamp,
   commentMarkers,
 }: PlayerCoreProps) {
-  const useDrivePreview = activeProviderId === 'google-drive' || googleDrivePreviewFallback;
+  const useDrivePreview = activeProviderId === 'google-drive' && googleDrivePreviewFallback;
   return (
     <>
       {useDrivePreview && !isFullscreenMode && (
-        <div className="shrink-0 border-b border-primary/30 bg-primary/10 px-4 py-3 text-sm lg:hidden">
-          <p className="font-semibold text-primary">手機觀看提示</p>
+        <div className="shrink-0 border-b border-primary/30 bg-primary/10 px-4 py-3 text-sm">
+          <p className="font-semibold text-primary">Google Drive 備用播放器</p>
           <p className="mt-1 leading-relaxed text-foreground">
-            先點影片的播放鍵。若畫面變暗，再點一下影片外的頁面，畫面可能會恢復。
-            往下滑即可留言審片。
+            此影片無法由 OpenFrame 播放器直接載入。使用備用播放器時無法同步秒數，請在留言開頭填寫時間，例如 0:18。
           </p>
         </div>
       )}
