@@ -33,7 +33,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
                     ...(includeComments ? {
                         include: {
                             comments: {
-                                orderBy: [{ timestamp: 'asc' }, { createdAt: 'asc' }, { id: 'asc' }],
+                                orderBy: [{ sortOrder: { sort: 'asc', nulls: 'last' } }, { createdAt: 'asc' }, { id: 'asc' }],
                                 where: { parentId: null },
                                 select: {
                                     id: true,

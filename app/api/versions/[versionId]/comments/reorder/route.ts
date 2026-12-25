@@ -48,7 +48,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       const comments = await tx.comment.findMany({
         where: { versionId, parentId: null },
         select: { id: true, sortOrder: true },
-        orderBy: [{ sortOrder: { sort: 'asc', nulls: 'last' } }, { timestamp: 'asc' }, { id: 'asc' }],
+        orderBy: [{ sortOrder: { sort: 'asc', nulls: 'last' } }, { createdAt: 'asc' }, { id: 'asc' }],
       });
       if (comments.length > 5000) return 'too-many' as const;
       const ids = comments.map((comment) => comment.id);
