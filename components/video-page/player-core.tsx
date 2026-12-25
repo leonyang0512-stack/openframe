@@ -151,11 +151,11 @@ export const PlayerCore = memo(function PlayerCore({
       <div
         ref={videoContainerRef}
         className={cn(
-          'relative bg-black flex items-center justify-center cursor-pointer group min-h-0 aspect-video lg:aspect-auto lg:flex-1',
+          'relative w-full shrink-0 bg-black flex items-center justify-center group min-h-0 aspect-video lg:shrink lg:aspect-auto lg:flex-1',
           isFullscreenMode && 'absolute inset-0',
           cursorIdle && isPlaying && 'cursor-none'
         )}
-        onClick={handlePlayPause}
+        onClick={googleDrivePreviewFallback ? undefined : handlePlayPause}
         onMouseMove={handleVideoMouseMove}
         onMouseLeave={handleVideoMouseLeave}
       >
@@ -226,12 +226,6 @@ export const PlayerCore = memo(function PlayerCore({
             </div>
           </div>}
 
-          {googleDrivePreviewFallback && (
-            <div className="absolute top-3 left-3 z-10 rounded bg-black/70 px-3 py-2 text-xs text-white">
-              Google Drive 播放位置無法同步，請在留言中寫明影片秒數。
-            </div>
-          )}
-
           {!googleDrivePreviewFallback && showBunnyProcessingOverlay && (
             <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/65">
               <div className="max-w-sm rounded-md border bg-background/95 px-4 py-3 text-center shadow-lg">
@@ -299,6 +293,22 @@ export const PlayerCore = memo(function PlayerCore({
 
         </div>
       </div>
+
+      {googleDrivePreviewFallback && (
+        <div className="shrink-0 border-t bg-background px-4 py-3 space-y-2">
+          <a
+            href={googleDrivePreviewUrl.replace('/preview', '/view')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground"
+          >
+            在 Google Drive 開啟影片
+          </a>
+          <p className="text-xs text-muted-foreground">
+            若內嵌影片黑屏，請點此開啟。返回此頁後，可在下方留言並寫明影片秒數。
+          </p>
+        </div>
+      )}
 
       {!googleDrivePreviewFallback && <div className={cn(
         'shrink-0 px-4 py-2 bg-background border-t',
