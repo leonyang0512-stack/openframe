@@ -47,10 +47,10 @@ function decisionLabel(
   requestStatus: ApprovalRequest['status'],
   decisionStatus: 'PENDING' | 'APPROVED' | 'REJECTED'
 ) {
-  if (decisionStatus === 'APPROVED') return 'Approved';
-  if (decisionStatus === 'REJECTED') return 'Rejected';
-  if (requestStatus === 'CANCELED') return 'Canceled';
-  return 'Pending';
+  if (decisionStatus === 'APPROVED') return '已核准';
+  if (decisionStatus === 'REJECTED') return '已退回';
+  if (requestStatus === 'CANCELED') return '已取消';
+  return '待審核';
 }
 
 export function ApprovalRequestsPanel({
@@ -103,7 +103,7 @@ export function ApprovalRequestsPanel({
 
         <div className="px-4 pb-4 space-y-3 overflow-y-auto">
           <div className="flex items-center justify-between">
-            <p className="text-xs text-muted-foreground">{requests.length} request(s)</p>
+            <p className="text-xs text-muted-foreground">{requests.length} 則審核申請</p>
             <div className="flex items-center gap-2">
               <Button
                 size="sm"
@@ -111,7 +111,7 @@ export function ApprovalRequestsPanel({
                 onClick={onOpenApprovalRequest}
                 disabled={!canRequestApproval || !!pendingRequest}
               >
-                Request Approval
+                申請審核
               </Button>
               <Button size="sm" variant="ghost" onClick={onRefresh} disabled={isLoadingRequests}>
                 {isLoadingRequests ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCcw className="h-4 w-4" />}
@@ -129,7 +129,7 @@ export function ApprovalRequestsPanel({
             <div className="rounded-md border p-3 space-y-2">
               <p className="text-sm font-medium">需要你回覆</p>
               <p className="text-xs text-muted-foreground">
-                {pendingRequest.requestedBy.name || pendingRequest.requestedBy.email || 'A user'} requested approval.
+                {pendingRequest.requestedBy.name || pendingRequest.requestedBy.email || '使用者'} 已提出審核申請。
               </p>
               <Textarea
                 value={decisionNote}
@@ -145,7 +145,7 @@ export function ApprovalRequestsPanel({
                   disabled={isSubmittingDecision}
                 >
                   {isSubmittingDecision ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
-                  Approve
+                  核准
                 </Button>
                 <Button
                   size="sm"
@@ -154,7 +154,7 @@ export function ApprovalRequestsPanel({
                   disabled={isSubmittingDecision}
                 >
                   {isSubmittingDecision ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
-                  Reject
+                  退回
                 </Button>
               </div>
             </div>
@@ -169,7 +169,7 @@ export function ApprovalRequestsPanel({
                 disabled={isCancelingRequest}
               >
                 {isCancelingRequest ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
-                Cancel Pending Request
+                取消待處理申請
               </Button>
             </div>
           ) : null}
@@ -182,7 +182,7 @@ export function ApprovalRequestsPanel({
                 <div key={request.id} className="rounded-md border p-3 space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-sm font-medium">
-                      Requested by {request.requestedBy.name || request.requestedBy.email || 'Unknown'}
+                      申請人：{request.requestedBy.name || request.requestedBy.email || '未知'}
                     </p>
                     {statusBadge(request.status)}
                   </div>
@@ -196,7 +196,7 @@ export function ApprovalRequestsPanel({
                     {request.decisions.map((decision) => (
                       <div key={decision.id} className="flex items-center justify-between gap-2 text-xs">
                         <span className="truncate">
-                          {decision.approver.name || decision.approver.email || 'Unknown'}
+                          {decision.approver.name || decision.approver.email || '未知'}
                         </span>
                         <span className="text-muted-foreground">{decisionLabel(request.status, decision.status)}</span>
                       </div>

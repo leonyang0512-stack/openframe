@@ -231,7 +231,7 @@ export function VideoCard({ video, projectId, canManage, onDeleted }: VideoCardP
                   />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center bg-muted/80 text-xs text-muted-foreground font-medium">
-                    Thumbnail unavailable
+                    無法顯示縮圖
                   </div>
                 )
               )}
@@ -282,23 +282,23 @@ export function VideoCard({ video, projectId, canManage, onDeleted }: VideoCardP
                     <DropdownMenuItem asChild>
                       <Link href={`/projects/${projectId}/videos/${video.id}/share`}>
                         <Share2 className="mr-2 h-4 w-4" />
-                        Share
+                        分享
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem onSelect={() => setShowEditDialog(true)}>
                       <Pencil className="mr-2 h-4 w-4" />
-                      Edit
+                      編輯
                     </DropdownMenuItem>
                     <DropdownMenuItem onSelect={() => setShowVersionDialog(true)}>
                       <Plus className="mr-2 h-4 w-4" />
-                      Add Version
+                      新增版本
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       className="text-destructive"
                       onSelect={() => setShowDeleteDialog(true)}
                     >
                       <Trash2 className="mr-2 h-4 w-4" />
-                      Delete
+                      刪除
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -311,7 +311,7 @@ export function VideoCard({ video, projectId, canManage, onDeleted }: VideoCardP
           <div className="absolute inset-0 z-10 flex items-center justify-center rounded-xl bg-background/60 backdrop-blur-[1px]">
             <div className="flex items-center gap-2 rounded-full border bg-card px-3 py-1.5 text-sm font-medium shadow-sm">
               <Loader2 className="h-4 w-4 animate-spin" />
-              Deleting...
+              刪除中…
             </div>
           </div>
         )}
@@ -350,7 +350,7 @@ export function VideoCard({ video, projectId, canManage, onDeleted }: VideoCardP
             )}
             <Button onClick={handleEdit} disabled={!editTitle.trim() || isSaving} className="w-full">
               {isSaving && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
-              Save Changes
+              儲存變更
             </Button>
           </div>
         </DialogContent>
@@ -362,7 +362,7 @@ export function VideoCard({ video, projectId, canManage, onDeleted }: VideoCardP
           <DialogHeader>
             <DialogTitle>新增影片版本</DialogTitle>
             <DialogDescription>
-              Upload a new version of &quot;{video.title}&quot;. The new version will become active.
+              新增「{video.title}」的版本。新增後將設為目前版本。
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 mt-2">
@@ -396,7 +396,7 @@ export function VideoCard({ video, projectId, canManage, onDeleted }: VideoCardP
             <div className="space-y-2">
               <Label>版本名稱（選填）</Label>
               <Input
-                placeholder="e.g. Final Cut, Review Round 2"
+                placeholder="例如：定稿、第二輪審片"
                 value={versionLabel}
                 onChange={(e) => setVersionLabel(e.target.value)}
                 disabled={isCreatingVersion}
@@ -408,7 +408,7 @@ export function VideoCard({ video, projectId, canManage, onDeleted }: VideoCardP
               className="w-full"
             >
               {isCreatingVersion && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
-              Add Version {video.currentVersion + 1}
+              新增第 {video.currentVersion + 1} 版
             </Button>
           </div>
         </DialogContent>
@@ -418,9 +418,9 @@ export function VideoCard({ video, projectId, canManage, onDeleted }: VideoCardP
       <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete &quot;{video.title}&quot;?</AlertDialogTitle>
+            <AlertDialogTitle>確定刪除「{video.title}」？</AlertDialogTitle>
             <AlertDialogDescription>
-              This will permanently delete this video, all its versions, and all comments. This action cannot be undone.
+              此操作將永久刪除這支影片、所有版本及留言，且無法復原。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -431,7 +431,7 @@ export function VideoCard({ video, projectId, canManage, onDeleted }: VideoCardP
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
               {isDeleting && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
-              Delete
+              刪除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

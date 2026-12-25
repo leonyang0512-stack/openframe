@@ -20,6 +20,15 @@ interface ShareLinkData {
   hasPassword: boolean;
 }
 
+function localizeShareError(message: string | undefined, fallback: string): string {
+  if (!message) return fallback;
+  if (/unauthorized|authentication/i.test(message)) return '請先登入後再試一次';
+  if (/access denied|forbidden/i.test(message)) return '你沒有管理此分享連結的權限';
+  if (/password.*characters/i.test(message)) return '密碼長度超過允許上限';
+  if (/not found/i.test(message)) return '找不到影片或分享連結';
+  return fallback;
+}
+
 interface ShareResponse {
   data: {
     link: ShareLinkData | null;
@@ -50,7 +59,7 @@ export default function VideoSharePageClient({ projectId, videoId }: VideoShareP
         const payload = (await response.json()) as ShareResponse;
 
         if (!response.ok || payload.error) {
-          setError(payload.error || 'Failed to load share link');
+          setError(localizeShareError(payload.error, '無法載入分享連結'));
           setShareUrl(null);
           return;
         }
@@ -59,7 +68,7 @@ export default function VideoSharePageClient({ projectId, videoId }: VideoShareP
         setHasPassword(!!payload.data.link?.hasPassword);
         setAllowDownloads(!!payload.data.link?.allowDownloads);
       } catch {
-        setError('Failed to load share link');
+        setError('無法載入分享連結');
         setShareUrl(null);
         setHasPassword(false);
         setAllowDownloads(false);
@@ -93,7 +102,7 @@ export default function VideoSharePageClient({ projectId, videoId }: VideoShareP
 
       const payload = (await response.json()) as ShareResponse;
       if (!response.ok || payload.error) {
-        setError(payload.error || 'Failed to create share link');
+        setError(localizeShareError(payload.error, '無法建立分享連結'));
         return;
       }
 
@@ -102,7 +111,7 @@ export default function VideoSharePageClient({ projectId, videoId }: VideoShareP
       setAllowDownloads(!!payload.data.link?.allowDownloads);
       setPassword('');
     } catch {
-      setError('Failed to create share link');
+      setError('無法建立分享連結');
     } finally {
       setSubmitting(false);
     }
@@ -121,7 +130,7 @@ export default function VideoSharePageClient({ projectId, videoId }: VideoShareP
 
       if (!response.ok) {
         const payload = (await response.json().catch(() => null)) as { error?: string } | null;
-        setError(payload?.error || 'Failed to revoke share link');
+        setError(localizeShareError(payload?.error, '無法撤銷分享連結'));
         return;
       }
 
@@ -130,7 +139,7 @@ export default function VideoSharePageClient({ projectId, videoId }: VideoShareP
       setAllowDownloads(false);
       setPassword('');
     } catch {
-      setError('Failed to revoke share link');
+      setError('無法撤銷分享連結');
     } finally {
       setSubmitting(false);
     }
@@ -154,7 +163,7 @@ export default function VideoSharePageClient({ projectId, videoId }: VideoShareP
 
       const payload = (await response.json().catch(() => null)) as ShareResponse | { error?: string } | null;
       if (!response.ok || ('error' in (payload || {}) && payload?.error)) {
-        setError((payload as { error?: string } | null)?.error || 'Failed to update link security');
+        setError(localizeShareError((payload as { error?: string } | null)?.error, '無法更新連結密碼設定'));
         return;
       }
 
@@ -164,7 +173,7 @@ export default function VideoSharePageClient({ projectId, videoId }: VideoShareP
       setAllowDownloads(!!data.link?.allowDownloads);
       setPassword('');
     } catch {
-      setError('Failed to update link security');
+      setError('無法更新連結密碼設定');
     } finally {
       setSubmitting(false);
     }
@@ -184,7 +193,7 @@ export default function VideoSharePageClient({ projectId, videoId }: VideoShareP
       });
       const payload = (await response.json().catch(() => null)) as ShareResponse | { error?: string } | null;
       if (!response.ok || ('error' in (payload || {}) && payload?.error)) {
-        setError((payload as { error?: string } | null)?.error || 'Failed to update download setting');
+        setError(localizeShareError((payload as { error?: string } | null)?.error, '無法更新下載設定'));
         return;
       }
       const data = (payload as ShareResponse).data;
@@ -192,7 +201,7 @@ export default function VideoSharePageClient({ projectId, videoId }: VideoShareP
       setAllowDownloads(!!data.link?.allowDownloads);
       setHasPassword(!!data.link?.hasPassword);
     } catch {
-      setError('Failed to update download setting');
+      setError('無法更新下載設定');
     } finally {
       setSubmitting(false);
     }
@@ -206,21 +215,21 @@ export default function VideoSharePageClient({ projectId, videoId }: VideoShareP
           className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
           <ArrowLeft className="h-4 w-4 mr-1" />
-          Back to Video
+          返回影片
         </Link>
 
         <Card className="border-border/50 shadow-lg">
           <CardHeader>
-            <CardTitle className="text-2xl">Share Video For Review</CardTitle>
+            <CardTitle className="text-2xl">分享影片審片</CardTitle>
             <CardDescription>
-              Create a private link so reviewers can watch and comment on this single video.
+              建立專屬分享連結，讓審片者觀看這支影片並留下建議。
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             {loading ? (
               <div className="flex items-center text-sm text-muted-foreground">
                 <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                Loading link settings...
+                正在載入分享設定…
               </div>
             ) : shareUrl ? (
               <div className="space-y-3">
@@ -231,6 +240,8 @@ export default function VideoSharePageClient({ projectId, videoId }: VideoShareP
                     size="icon"
                     className="h-11 w-11 shrink-0"
                     onClick={copyLink}
+                    aria-label={copied ? '已複製連結' : '複製分享連結'}
+                    title={copied ? '已複製連結' : '複製分享連結'}
                   >
                     {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                   </Button>
@@ -238,17 +249,17 @@ export default function VideoSharePageClient({ projectId, videoId }: VideoShareP
                 <div className="flex gap-2">
                   <Button onClick={createShareLink} disabled={submitting} variant="outline">
                     {submitting ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <RefreshCcw className="h-4 w-4 mr-2" />}
-                    Regenerate Link
+                    重新產生連結
                   </Button>
                   <Button onClick={revokeShareLink} disabled={submitting} variant="destructive">
                     {submitting ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <ShieldOff className="h-4 w-4 mr-2" />}
-                    Revoke Link
+                    撤銷連結
                   </Button>
                 </div>
                 <div className="rounded-lg border p-3 space-y-2">
                   <div>
-                    <p className="text-sm font-medium">Video download</p>
-                    <p className="text-xs text-muted-foreground">Allow viewers with this link to download</p>
+                    <p className="text-sm font-medium">影片下載</p>
+                    <p className="text-xs text-muted-foreground">允許持有此連結的檢視者下載影片</p>
                   </div>
                   <div className="flex gap-2">
                     <Button
@@ -256,14 +267,14 @@ export default function VideoSharePageClient({ projectId, videoId }: VideoShareP
                       disabled={submitting || allowDownloads}
                       onClick={() => updateDownloadSetting(true)}
                     >
-                      Allow Download
+                      允許下載
                     </Button>
                     <Button
                       variant={!allowDownloads ? 'default' : 'outline'}
                       disabled={submitting || !allowDownloads}
                       onClick={() => updateDownloadSetting(false)}
                     >
-                      Block Download
+                      禁止下載
                     </Button>
                   </div>
                 </div>
@@ -271,12 +282,12 @@ export default function VideoSharePageClient({ projectId, videoId }: VideoShareP
                 <div className="rounded-lg border p-3 space-y-2">
                   <div className="flex items-center gap-2 text-sm font-medium">
                     {hasPassword ? <ShieldCheck className="h-4 w-4 text-green-600" /> : <Lock className="h-4 w-4" />}
-                    Link password
+                    連結密碼
                   </div>
                   <div className="flex gap-2">
                     <Input
                       type="password"
-                      placeholder={hasPassword ? 'Enter new password to replace current one' : 'Set a password'}
+                      placeholder={hasPassword ? '輸入新密碼以取代目前密碼' : '設定密碼'}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       disabled={submitting}
@@ -286,7 +297,7 @@ export default function VideoSharePageClient({ projectId, videoId }: VideoShareP
                       disabled={submitting || !password.trim()}
                       variant="outline"
                     >
-                      Save
+                      儲存
                     </Button>
                     {hasPassword && (
                       <Button
@@ -294,7 +305,7 @@ export default function VideoSharePageClient({ projectId, videoId }: VideoShareP
                         disabled={submitting}
                         variant="outline"
                       >
-                        Remove
+                        移除密碼
                       </Button>
                     )}
                   </div>
@@ -303,12 +314,12 @@ export default function VideoSharePageClient({ projectId, videoId }: VideoShareP
             ) : (
               <Button onClick={createShareLink} disabled={submitting}>
                 {submitting ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Link2 className="h-4 w-4 mr-2" />}
-                Create Review Link
+                建立審片連結
               </Button>
             )}
 
             <p className="text-xs text-muted-foreground">
-              This link allows guests to leave comments without an account. You can optionally protect it with a password.
+              訪客可透過此連結免登入留言。你也可以設定密碼保護影片。
             </p>
 
             {error && (

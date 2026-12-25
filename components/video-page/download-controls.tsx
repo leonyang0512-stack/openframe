@@ -63,7 +63,7 @@ export const DownloadControls = memo(function DownloadControls({
             )}
             {!compact && (
               <>
-                Download
+                下載
                 <ChevronDown className="h-4 w-4 ml-1" />
               </>
             )}
@@ -82,7 +82,7 @@ export const DownloadControls = memo(function DownloadControls({
             ) : (
               <Download className="h-4 w-4 mr-2" />
             )}
-            Download Original
+            下載原始影片
           </DropdownMenuItem>
           <DropdownMenuItem
             onSelect={(event) => {
@@ -96,7 +96,7 @@ export const DownloadControls = memo(function DownloadControls({
             ) : (
               <Download className="h-4 w-4 mr-2" />
             )}
-            Download Compressed
+            下載壓縮影片
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -136,7 +136,7 @@ export const DownloadControls = memo(function DownloadControls({
             ) : (
               <Download className="h-4 w-4 mr-2" />
             )}
-            Download
+            下載
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -159,7 +159,7 @@ export const DownloadControls = memo(function DownloadControls({
       ) : (
         <Download className="h-4 w-4 mr-1" />
       )}
-      Download
+      下載
     </Button>
   );
 });
@@ -191,7 +191,7 @@ export const DownloadMenuItems = memo(function DownloadMenuItems({
           ) : (
             <Download className="h-4 w-4 mr-2" />
           )}
-          Download Original
+          下載原始影片
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={(event) => {
@@ -205,7 +205,7 @@ export const DownloadMenuItems = memo(function DownloadMenuItems({
           ) : (
             <Download className="h-4 w-4 mr-2" />
           )}
-          Download Compressed
+          下載壓縮影片
         </DropdownMenuItem>
       </>
     );
@@ -224,7 +224,7 @@ export const DownloadMenuItems = memo(function DownloadMenuItems({
       ) : (
         <Download className="h-4 w-4 mr-2" />
       )}
-      Download
+      下載
     </DropdownMenuItem>
   );
 });

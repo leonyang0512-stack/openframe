@@ -146,7 +146,7 @@ export const VideoPageHeader = memo(function VideoPageHeader({
               <Badge variant="secondary" className="mr-2">
                 v{activeVersion.versionNumber}
               </Badge>
-              {activeVersion.versionLabel || `Version ${activeVersion.versionNumber}`}
+              {activeVersion.versionLabel || `第 ${activeVersion.versionNumber} 版`}
               <ChevronDown className="h-4 w-4 ml-2" />
             </Button>
           </DropdownMenuTrigger>
@@ -201,7 +201,7 @@ export const VideoPageHeader = memo(function VideoPageHeader({
 
             <Button variant="outline" size="sm" onClick={onOpenApprovalsPanel} className="hidden sm:inline-flex">
               <ListChecks className="h-4 w-4 mr-1" />
-              Approvals
+              審核
               {hasPendingApprovalRequest ? (
                 <Badge variant="default" className="ml-2 hidden xl:inline-flex">待審核</Badge>
               ) : null}
