@@ -38,7 +38,7 @@ import type {
 import { useApprovals } from '@/components/video-page/hooks/use-approvals';
 import { useVideoAssets } from '@/components/video-page/hooks/use-video-assets';
 import { resolvePublicBunnyCdnHostname } from '@/lib/bunny-cdn';
-import { getGoogleDriveMediaUrl, getGoogleDrivePreviewUrl } from '@/lib/video-providers/google-drive';
+import { getGoogleDrivePreviewUrl } from '@/lib/video-providers/google-drive';
 
 function formatTime(seconds: number): string {
   const totalSeconds = Math.floor(seconds);
@@ -279,7 +279,7 @@ export function VideoPageContent({
       return `https://${bunnyCdnHostname}/${activeVersion.videoId}/playlist.m3u8`;
     }
     if (activeVersion.providerId === 'google-drive') {
-      return getGoogleDriveMediaUrl(activeVersion.videoId, activeVersion.originalUrl);
+      return `/api/versions/${encodeURIComponent(activeVersion.id)}/drive-stream`;
     }
     try {
       const url = new URL(activeVersion.originalUrl);

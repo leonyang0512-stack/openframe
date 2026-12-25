@@ -92,7 +92,6 @@ export const PlayerCore = memo(function PlayerCore({
   activeVersionId,
   activeProviderId,
   embedUrl,
-  googleDrivePreviewUrl,
   googleDrivePreviewFallback,
   videoRef,
   iframeRef,
@@ -161,14 +160,10 @@ export const PlayerCore = memo(function PlayerCore({
       >
         <div className={cn('relative w-full h-full', isFullscreenMode && 'absolute inset-0')}>
           {googleDrivePreviewFallback ? (
-            <iframe
-              key={`${activeVersionId}-drive-preview`}
-              src={googleDrivePreviewUrl}
-              title="Google Drive video preview"
-              className="absolute inset-0 w-full h-full border-0"
-              allow="autoplay; encrypted-media; picture-in-picture"
-              allowFullScreen
-            />
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center text-sm text-white">
+              <p>影片串流載入失敗，請確認 Google Drive 已開放連結檢視。</p>
+              <Button variant="outline" onClick={() => window.location.reload()}>重新載入影片</Button>
+            </div>
           ) : activeProviderId === 'bunny' || activeProviderId === 'google-drive' ? (
             <div ref={bunnyViewportRef} className="absolute inset-0 flex items-center justify-center bg-black">
               <div
@@ -210,10 +205,10 @@ export const PlayerCore = memo(function PlayerCore({
 
           {!googleDrivePreviewFallback && <div
             className={cn(
-              'absolute inset-0 flex items-center justify-center bg-black/20 transition-opacity duration-300',
+              'pointer-events-none absolute inset-0 flex items-center justify-center bg-black/20 transition-opacity duration-300',
               (showBunnyProcessingOverlay || showBunnyErrorOverlay) && 'opacity-0 pointer-events-none',
               isPlaying
-                ? cursorIdle ? 'opacity-0' : 'opacity-0 group-hover:opacity-100'
+                ? 'opacity-0'
                 : 'opacity-100'
             )}
           >
@@ -293,22 +288,6 @@ export const PlayerCore = memo(function PlayerCore({
 
         </div>
       </div>
-
-      {googleDrivePreviewFallback && (
-        <div className="shrink-0 border-t bg-background px-4 py-3 space-y-2">
-          <a
-            href={googleDrivePreviewUrl.replace('/preview', '/view')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground"
-          >
-            在 Google Drive 開啟影片
-          </a>
-          <p className="text-xs text-muted-foreground">
-            若內嵌影片黑屏，請點此開啟。返回此頁後，可在下方留言並寫明影片秒數。
-          </p>
-        </div>
-      )}
 
       {!googleDrivePreviewFallback && <div className={cn(
         'shrink-0 px-4 py-2 bg-background border-t',
