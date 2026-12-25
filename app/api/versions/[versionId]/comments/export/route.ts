@@ -87,7 +87,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
         parentId: null,
         ...(includeResolved ? {} : { isResolved: false }),
       },
-      orderBy: [{ sortOrder: { sort: 'asc', nulls: 'last' } }, { timestamp: 'asc' }, { id: 'asc' }],
+      orderBy: [{ timestamp: 'asc' }, { createdAt: 'asc' }, { id: 'asc' }],
       select: {
         id: true,
         parentId: true,

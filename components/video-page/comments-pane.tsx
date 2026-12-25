@@ -1,7 +1,9 @@
 'use client';
 
+import { getCommentTime } from '@/lib/comment-time';
+
 import { memo, useState, type ReactNode, type RefObject } from 'react';
-import { ArrowDown, ArrowUp, ArrowUpRight, GripVertical, CheckCircle2, ChevronDown, Circle, Clock, Download, FileText, FolderOpen, Image as ImageIcon, Loader2, MessageSquare, Mic, MoreVertical, Pause, Pencil, Play, Reply, Tag, Trash2, X } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, ChevronDown, Circle, Clock, Download, FileText, FolderOpen, Image as ImageIcon, Loader2, MessageSquare, Mic, MoreVertical, Pause, Pencil, Play, Reply, Tag, Trash2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -25,9 +27,6 @@ interface CommentsPaneProps {
   comments: Comment[];
   filteredComments: Comment[];
   sortedComments: Comment[];
-  canReorderComments: boolean;
-  isReorderingComments: boolean;
-  onMoveComment: (commentId: string, targetId: string) => void;
   showResolved: boolean;
   handleToggleShowResolved: () => void;
   activeVersion: Version | undefined;
@@ -101,9 +100,6 @@ export const CommentsPane = memo(function CommentsPane({
   comments,
   filteredComments,
   sortedComments,
-  canReorderComments,
-  isReorderingComments,
-  onMoveComment,
   showResolved,
   handleToggleShowResolved,
   activeVersion,
@@ -294,7 +290,7 @@ export const CommentsPane = memo(function CommentsPane({
                 <p className="text-sm">留下第一則回饋吧！</p>
               </div>
             ) : (
-              sortedComments.map((comment, index) => {
+              sortedComments.map((comment) => {
                 const authorName =
                   comment.author?.name || comment.guestName || 'Anonymous';
                 const isEditing = editingCommentId === comment.id;
@@ -305,50 +301,11 @@ export const CommentsPane = memo(function CommentsPane({
                 return (
                   <div
                     key={comment.id}
-                    onDragOver={(event) => {
-                      if (canReorderComments && !isReorderingComments && event.dataTransfer.types.includes('application/x-openframe-comment')) {
-                        event.preventDefault();
-                        event.stopPropagation();
-                      }
-                    }}
-                    onDrop={(event) => {
-                      const sourceId = event.dataTransfer.getData('application/x-openframe-comment');
-                      if (!sourceId || !canReorderComments || isReorderingComments) return;
-                      event.preventDefault();
-                      event.stopPropagation();
-                      void onMoveComment(sourceId, comment.id);
-                    }}
                     className={cn(
                       'group rounded-lg border p-3 transition-colors hover:bg-accent/50',
                       comment.isResolved && 'opacity-60'
                     )}
                   >
-                  {canReorderComments && sortedComments.length > 1 && (
-                    <div className="mb-2 flex items-center gap-1 text-muted-foreground">
-                      <span
-                        draggable={!isReorderingComments}
-                        onDragStart={(event) => {
-                          event.dataTransfer.setData('application/x-openframe-comment', comment.id);
-                          event.dataTransfer.effectAllowed = 'move';
-                        }}
-                        className="hidden cursor-grab lg:inline-flex"
-                        title="拖曳調整留言順序"
-                      ><GripVertical className="h-4 w-4" /></span>
-                      <span className="mr-1 text-xs">調整順序</span>
-                      <Button variant="ghost" size="icon" className="h-7 w-7"
-                        aria-label="留言往上移" title="往上移"
-                        disabled={isReorderingComments || index === 0}
-                        onClick={() => { if (index > 0) void onMoveComment(comment.id, sortedComments[index - 1].id); }}>
-                        <ArrowUp className="h-4 w-4" />
-                      </Button>
-                      <Button variant="ghost" size="icon" className="h-7 w-7"
-                        aria-label="留言往下移" title="往下移"
-                        disabled={isReorderingComments || index === sortedComments.length - 1}
-                        onClick={() => { if (index < sortedComments.length - 1) void onMoveComment(comment.id, sortedComments[index + 1].id); }}>
-                        <ArrowDown className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  )}
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <div className="flex items-center gap-2 min-w-0">
                       <Avatar className="h-6 w-6 shrink-0">
@@ -362,12 +319,12 @@ export const CommentsPane = memo(function CommentsPane({
 
                     <div className="flex items-center gap-1 shrink-0">
                       <button
-                        onClick={() => handleSeekToTimestamp(comment.timestamp, undefined, { pauseAfterSeek: true })}
+                        onClick={() => handleSeekToTimestamp(getCommentTime(comment.timestamp, comment.content), undefined, { pauseAfterSeek: true })}
                         className="flex items-center gap-1 text-xs text-primary hover:underline px-1.5 py-0.5 rounded bg-primary/10 hover:bg-primary/20 transition-colors"
                         title="跳至這個時間點"
                       >
                         <Clock className="h-3 w-3" />
-                        {formatTime(comment.timestamp)}
+                        {formatTime(getCommentTime(comment.timestamp, comment.content))}
                         <ArrowUpRight className="h-3 w-3" />
                       </button>
                       {canResolveComments && (

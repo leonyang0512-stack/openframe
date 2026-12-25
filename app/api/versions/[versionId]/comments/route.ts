@@ -1,3 +1,4 @@
+import { getCommentTime } from '@/lib/comment-time';
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { auth, computeProjectAccess, projectAccessInclude } from '@/lib/auth';
@@ -121,7 +122,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
 
         const comments = await db.comment.findMany({
             where: commentsFilter,
-            orderBy: [{ sortOrder: { sort: 'asc', nulls: 'last' } }, { timestamp: 'asc' }, { id: 'asc' }],
+            orderBy: [{ timestamp: 'asc' }, { createdAt: 'asc' }, { id: 'asc' }],
             skip: offset,
             take: limit,
             select: {
@@ -246,7 +247,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
             return apiErrors.badRequest('Timestamp is required');
         }
 
-        const parsedTimestamp = parseFloat(timestamp);
+        const parsedTimestamp = getCommentTime(parseFloat(timestamp), typeof content === 'string' ? content : null);
         if (isNaN(parsedTimestamp)) {
             return apiErrors.badRequest('Timestamp must be a valid number');
         }

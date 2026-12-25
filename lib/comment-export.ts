@@ -1,3 +1,5 @@
+import { getCommentTime } from '@/lib/comment-time';
+
 interface ExportAuthor {
   name: string | null;
 }
@@ -118,7 +120,11 @@ export function buildExportFileBaseName(videoTitle: string, versionNumber: numbe
 export function flattenCommentsForExport(comments: ExportComment[]): ExportCommentRow[] {
   const rows: ExportCommentRow[] = [];
 
-  for (const comment of comments) {
+  const ordered = [...comments].sort((a, b) =>
+    getCommentTime(a.timestamp, a.content) - getCommentTime(b.timestamp, b.content)
+    || a.createdAt.getTime() - b.createdAt.getTime() || a.id.localeCompare(b.id)
+  );
+  for (const comment of ordered) {
     rows.push({
       commentId: comment.id,
       parentCommentId: null,
@@ -126,7 +132,7 @@ export function flattenCommentsForExport(comments: ExportComment[]): ExportComme
       authorName: comment.author?.name || comment.guestName || 'Anonymous',
       authorType: comment.author ? 'user' : 'guest',
       content: comment.content || '',
-      timestamp: comment.timestamp,
+      timestamp: getCommentTime(comment.timestamp, comment.content),
       timestampEnd: comment.timestampEnd,
       tag: comment.tag?.name || '',
       isResolved: comment.isResolved,
