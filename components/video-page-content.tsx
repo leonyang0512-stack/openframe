@@ -2,6 +2,8 @@
 
 import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import Hls from 'hls.js';
+import { MessageSquare } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { type AnnotationStroke, type AnnotationCanvasHandle } from '@/components/annotation-canvas';
@@ -721,7 +723,7 @@ export function VideoPageContent({
       onMouseLeave={() => isDragging && handleTimelineMouseUp()}
     >
       <div className="flex-1 flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden min-h-0">
-        <div className={cn("flex-1 w-full flex flex-col min-h-0", isFullscreenMode && "relative")}>
+        <div className={cn("w-full flex flex-col shrink-0 lg:flex-1 lg:min-h-0", isFullscreenMode && "relative")}>
           <VideoPageHeader
             mode={mode}
             backHref={backHref}
@@ -828,6 +830,20 @@ export function VideoPageContent({
             handleSeekToTimestamp={handleSeekToTimestamp}
             commentMarkers={commentMarkers}
           />
+          {!isFullscreenMode && (
+            <div className="border-t bg-background px-4 py-3 lg:hidden">
+              <Button
+                className="w-full min-h-12 text-base"
+                onClick={() => {
+                  setActiveSidePane('comments');
+                  setIsMobileCommentsOpen(true);
+                }}
+              >
+                <MessageSquare className="mr-2 h-5 w-5" />
+                查看與新增留言（{comments.length}）
+              </Button>
+            </div>
+          )}
         </div>
 
         <CommentsPane

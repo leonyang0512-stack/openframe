@@ -151,7 +151,7 @@ export const PlayerCore = memo(function PlayerCore({
       <div
         ref={videoContainerRef}
         className={cn(
-          'flex-1 bg-black flex items-center justify-center relative cursor-pointer group min-h-0',
+          'relative bg-black flex items-center justify-center cursor-pointer group min-h-0 aspect-video lg:aspect-auto lg:flex-1',
           isFullscreenMode && 'absolute inset-0',
           cursorIdle && isPlaying && 'cursor-none'
         )}
@@ -228,7 +228,7 @@ export const PlayerCore = memo(function PlayerCore({
 
           {googleDrivePreviewFallback && (
             <div className="absolute top-3 left-3 z-10 rounded bg-black/70 px-3 py-2 text-xs text-white">
-              Google Drive 圈註留言會附上影片縮圖，留言時間無法同步播放位置。
+              Google Drive 播放位置無法同步，請在留言中寫明影片秒數。
             </div>
           )}
 
