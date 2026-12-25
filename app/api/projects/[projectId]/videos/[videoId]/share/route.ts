@@ -32,21 +32,24 @@ async function requireShareManagementAccess(projectId: string, videoId: string, 
 }
 
 function resolveShareBaseUrl(request: NextRequest): string {
-  const configuredBaseUrl = process.env.NEXTAUTH_URL ?? process.env.NEXT_PUBLIC_APP_URL;
-  const normalizedConfiguredBaseUrl = configuredBaseUrl?.trim();
-
-  if (normalizedConfiguredBaseUrl) {
-    const withProtocol = /^https?:\/\//i.test(normalizedConfiguredBaseUrl)
-      ? normalizedConfiguredBaseUrl
-      : `https://${normalizedConfiguredBaseUrl}`;
-
+  const candidates = [
+    process.env.RAILWAY_PUBLIC_DOMAIN,
+    process.env.NEXT_PUBLIC_APP_URL,
+    process.env.NEXTAUTH_URL,
+    request.nextUrl.origin,
+  ];
+  for (const value of candidates) {
+    if (!value?.trim()) continue;
     try {
-      return new URL(withProtocol).origin;
+      const normalized = /^https?:\/\//i.test(value.trim()) ? value.trim() : `https://${value.trim()}`;
+      const url = new URL(normalized);
+      if (!['http:', 'https:'].includes(url.protocol)) continue;
+      if (['localhost', '127.0.0.1', '[::1]'].includes(url.hostname) && process.env.NODE_ENV === 'production') continue;
+      return url.origin;
     } catch {
-      // Fallback to request origin when env configuration is invalid.
+      // Try the next configured origin.
     }
   }
-
   return request.nextUrl.origin;
 }
 

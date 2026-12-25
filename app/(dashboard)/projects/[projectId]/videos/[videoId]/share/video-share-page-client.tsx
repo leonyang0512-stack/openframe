@@ -37,6 +37,16 @@ interface ShareResponse {
   error?: string;
 }
 
+function browserShareUrl(value: string | null): string | null {
+  if (!value || typeof window === 'undefined') return value;
+  try {
+    const url = new URL(value, window.location.origin);
+    return new URL(url.pathname + url.search + url.hash, window.location.origin).toString();
+  } catch {
+    return null;
+  }
+}
+
 export default function VideoSharePageClient({ projectId, videoId }: VideoSharePageProps) {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -64,7 +74,7 @@ export default function VideoSharePageClient({ projectId, videoId }: VideoShareP
           return;
         }
 
-        setShareUrl(payload.data.shareUrl);
+        setShareUrl(browserShareUrl(payload.data.shareUrl));
         setHasPassword(!!payload.data.link?.hasPassword);
         setAllowDownloads(!!payload.data.link?.allowDownloads);
       } catch {
@@ -106,7 +116,7 @@ export default function VideoSharePageClient({ projectId, videoId }: VideoShareP
         return;
       }
 
-      setShareUrl(payload.data.shareUrl);
+      setShareUrl(browserShareUrl(payload.data.shareUrl));
       setHasPassword(!!payload.data.link?.hasPassword);
       setAllowDownloads(!!payload.data.link?.allowDownloads);
       setPassword('');
@@ -168,7 +178,7 @@ export default function VideoSharePageClient({ projectId, videoId }: VideoShareP
       }
 
       const data = (payload as ShareResponse).data;
-      setShareUrl(data.shareUrl);
+      setShareUrl(browserShareUrl(data.shareUrl));
       setHasPassword(!!data.link?.hasPassword);
       setAllowDownloads(!!data.link?.allowDownloads);
       setPassword('');
@@ -197,7 +207,7 @@ export default function VideoSharePageClient({ projectId, videoId }: VideoShareP
         return;
       }
       const data = (payload as ShareResponse).data;
-      setShareUrl(data.shareUrl);
+      setShareUrl(browserShareUrl(data.shareUrl));
       setAllowDownloads(!!data.link?.allowDownloads);
       setHasPassword(!!data.link?.hasPassword);
     } catch {
