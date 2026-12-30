@@ -22,6 +22,7 @@ function VisibilityIcon({ visibility }: { visibility: string }) {
   switch (visibility) {
     case 'PUBLIC':
       return <Globe className="h-3.5 w-3.5" />;
+    case 'WORKSPACE':
     case 'INVITE':
       return <UserPlus className="h-3.5 w-3.5" />;
     default:
@@ -177,7 +178,7 @@ export default async function WorkspacePage({ params, searchParams }: WorkspaceP
                       </CardTitle>
                       <Badge variant="outline" className="flex items-center gap-1">
                         <VisibilityIcon visibility={project.visibility} />
-                      {project.visibility === 'PRIVATE' ? '私人' : project.visibility === 'INVITE' ? '僅限受邀者' : '公開'}
+                      {project.visibility === 'PRIVATE' ? '私人' : project.visibility === 'WORKSPACE' ? '工作空間成員' : project.visibility === 'INVITE' ? '僅限受邀者' : '公開'}
                       </Badge>
                     </div>
                     <CardDescription className="line-clamp-2">

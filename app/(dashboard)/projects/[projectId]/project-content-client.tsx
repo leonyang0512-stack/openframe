@@ -107,9 +107,9 @@ export function ProjectContentClient({
             <h1 className="text-3xl font-bold tracking-tight">{project.name}</h1>
             <Badge variant="outline" className="flex items-center gap-1">
               {project.visibility === 'PUBLIC' && <Globe className="h-3 w-3" />}
-              {project.visibility === 'INVITE' && <UserPlus className="h-3 w-3" />}
+              {(project.visibility === 'INVITE' || project.visibility === 'WORKSPACE') && <UserPlus className="h-3 w-3" />}
               {project.visibility === 'PRIVATE' && <Lock className="h-3 w-3" />}
-              {project.visibility.toLowerCase()}
+              {project.visibility === 'WORKSPACE' ? '工作空間成員' : project.visibility.toLowerCase()}
             </Badge>
           </div>
           <div className="flex items-center gap-2">

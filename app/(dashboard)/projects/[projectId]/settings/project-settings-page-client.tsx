@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Loader2, Globe, Lock, UserPlus, Trash2, AlertTriangle, Settings, Save, Tag, Plus, X } from 'lucide-react';
+import { Users, ArrowLeft, Loader2, Globe, Lock, UserPlus, Trash2, AlertTriangle, Settings, Save, Tag, Plus, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -21,7 +21,7 @@ import {
     AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 
-type Visibility = 'PRIVATE' | 'INVITE' | 'PUBLIC';
+type Visibility = 'PRIVATE' | 'INVITE' | 'WORKSPACE' | 'PUBLIC';
 
 const visibilityOptions: { value: Visibility; label: string; description: string; icon: React.ReactNode }[] = [
     {
@@ -35,6 +35,12 @@ const visibilityOptions: { value: Visibility; label: string; description: string
         label: '僅限受邀者',
         description: '透過電子郵件與指定成員分享',
         icon: <UserPlus className="h-5 w-5" />,
+    },
+    {
+      value: 'WORKSPACE',
+      label: '工作空間成員',
+      description: '所有工作空間成員皆可自行加入並取得專案管理員權限。關閉後已加入者仍保留權限。',
+      icon: <Users className="h-5 w-5" />,
     },
     {
         value: 'PUBLIC',

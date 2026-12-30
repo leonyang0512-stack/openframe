@@ -53,6 +53,7 @@ function VisibilityIcon({ visibility }: { visibility: string }) {
   switch (visibility) {
     case 'PUBLIC':
       return <Globe className="h-3.5 w-3.5" />;
+    case 'WORKSPACE':
     case 'INVITE':
       return <UserPlus className="h-3.5 w-3.5" />;
     default:
@@ -164,7 +165,7 @@ export function ProjectFilter({ projects, workspaces, totalPages, canCreateProje
                     </CardTitle>
                     <Badge variant="outline" className="flex items-center gap-1">
                       <VisibilityIcon visibility={project.visibility} />
-                      {project.visibility.toLowerCase()}
+                      {project.visibility === 'WORKSPACE' ? '工作空間成員' : project.visibility.toLowerCase()}
                     </Badge>
                   </div>
                   {project.workspaceName && (

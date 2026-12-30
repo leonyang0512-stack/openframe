@@ -253,6 +253,7 @@ model Project {
 enum ProjectVisibility {
   PRIVATE    // Only owner can access
   INVITE     // Owner + specifically invited members
+  WORKSPACE  // Workspace members can join as project admins
   PUBLIC     // Anyone with the link can access
 }
 

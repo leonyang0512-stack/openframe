@@ -90,6 +90,7 @@ export default function ProjectSharePageClient({ projectId }: ProjectSharePagePr
         switch (projectVisibility) {
             case 'PUBLIC':
                 return <Globe className="h-5 w-5" />;
+            case 'WORKSPACE':
             case 'INVITE':
                 return <UserPlus className="h-5 w-5" />;
             default:
@@ -101,6 +102,7 @@ export default function ProjectSharePageClient({ projectId }: ProjectSharePagePr
         switch (projectVisibility) {
             case 'PUBLIC':
                 return 'bg-green-500/10 text-green-500';
+            case 'WORKSPACE':
             case 'INVITE':
                 return 'bg-blue-500/10 text-blue-500';
             default:
@@ -112,6 +114,8 @@ export default function ProjectSharePageClient({ projectId }: ProjectSharePagePr
         switch (projectVisibility) {
             case 'PUBLIC':
                 return { title: '公開', description: '任何取得連結的人都可以檢視此專案' };
+            case 'WORKSPACE':
+                return { title: '工作空間成員', description: '工作空間成員可自行加入並取得專案管理員權限' };
             case 'INVITE':
                 return { title: '僅限受邀者', description: '只有受邀的人可以存取此專案' };
             default:
@@ -173,8 +177,8 @@ export default function ProjectSharePageClient({ projectId }: ProjectSharePagePr
                         </CardContent>
                     </Card>
 
-                    {/* Invite People - Only show for INVITE visibility */}
-                    {projectVisibility === 'INVITE' && (
+                    {/* Invite People */}
+                    {(projectVisibility === 'INVITE' || projectVisibility === 'WORKSPACE') && (
                         <Card className="border-border/50 shadow-lg">
                             <CardHeader className="pb-3">
                                 <CardTitle className="text-lg flex items-center gap-2">

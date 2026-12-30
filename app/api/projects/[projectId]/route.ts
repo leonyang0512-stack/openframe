@@ -129,7 +129,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
             }
         }
 
-        const VALID_VISIBILITY = ['PRIVATE', 'INVITE', 'PUBLIC'] as const;
+        const VALID_VISIBILITY = ['PRIVATE', 'INVITE', 'WORKSPACE', 'PUBLIC'] as const;
         if (visibility !== undefined && !VALID_VISIBILITY.includes(visibility)) {
             return apiErrors.badRequest('Invalid visibility value');
         }

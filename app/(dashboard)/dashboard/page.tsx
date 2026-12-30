@@ -113,7 +113,7 @@ export default async function DashboardPage({
         ...(ws && ws !== 'all' ? { workspaceId: ws } : {})
     };
 
-    const [projects, totalProjects] = await Promise.all([
+    const [projects, totalProjects, joinable] = await Promise.all([
         db.project.findMany({
             skip,
             take: pageSize,
@@ -133,6 +133,20 @@ export default async function DashboardPage({
         }),
         db.project.count({
             where: queryWhere
+        }),
+        db.project.findMany({
+            where: {
+                workspaceId: ws && ws !== 'all' ? ws : undefined,
+                visibility: 'WORKSPACE',
+                ownerId: { not: session.user.id },
+                workspace: {
+                    owner: buildBillingAccessWhereInput(),
+                    members: { some: { userId: session.user.id } },
+                },
+                members: { none: { userId: session.user.id } },
+            },
+            select: { id: true, name: true, workspace: { select: { name: true } } },
+            orderBy: { updatedAt: 'desc' },
         })
     ]);
 
@@ -152,6 +166,7 @@ export default async function DashboardPage({
 
     return (
         <DashboardClient
+            joinable={joinable}
             serializedProjects={serializedProjects}
             workspaces={workspaces}
             totalPages={totalPages}
