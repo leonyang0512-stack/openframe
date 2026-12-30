@@ -65,7 +65,7 @@ export default async function ProjectPage({ params, searchParams }: ProjectPageP
     notFound();
   }
 
-  const access = await checkProjectAccess(project, session?.user?.id);
+  const access = await checkProjectAccess(project, session?.user?.id, { intent: 'manage' });
 
   // Check access
   const isOwner = session?.user?.id === project.ownerId;

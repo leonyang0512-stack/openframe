@@ -56,10 +56,28 @@ export function ProjectContentClient({
   videos,
   canEdit,
   isOwner,
+  workspaceRole,
   totalPages,
   currentPage
 }: ProjectContentClientProps) {
   const router = useRouter();
+  const [joining, setJoining] = useState(false);
+  const [joinError, setJoinError] = useState(false);
+  const canJoin = !canEdit && project.visibility === 'WORKSPACE' &&
+    !!workspaceRole && project.members.length === 0;
+
+  async function joinAndAddVideo() {
+    setJoining(true);
+    setJoinError(false);
+    try {
+      const response = await fetch(`/api/projects/${projectId}/join`, { method: 'POST' });
+      if (!response.ok || (await response.json()).data?.role !== 'ADMIN') throw new Error();
+      window.location.assign(`/projects/${projectId}/videos/new`);
+    } catch {
+      setJoining(false);
+      setJoinError(true);
+    }
+  }
   const searchParams = useSearchParams();
   const sortOrder = searchParams.get('sort') || 'desc';
   const [localVideos, setLocalVideos] = useState<SerializedVideo[]>(videos);
@@ -173,6 +191,19 @@ export function ProjectContentClient({
                 </Link>
               </Button>
             </>
+          )}
+          {canJoin && (
+            <div className="flex flex-col gap-1">
+              <Button size="sm" disabled={joining} onClick={joinAndAddVideo}>
+                <Plus className="h-4 w-4 mr-2" />
+                {joining ? '加入中…' : '加入專案並新增影片'}
+              </Button>
+              <span className="text-xs text-muted-foreground">加入後將成為專案管理員</span>
+              {joinError && <span role="alert">無法加入，請重新整理並確認權限。</span>}
+            </div>
+          )}
+          {!canEdit && project.members[0]?.role === 'COMMENTATOR' && (
+            <p className="text-sm text-muted-foreground">你目前是留言者。若要新增影片，請聯絡專案管理員調整權限。</p>
           )}
           {canEdit && (
             <Button size="sm" asChild>
